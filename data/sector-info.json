@@ -1,0 +1,836 @@
+{
+ "version": "v1",
+ "updated": "2026-12-12",
+ "note": "Static descriptions for the sector thermometer. Holdings are approximate and change over time.",
+ "sectors": {
+  "SPX": {
+   "instrument": "S&P 500 Index (^GSPC)",
+   "represents": "The 500 largest US-listed companies, about 80% of US stock market value.",
+   "composition": "Float-adjusted market-cap weighted, maintained by S&P Dow Jones Indices.",
+   "holdings_label": "Largest S&P 500 constituents (weights of SPY, which tracks the index)",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street (SPY)",
+   "holdings": [
+    [
+     "Apple",
+     8.18
+    ],
+    [
+     "Microsoft",
+     5.38
+    ],
+    [
+     "Nvidia",
+     4.99
+    ],
+    [
+     "Amazon",
+     4.03
+    ],
+    [
+     "Alphabet A+C",
+     4.71
+    ],
+    [
+     "Broadcom",
+     2.52
+    ],
+    [
+     "Meta",
+     2.35
+    ],
+    [
+     "Eli Lilly",
+     1.8
+    ]
+   ]
+  },
+  "NDX": {
+   "instrument": "Nasdaq-100 Index (^NDX)",
+   "represents": "The 100 largest non-financial companies listed on Nasdaq; heavy in technology.",
+   "composition": "Modified market-cap weighted; rebalanced quarterly, special rebalance in December.",
+   "holdings_label": "Largest Nasdaq-100 constituents (weights of QQQ, which tracks the index)",
+   "holdings_asof": "9 Dec 2026",
+   "holdings_source": "Invesco (QQQ)",
+   "holdings": [
+    [
+     "Apple",
+     8.84
+    ],
+    [
+     "Microsoft",
+     5.82
+    ],
+    [
+     "Nvidia",
+     5.38
+    ],
+    [
+     "Amazon",
+     4.78
+    ],
+    [
+     "Micron",
+     3.93
+    ],
+    [
+     "Meta",
+     3.43
+    ],
+    [
+     "AMD",
+     3.26
+    ],
+    [
+     "Tesla",
+     3.24
+    ],
+    [
+     "Walmart",
+     2.97
+    ],
+    [
+     "SpaceX (SPCX)",
+     2.93
+    ]
+   ]
+  },
+  "XLK": {
+   "instrument": "XLK, Technology Select Sector SPDR ETF",
+   "represents": "US technology: software, hardware, semiconductors and IT services.",
+   "composition": "Holds the S&P 500 companies classified as Information Technology (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "Apple",
+     17.62
+    ],
+    [
+     "Microsoft",
+     11.6
+    ],
+    [
+     "Nvidia",
+     10.75
+    ],
+    [
+     "Broadcom",
+     5.43
+    ],
+    [
+     "AMD",
+     4.26
+    ],
+    [
+     "Micron",
+     3.76
+    ],
+    [
+     "Cisco",
+     3.28
+    ],
+    [
+     "Palantir",
+     2.98
+    ],
+    [
+     "Palo Alto Networks",
+     2.56
+    ],
+    [
+     "Intel",
+     1.9
+    ]
+   ]
+  },
+  "SMH": {
+   "instrument": "SMH, VanEck Semiconductor ETF",
+   "represents": "The largest US-listed semiconductor companies, including foreign firms via US listings or ADRs (TSMC, ASML).",
+   "composition": "Tracks the MVIS US Listed Semiconductor 25 Index: the 25 largest US-listed chip makers, modified market-cap weighted.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "VanEck",
+   "holdings": [
+    [
+     "Nvidia",
+     15.66
+    ],
+    [
+     "TSMC",
+     9.66
+    ],
+    [
+     "Broadcom",
+     7.03
+    ],
+    [
+     "Texas Instruments",
+     6.47
+    ],
+    [
+     "AMD",
+     5.45
+    ],
+    [
+     "Analog Devices",
+     4.93
+    ],
+    [
+     "Micron",
+     4.81
+    ],
+    [
+     "KLA",
+     4.67
+    ],
+    [
+     "ASML",
+     4.52
+    ],
+    [
+     "Qualcomm",
+     4.52
+    ]
+   ],
+   "caveats": [
+    "Before December 2011 SMH tracked a different index, so its early history is a different product. Its percentile uses the last 10 years only."
+   ]
+  },
+  "XLC": {
+   "instrument": "XLC, Communication Services Select Sector SPDR ETF",
+   "represents": "US communication services: internet platforms, media, entertainment and telecom.",
+   "composition": "Holds the S&P 500 companies classified as Communication Services (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "Meta",
+     21.01
+    ],
+    [
+     "Alphabet A+C",
+     17.52
+    ],
+    [
+     "AppLovin",
+     6.78
+    ],
+    [
+     "Walt Disney",
+     5.99
+    ],
+    [
+     "Take-Two",
+     5.04
+    ],
+    [
+     "Comcast",
+     5.04
+    ],
+    [
+     "Verizon",
+     4.55
+    ],
+    [
+     "T-Mobile",
+     4.29
+    ],
+    [
+     "AT&T",
+     4.21
+    ]
+   ],
+   "caveats": [
+    "XLC exists only since June 2018 ({years} years of history), so its percentile uses less than the full 10-year window."
+   ]
+  },
+  "XLY": {
+   "instrument": "XLY, Consumer Discretionary Select Sector SPDR ETF",
+   "represents": "US consumer discretionary: online and specialty retail, autos, restaurants, hotels and leisure.",
+   "composition": "Holds the S&P 500 companies classified as Consumer Discretionary (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "Amazon",
+     22.31
+    ],
+    [
+     "Tesla",
+     16.47
+    ],
+    [
+     "Home Depot",
+     5.78
+    ],
+    [
+     "McDonald's",
+     4.93
+    ],
+    [
+     "TJX",
+     3.89
+    ],
+    [
+     "Lowe's",
+     3.39
+    ],
+    [
+     "Starbucks",
+     3.15
+    ],
+    [
+     "Booking",
+     3.01
+    ],
+    [
+     "Marriott",
+     2.39
+    ],
+    [
+     "Hilton",
+     2.18
+    ]
+   ]
+  },
+  "XLF": {
+   "instrument": "XLF, Financial Select Sector SPDR ETF",
+   "represents": "US financials: banks, insurers, payment networks, asset managers and exchanges.",
+   "composition": "Holds the S&P 500 companies classified as Financials (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "Berkshire Hathaway",
+     13.61
+    ],
+    [
+     "JPMorgan",
+     10.45
+    ],
+    [
+     "Visa",
+     9.52
+    ],
+    [
+     "Mastercard",
+     6.96
+    ],
+    [
+     "Bank of America",
+     3.82
+    ],
+    [
+     "Wells Fargo",
+     3.01
+    ],
+    [
+     "Goldman Sachs",
+     2.99
+    ],
+    [
+     "Morgan Stanley",
+     2.51
+    ],
+    [
+     "Citigroup",
+     2.37
+    ],
+    [
+     "American Express",
+     2.07
+    ]
+   ]
+  },
+  "XLI": {
+   "instrument": "XLI, Industrial Select Sector SPDR ETF",
+   "represents": "US industrials: aerospace and defense, machinery, transport, construction and business services.",
+   "composition": "Holds the S&P 500 companies classified as Industrials (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "GE Aerospace",
+     6.74
+    ],
+    [
+     "RTX",
+     5.35
+    ],
+    [
+     "Caterpillar",
+     4.73
+    ],
+    [
+     "GE Vernova",
+     3.57
+    ],
+    [
+     "Union Pacific",
+     3.28
+    ],
+    [
+     "Deere",
+     3.09
+    ],
+    [
+     "Lockheed Martin",
+     2.43
+    ],
+    [
+     "ADP",
+     2.42
+    ],
+    [
+     "Boeing",
+     2.42
+    ],
+    [
+     "Eaton",
+     2.41
+    ]
+   ]
+  },
+  "XLE": {
+   "instrument": "XLE, Energy Select Sector SPDR ETF",
+   "represents": "US energy: oil and gas producers, refiners, pipelines and oilfield services.",
+   "composition": "Holds the S&P 500 companies classified as Energy (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "ExxonMobil",
+     23.74
+    ],
+    [
+     "Chevron",
+     18.55
+    ],
+    [
+     "ConocoPhillips",
+     7.26
+    ],
+    [
+     "Phillips 66",
+     4.47
+    ],
+    [
+     "Williams",
+     4.45
+    ],
+    [
+     "Marathon Petroleum",
+     4.25
+    ],
+    [
+     "Valero",
+     4.2
+    ],
+    [
+     "EOG Resources",
+     4.13
+    ],
+    [
+     "SLB",
+     3.68
+    ],
+    [
+     "Targa Resources",
+     3.51
+    ]
+   ]
+  },
+  "XLB": {
+   "instrument": "XLB, Materials Select Sector SPDR ETF",
+   "represents": "US materials: chemicals, metals and mining, construction materials, packaging.",
+   "composition": "Holds the S&P 500 companies classified as Materials (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "Linde",
+     13.54
+    ],
+    [
+     "Newmont",
+     6.55
+    ],
+    [
+     "Vulcan Materials",
+     5.48
+    ],
+    [
+     "Ecolab",
+     5.37
+    ],
+    [
+     "Sherwin-Williams",
+     5.24
+    ],
+    [
+     "Martin Marietta",
+     5.21
+    ],
+    [
+     "Air Products",
+     4.91
+    ],
+    [
+     "CRH",
+     4.88
+    ],
+    [
+     "Nucor",
+     4.78
+    ],
+    [
+     "Steel Dynamics",
+     4.31
+    ]
+   ]
+  },
+  "XLV": {
+   "instrument": "XLV, Health Care Select Sector SPDR ETF",
+   "represents": "US health care: pharmaceuticals, biotech, medical devices, insurers and services.",
+   "composition": "Holds the S&P 500 companies classified as Health Care (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "Eli Lilly",
+     16.87
+    ],
+    [
+     "Johnson & Johnson",
+     9.54
+    ],
+    [
+     "AbbVie",
+     7.97
+    ],
+    [
+     "Merck",
+     5.3
+    ],
+    [
+     "UnitedHealth",
+     4.78
+    ],
+    [
+     "Amgen",
+     3.93
+    ],
+    [
+     "Thermo Fisher",
+     3.84
+    ],
+    [
+     "Gilead",
+     3.23
+    ],
+    [
+     "Abbott",
+     2.75
+    ],
+    [
+     "Pfizer",
+     2.46
+    ]
+   ]
+  },
+  "XLP": {
+   "instrument": "XLP, Consumer Staples Select Sector SPDR ETF",
+   "represents": "US consumer staples: food and beverage, household products, staples retail and tobacco.",
+   "composition": "Holds the S&P 500 companies classified as Consumer Staples (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "Walmart",
+     11.24
+    ],
+    [
+     "Costco",
+     9.59
+    ],
+    [
+     "Procter & Gamble",
+     8.19
+    ],
+    [
+     "Coca-Cola",
+     7.47
+    ],
+    [
+     "Philip Morris",
+     5.75
+    ],
+    [
+     "Altria",
+     4.66
+    ],
+    [
+     "Colgate-Palmolive",
+     4.57
+    ],
+    [
+     "Target",
+     4.29
+    ],
+    [
+     "Mondelez",
+     4.29
+    ],
+    [
+     "PepsiCo",
+     4.02
+    ]
+   ]
+  },
+  "XLU": {
+   "instrument": "XLU, Utilities Select Sector SPDR ETF",
+   "represents": "US utilities: electric, gas, water and independent power producers.",
+   "composition": "Holds the S&P 500 companies classified as Utilities (GICS), weighted by float-adjusted market cap.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "State Street",
+   "holdings": [
+    [
+     "NextEra Energy",
+     12.87
+    ],
+    [
+     "Southern",
+     8.09
+    ],
+    [
+     "Duke Energy",
+     7.53
+    ],
+    [
+     "Constellation Energy",
+     5.75
+    ],
+    [
+     "American Electric Power",
+     5.06
+    ],
+    [
+     "Dominion",
+     4.32
+    ],
+    [
+     "Sempra",
+     3.86
+    ],
+    [
+     "Entergy",
+     3.65
+    ],
+    [
+     "Xcel Energy",
+     3.64
+    ],
+    [
+     "Exelon",
+     3.43
+    ]
+   ]
+  },
+  "KRMEM": {
+   "instrument": "Korea memory basket: SK hynix (000660.KS) + Samsung Electronics (005930.KS)",
+   "represents": "The two Korean memory-chip makers (DRAM, HBM, NAND), in Korean won.",
+   "composition": "Equal-weight, daily-rebalanced return index of the two stocks on days both traded (built by us, not an investable product). By market cap the two are uneven (Samsung larger).",
+   "holdings_label": "Basket weights (by construction)",
+   "holdings_asof": "fixed",
+   "holdings_source": "thermometer design v1",
+   "holdings": [
+    [
+     "SK hynix",
+     50
+    ],
+    [
+     "Samsung Electronics",
+     50
+    ]
+   ],
+   "caveats": [
+    "Prices are in KRW and follow Korea trading hours."
+   ]
+  },
+  "EWY": {
+   "instrument": "EWY, iShares MSCI South Korea ETF",
+   "represents": "Large and mid-cap South Korean stocks across all sectors, in USD (includes the KRW/USD move).",
+   "composition": "Tracks the MSCI Korea 25/50 Index, free-float market-cap weighted.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "iShares",
+   "holdings": [
+    [
+     "SK hynix",
+     23.32
+    ],
+    [
+     "Samsung Electronics",
+     20.14
+    ],
+    [
+     "SK Square",
+     2.62
+    ],
+    [
+     "Samsung Electro-Mechanics",
+     2.27
+    ],
+    [
+     "KB Financial",
+     2.25
+    ],
+    [
+     "Shinhan Financial",
+     1.74
+    ],
+    [
+     "Celltrion",
+     1.67
+    ],
+    [
+     "Hana Financial",
+     1.62
+    ]
+   ],
+   "caveats": [
+    "About 43% of the fund is the two memory makers, so it moves much like the Korea memory row."
+   ]
+  },
+  "EWJ": {
+   "instrument": "EWJ, iShares MSCI Japan ETF",
+   "represents": "Large and mid-cap Japanese stocks across all sectors, in USD (includes the JPY/USD move). Not a memory proxy.",
+   "composition": "Tracks the MSCI Japan Index, free-float market-cap weighted.",
+   "holdings_label": "Top holdings",
+   "holdings_asof": "10 Dec 2026",
+   "holdings_source": "iShares",
+   "holdings": [
+    [
+     "Mitsubishi UFJ",
+     4.34
+    ],
+    [
+     "Toyota",
+     4.08
+    ],
+    [
+     "Hitachi",
+     3.15
+    ],
+    [
+     "Sony",
+     3.05
+    ],
+    [
+     "Recruit",
+     2.99
+    ],
+    [
+     "Sumitomo Mitsui FG",
+     2.81
+    ],
+    [
+     "Advantest",
+     2.52
+    ],
+    [
+     "Mizuho",
+     2.28
+    ],
+    [
+     "Tokyo Electron",
+     2.27
+    ],
+    [
+     "Mitsubishi Corp",
+     2.06
+    ]
+   ]
+  },
+  "BTC": {
+   "instrument": "Bitcoin spot (BTC-USD)",
+   "represents": "The Bitcoin price in US dollars; trades 24/7, daily bars close at 00:00 UTC.",
+   "composition": "Spot price from Yahoo Finance (BTC-USD). Perp funding comes from Binance USD-M BTCUSDT and is shown with weight 0.",
+   "holdings_label": null,
+   "holdings": []
+  },
+  "ETH": {
+   "instrument": "Ether spot (ETH-USD)",
+   "represents": "The Ether price in US dollars; trades 24/7, daily bars close at 00:00 UTC.",
+   "composition": "Spot price from Yahoo Finance (ETH-USD). Perp funding comes from Binance USD-M ETHUSDT and is shown with weight 0.",
+   "holdings_label": null,
+   "holdings": []
+  }
+ },
+ "metrics": {
+  "T": {
+   "name": "Temp / band",
+   "text": "Share of the last 10 years in which this market's 20-day stretch was lower than today (0 = near its coldest, 100 = near its hottest). Bands: ice 0-10, cold 10-30, neutral 30-70, warm 70-90, hot 90-100."
+  },
+  "S": {
+   "name": "20d stretch",
+   "text": "How far price sits from the middle of its 20-day range, in units of its own 20-day volatility. Negative = nearer the 20-day low (pulled back), positive = nearer the 20-day high."
+  },
+  "pct": {
+   "name": "p-values (percentiles)",
+   "text": "p24 means the reading is lower than about 76% of the readings of the same market over the last 10 years. Low p = unusually weak or cold for this market; high p = unusually strong or hot."
+  },
+  "dd20": {
+   "name": "From 20d high",
+   "text": "Distance below the highest close of the last 20 sessions. 0% means it closed at a 20-day high; a large drop is a pullback. The washout-sigma flag fires at -1.5x 20d vol."
+  },
+  "ru20": {
+   "name": "Above 20d low",
+   "text": "Distance above the lowest close of the last 20 sessions. A small value means it is close to its 20-day low."
+  },
+  "sig20": {
+   "name": "20d vol",
+   "text": "How much the price moved day to day over the last 20 sessions, annualised. High p = unusually turbulent, which usually comes with sell-offs."
+  },
+  "trend": {
+   "name": "vs 200d avg",
+   "text": "Distance of the price from its 200-day average, a medium-term trend gauge. Below 0 = under its 200-day average. Part of Climate, not of Temp."
+  },
+  "ret63": {
+   "name": "3-month return",
+   "text": "Price change over the last ~63 sessions. Part of Climate, not of Temp."
+  },
+  "climate": {
+   "name": "Climate / Climate band",
+   "text": "Average percentile of 'vs 200d avg' and '3-month return': the medium-term state. Ice = deep in a medium-term decline, hot = a strong medium-term uptrend."
+  },
+  "vs_spx": {
+   "name": "Stretch vs S&P",
+   "text": "This market's 20d stretch minus the S&P 500's. Negative = weaker than the broad market right now; positive = stronger."
+  },
+  "washout": {
+   "name": "Last washout-sigma",
+   "text": "Sessions since the last day the drop from the 20-day high was at least 1.5x 20-day volatility, the backtest's best dip rule (still a candidate)."
+  },
+  "funding": {
+   "name": "Perp funding 7d",
+   "text": "Average funding paid on perpetual futures over 7 days, annualised. High = leveraged longs crowded and paying; below 0 = shorts paying longs (funding flush). Thin evidence (9 cases)."
+  },
+  "spark": {
+   "name": "Sparkline",
+   "text": "Temp over the last 60 sessions. Shaded bands mark ice (bottom) and hot (top)."
+  }
+ },
+ "history_caveat": "Pre-2020 history by band is descriptive only: overlapping, correlated days, and the ice-band edge appeared only after 2009 (ice minus neutral 20d: 1999-2008 -0.03pp, 2009-2019 +1.71pp). Not a trade signal."
+}

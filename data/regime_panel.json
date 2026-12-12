@@ -1,0 +1,1354 @@
+{
+ "generated_at": "2026-12-12T18:58:18+02:00",
+ "generated_cy": "Sat 12 Dec 2026 18:58 Cyprus",
+ "schema": 1,
+ "header": {
+  "state": "WASHOUT",
+  "meaning": "blood in the street: still a regime marker (no AGAINST essay; new low is NOT thesis-dead); index dip exposure only via planned chartchecked resting limits or a good-price market buy (WASHOUT index probes abolished 5 Dec 2026, t1022s6471)",
+  "state_since_cy": "Thu 10 Dec 2026 19:51 Cyprus",
+  "state_since_iso": "2026-12-10T09:51:07-08:00",
+  "flip": "bearish",
+  "flip_since_cy": "Thu 10 Dec 2026 19:51 Cyprus",
+  "flip_bar_date": "2026-12-10",
+  "flip_event_today": null,
+  "price_state": "WASHOUT",
+  "provisional": false,
+  "bar_date": "2026-12-11",
+  "turn_as_of_cy": "Sat 12 Dec 2026 18:44 Cyprus",
+  "turn_age_min": 13.8,
+  "counts": {
+   "washout": 1,
+   "turn": 1,
+   "reclaim": 0,
+   "bear": 1,
+   "break": 0
+  },
+  "spx_dd20": -6.55,
+  "washout_low": {
+   "spx": 6910.4,
+   "date": "2026-11-20"
+  },
+  "equity_phase": "MID",
+  "equity_phase_votes": {
+   "EARLY": 2,
+   "MID": 3,
+   "LATE": 0,
+   "BEAR": 1
+  },
+  "equity_phase_cast": 6,
+  "crypto_phase": "BEAR",
+  "crypto_phase_votes": {
+   "EARLY": 2,
+   "MID": 1,
+   "LATE": 0,
+   "BEAR": 2
+  },
+  "crypto_phase_cast": 5,
+  "geo_level": "ELEVATED",
+  "geo_direction": "bearish",
+  "ampel_equity": "GREEN",
+  "ampel_crypto": "RED",
+  "refresh_gate": "NEUTRAL"
+ },
+ "inputs": {
+  "rows": [
+   {
+    "bucket": "washout",
+    "id": "W1",
+    "name": "VIX level",
+    "value": "23.25",
+    "threshold": "≥ 25, or ≥ 1.4 × its 20d average (23.83 → 33.37)",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "washout",
+    "id": "W2",
+    "name": "VIX / VIX3M (term structure)",
+    "value": "0.960",
+    "threshold": "> 1.00 (backwardation)",
+    "firing": false,
+    "note": "VIX 23.25 / VIX3M 24.22"
+   },
+   {
+    "bucket": "washout",
+    "id": "W3",
+    "name": "S&P 500 vs its 20-day high",
+    "value": "-6.55%",
+    "threshold": "≤ −5.00%",
+    "firing": true,
+    "note": "close 7066.2 vs 20d high 7561.7"
+   },
+   {
+    "bucket": "washout",
+    "id": "W4",
+    "name": "S&P 500 day move",
+    "value": "+0.28%",
+    "threshold": "≤ −2.00%",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "washout",
+    "id": "W5",
+    "name": "SOX vs 20d high, and RSI(14)",
+    "value": "-9.6% / RSI 56",
+    "threshold": "≤ −15% AND RSI ≤ 30 (both)",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "washout",
+    "id": "W6",
+    "name": "Reversal day (S&P intraday low vs prior close, close position in day range)",
+    "value": "low -0.25% / close at 39% of range",
+    "threshold": "low ≤ −1.5% AND close in top 40% of range",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "turn",
+    "id": "T1",
+    "name": "VIX crush",
+    "value": "VIX 23.25; 5d avg 23.06; 10d peak 26.23; ratio 0.96",
+    "threshold": "VIX < 5d avg AND ≤ 0.8 × 10d peak AND VIX/VIX3M < 0.97",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "turn",
+    "id": "T2",
+    "name": "Broad up day (S&P and RSP equal-weight)",
+    "value": "S&P +0.28%, RSP -0.16%",
+    "threshold": "S&P ≥ +1.2% AND RSP ≥ +1.0%",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "turn",
+    "id": "T3",
+    "name": "SOX day move (else BTC vs prior 5d high)",
+    "value": "SOX +4.24%; BTC 48,106 vs 5d high 50,420",
+    "threshold": "SOX ≥ +3.0% day, otherwise BTC close > prior 5d high",
+    "firing": true,
+    "note": null
+   },
+   {
+    "bucket": "turn",
+    "id": "T4",
+    "name": "HYG (high-yield credit ETF)",
+    "value": "76.12 vs prior 5d high 76.35",
+    "threshold": "close ≥ prior 5-day high",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "turn",
+    "id": "T5",
+    "name": "Follow-through day",
+    "value": "day 14 after the 20d low; S&P +0.28%",
+    "threshold": "3–10 sessions after the 20d low, S&P ≥ +1.2% and above that low",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "reclaim",
+    "id": "R1",
+    "name": "S&P 500 vs prior 5-day high close",
+    "value": "7066.2 vs 7297.1 (-3.16%)",
+    "threshold": "close > prior 5d high close",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "reclaim",
+    "id": "R2",
+    "name": "S&P 500 vs its 20-day average",
+    "value": "7066.2 vs 7267.5 (-2.77%)",
+    "threshold": "close > 20dma",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "reclaim",
+    "id": "R3",
+    "name": "Nasdaq-100 vs prior 5-day high close",
+    "value": "26312.8 vs 26895.4 (-2.17%)",
+    "threshold": "close > prior 5d high close",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "reclaim",
+    "id": "R4",
+    "name": "Nasdaq-100 vs its 20-day average",
+    "value": "26312.8 vs 26764.6 (-1.69%)",
+    "threshold": "close > 20dma",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "bear",
+    "id": "B1",
+    "name": "VIX spike off its lows",
+    "value": "VIX 23.25; 10d low 18.38 (×1.26); 5d avg 23.06; ratio 0.96",
+    "threshold": "VIX ≥ 1.25 × 10d low AND > 5d avg AND VIX/VIX3M ≥ 0.95",
+    "firing": true,
+    "note": null
+   },
+   {
+    "bucket": "bear",
+    "id": "B2",
+    "name": "Broad down day (S&P and RSP)",
+    "value": "S&P +0.28%, RSP -0.16%",
+    "threshold": "S&P ≤ −1.2% AND RSP ≤ −1.0%",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "bear",
+    "id": "B3",
+    "name": "SOX day move (else BTC vs prior 5d low)",
+    "value": "SOX +4.24%; BTC 48,106 vs 5d low 43,018",
+    "threshold": "SOX ≤ −3.0% day, otherwise BTC close < prior 5d low",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "bear",
+    "id": "B4",
+    "name": "HYG (high-yield credit ETF)",
+    "value": "76.12 vs prior 5d low 75.95",
+    "threshold": "close ≤ prior 5-day low",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "break",
+    "id": "K1",
+    "name": "S&P 500 vs prior 5-day low close",
+    "value": "7066.2 vs 7046.6 (+0.28%)",
+    "threshold": "close < prior 5d low close",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "break",
+    "id": "K2",
+    "name": "S&P 500 crosses below its 20dma",
+    "value": "7066.2 vs 7267.5; yesterday below its 20dma",
+    "threshold": "close < 20dma AND yesterday's close was at/above it (a fresh cross; cannot fire while already below)",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "break",
+    "id": "K3",
+    "name": "Nasdaq-100 vs prior 5-day low close",
+    "value": "26312.8 vs 25980.1 (+1.28%)",
+    "threshold": "close < prior 5d low close",
+    "firing": false,
+    "note": null
+   },
+   {
+    "bucket": "break",
+    "id": "K4",
+    "name": "Nasdaq-100 crosses below its 20dma",
+    "value": "26312.8 vs 26764.6; yesterday below its 20dma",
+    "threshold": "fresh cross, as K2",
+    "firing": false,
+    "note": null
+   }
+  ],
+  "counts": {
+   "washout": 1,
+   "turn": 1,
+   "reclaim": 0,
+   "bear": 1,
+   "break": 0
+  },
+  "turn_state_counts": {
+   "washout": 1,
+   "turn": 1,
+   "reclaim": 0,
+   "bear": 1,
+   "break": 0
+  },
+  "consistent": true,
+  "bar_date": "2026-12-11",
+  "computed_cy": "Sat 12 Dec 2026 18:46 Cyprus",
+  "cache_age_min": 11.9,
+  "error": null
+ },
+ "triggers": {
+  "next_close": "2026-12-14",
+  "next_close_label": "Mon 14 Dec 2026 (US cash close 16:00 ET = 23:00 Cyprus)",
+  "cards": [
+   {
+    "target": "RECOVERY (bullish flip)",
+    "status": "far",
+    "rule": "On ONE daily bar: at least 3 turn signals AND at least 1 price reclaim (counts do not carry over between days).",
+    "levels": [
+     {
+      "label": "S&P close above the 5-day high",
+      "level": 7258.07,
+      "vs_close_pct": 2.72,
+      "vs_hl_pct": 2.25,
+      "kind": "close"
+     },
+     {
+      "label": "S&P close above its 20dma",
+      "level": 7252.062,
+      "vs_close_pct": 2.63,
+      "vs_hl_pct": 2.16,
+      "kind": "close"
+     },
+     {
+      "label": "NDX close above the 5-day high",
+      "level": 26852.439,
+      "vs_close_pct": 2.05,
+      "vs_hl_pct": 1.78,
+      "kind": "close"
+     },
+     {
+      "label": "NDX close above its 20dma",
+      "level": 26702.573,
+      "vs_close_pct": 1.48,
+      "vs_hl_pct": 1.21,
+      "kind": "close"
+     }
+    ],
+    "extra": [
+     "Turn signals that could form with it: VIX crush (VIX below 20.98 with ratio < 0.97), broad up day (S&P ≥ +1.2% = 7151.0 and RSP ≥ +1%), SOX ≥ +3% day, HYG at a 5d high, follow-through day (S&P ≥ +1.2%, 3–10 sessions after the low)."
+    ]
+   },
+   {
+    "target": "TURN-WATCH (early turn)",
+    "status": "possible",
+    "rule": "At least 2 turn signals on one bar, while within 10 sessions of a washout day or S&P ≥ 4% off its 20d high (both true now).",
+    "levels": [
+     {
+      "label": "VIX crush level",
+      "level": 20.984,
+      "vs_close_pct": -9.75,
+      "vs_hl_pct": null,
+      "kind": "vix"
+     },
+     {
+      "label": "Broad up day: S&P at least +1.2% (and RSP ≥ +1%)",
+      "level": 7150.964,
+      "vs_close_pct": 1.2,
+      "vs_hl_pct": 0.74,
+      "kind": "close"
+     }
+    ],
+    "extra": []
+   },
+   {
+    "target": "Stay WASHOUT",
+    "status": "default",
+    "rule": "Any 2 washout signals on the bar re-arm the washout clock. With fewer than 2, the state is simply held while EITHER the last 2-signal washout day is within 10 sessions OR the S&P is at least 4% below its 20d high.",
+    "levels": [
+     {
+      "label": "VIX at or above (washout signal W1)",
+      "level": 25.0,
+      "vs_close_pct": 7.53,
+      "vs_hl_pct": null,
+      "kind": "vix"
+     },
+     {
+      "label": "S&P at or below −5% from its 20d high (W3)",
+      "level": 7045.76,
+      "vs_close_pct": -0.29,
+      "vs_hl_pct": -0.74,
+      "kind": "close"
+     },
+     {
+      "label": "S&P day ≤ −2% (W4)",
+      "level": 6924.847,
+      "vs_close_pct": -2.0,
+      "vs_hl_pct": -2.45,
+      "kind": "close"
+     },
+     {
+      "label": "Hold condition: S&P at or below −4% from its 20d high",
+      "level": 7119.926,
+      "vs_close_pct": 0.76,
+      "vs_hl_pct": 0.3,
+      "kind": "close"
+     }
+    ],
+    "extra": [
+     "Last 2-signal washout day: 2026-12-10; held without new signals until the bar of 2026-12-24 (9 more sessions after the next close if no new signal)."
+    ]
+   },
+   {
+    "target": "BEAR-TURN (bearish turn)",
+    "status": "blocked",
+    "rule": "At least 2 bear signals AND at least 1 price break, from state none or RISK-OFF only, and only while the S&P is less than 4% off its 20d high. NOT reachable from WASHOUT or TURN-WATCH.",
+    "levels": [
+     {
+      "label": "S&P close below the 5-day low (break K1)",
+      "level": 7046.57,
+      "vs_close_pct": -0.28,
+      "vs_hl_pct": -0.73,
+      "kind": "close"
+     },
+     {
+      "label": "NDX close below the 5-day low (break K3)",
+      "level": 25980.119,
+      "vs_close_pct": -1.26,
+      "vs_hl_pct": -1.53,
+      "kind": "close"
+     },
+     {
+      "label": "VIX spike-off-lows level (bear signal B1)",
+      "level": 23.01,
+      "vs_close_pct": -1.03,
+      "vs_hl_pct": null,
+      "kind": "vix"
+     },
+     {
+      "label": "Broad down day: S&P at most −1.2% (B2)",
+      "level": 6981.376,
+      "vs_close_pct": -1.2,
+      "vs_hl_pct": -1.65,
+      "kind": "close"
+     }
+    ],
+    "extra": [
+     "While the state is WASHOUT these levels only add bear/break signals to the table; they cannot change the state to BEAR-TURN."
+    ]
+   }
+  ],
+  "hl_proxy": {
+   "sp500": 7098.55,
+   "xyz100": 26382.5,
+   "note": "HL xyz perps trade 24/7 and are shown only for distance; the state changes on official Yahoo daily closes only."
+  }
+ },
+ "phase": {
+  "ts": "2026-12-12T15:36:23+02:00",
+  "ts_cy": "Sat 12 Dec 2026 15:36 Cyprus",
+  "age_h": 3.4,
+  "stale": false,
+  "trial": {
+   "start": "2026-12-06",
+   "eval": "2026-12-20",
+   "approved": "Wendel 6 Dec 2026 11:14 Cyprus (t1178u)"
+  },
+  "equity": {
+   "phase": "MID",
+   "counts": {
+    "EARLY": 2,
+    "MID": 3,
+    "LATE": 0,
+    "BEAR": 1
+   },
+   "votes_cast": 6,
+   "confidence": 0.5,
+   "why": "most votes MID (3)",
+   "criteria": [
+    {
+     "id": "E1",
+     "name": "S&P distance from 52-week high",
+     "value": -9.63,
+     "unit": "%",
+     "vote": "MID",
+     "detail": "S&P 7066.17 (2026-12-11) vs 52w high 7818.93 (2026-10-06)",
+     "rule": "≤ −20% BEAR · −20…−10% EARLY · −10…−4% MID · > −4% LATE"
+    },
+    {
+     "id": "E2",
+     "name": "Rally off the 52-week low",
+     "value": 11.39,
+     "unit": "%",
+     "vote": "EARLY",
+     "detail": "52w low 6343.72 (2026-03-30)",
+     "rule": "< +5% BEAR · +5…+20% EARLY · +20…+40% MID · > +40% LATE"
+    },
+    {
+     "id": "E3",
+     "name": "Time since the 52-week low",
+     "value": 0.706,
+     "unit": "share of 252 sessions",
+     "vote": "MID",
+     "detail": "178 sessions since the 52w low",
+     "rule": "< 10 sessions and rally < 5% BEAR · ≤ 25% of 252 sessions EARLY · 25–75% MID · > 75% LATE"
+    },
+    {
+     "id": "E4",
+     "name": "Breadth: % of tracked US stocks above 200dma",
+     "value": 25.7,
+     "unit": "% above 200dma",
+     "vote": "BEAR",
+     "detail": "18/70 tracked HL-xyz US stocks above 200dma; 20 sessions ago 35.7% (chg -10.0pt); above 50dma 18.6%",
+     "rule": "< 30% BEAR · 30–60% and rising ≥ +5pt in 20 sessions EARLY · ≥ 60% MID · 30–60% not rising with S&P within 5% of high LATE · else MID"
+    },
+    {
+     "id": "E5",
+     "name": "VIX level and term structure",
+     "value": 23.25,
+     "unit": "VIX close",
+     "vote": "EARLY",
+     "detail": "VIX 23.25 (2026-12-11), VIX3M 24.22, VIX/VIX3M 0.960 (contango), VIX9D 23.29, 63-session peak 35.89, 20d avg 24.21 (falling vs avg)",
+     "rule": "VIX ≥ 30 or VIX/VIX3M > 1.05 BEAR · 63-session peak ≥ 25, VIX ≤ 0.8 × peak and ratio < 1 EARLY · VIX < 14 and ratio < 0.85 LATE · else MID"
+    },
+    {
+     "id": "E6",
+     "name": "Positioning: mean annualised funding of 10 xyz index/megacap perps",
+     "value": 6.34,
+     "unit": "% apr (mean)",
+     "vote": "MID",
+     "detail": "mean current funding of 10 xyz index/megacap perps; their OI 1784.4M USD (info)",
+     "rule": "< 0% EARLY · 0–25% MID · > 25% LATE"
+    },
+    {
+     "id": "E7",
+     "name": "Trend: S&P vs 200dma and its 20-session slope",
+     "value": -4.18,
+     "unit": "% vs 200dma",
+     "vote": null,
+     "detail": "200dma 7374.1 (20-session slope +0.50%), 50dma 7509.7, golden cross none in 126 sessions",
+     "rule": "below a falling 200dma BEAR · above a rising 200dma with a golden cross ≤ 63 sessions ago EARLY · otherwise abstains"
+    }
+   ]
+  },
+  "crypto": {
+   "phase": "BEAR",
+   "counts": {
+    "EARLY": 2,
+    "MID": 1,
+    "LATE": 0,
+    "BEAR": 2
+   },
+   "votes_cast": 5,
+   "confidence": 0.4,
+   "why": "BEAR votes 2 incl. trend",
+   "criteria": [
+    {
+     "id": "C1",
+     "name": "BTC distance from 365-day high",
+     "value": -50.65,
+     "unit": "%",
+     "vote": "BEAR",
+     "detail": "BTC 47824 vs 365d high 96917 (2026-01-14) [HL BTC 1d]",
+     "rule": "≤ −40% BEAR · −40…−20% EARLY · −20…−8% MID · > −8% LATE"
+    },
+    {
+     "id": "C2",
+     "name": "BTC rally off the 365-day low",
+     "value": 10.97,
+     "unit": "%",
+     "vote": "EARLY",
+     "detail": "365d low close 43095 (2026-12-05)",
+     "rule": "< +10% BEAR · +10…+50% EARLY · +50…+150% MID · > +150% LATE"
+    },
+    {
+     "id": "C3",
+     "name": "Time since the 365-day low",
+     "value": 0.019,
+     "unit": "share of 365 days",
+     "vote": "EARLY",
+     "detail": "7 days since the 365d low",
+     "rule": "< 14 days and rally < 10% BEAR · ≤ 25% of 365 days EARLY · 25–75% MID · > 75% LATE"
+    },
+    {
+     "id": "C4",
+     "name": "BTC funding, 7-day mean, annualised",
+     "value": 7.54,
+     "unit": "% apr",
+     "vote": "MID",
+     "detail": "7d mean 7.54% apr (168 hourly prints), now 10.95% apr; HL base rate ~ +11% apr",
+     "rule": "< +5% EARLY · +5…+20% MID · > +20% LATE"
+    },
+    {
+     "id": "C5",
+     "name": "BTC open-interest change over ≥ 14 days",
+     "value": null,
+     "unit": "% OI change >=14d",
+     "vote": null,
+     "detail": "OI now 2.162B USD; abstains until 14 days of snapshots (history starts 6 Dec 2026)",
+     "rule": "price down and OI down > 20% EARLY · price up and OI up > 30% LATE · else MID · abstains until 14 days of snapshots exist"
+    },
+    {
+     "id": "C6",
+     "name": "Trend: BTC vs 200dma and its 20-day slope",
+     "value": -31.56,
+     "unit": "% vs 200dma",
+     "vote": "BEAR",
+     "detail": "200dma 69875 (20d slope -3.44%), golden cross 95 d ago",
+     "rule": "below a falling 200dma BEAR · above a rising 200dma with a golden cross ≤ 63 days ago EARLY · otherwise abstains"
+    }
+   ]
+  }
+ },
+ "info": {
+  "geo": {
+   "level": "ELEVATED",
+   "direction": "bearish",
+   "expires_cy": "Sun 13 Dec 2026 15:45 Cyprus",
+   "since_cy": "Fri 11 Dec 2026 15:45 Cyprus",
+   "effect": "none (CALM/ELEVATED: info only)",
+   "events": [
+    "11 Dec Fri morning: Saudi-led coalition (spokesman Turki al-Maliki) says air defenses intercepted and destroyed two Houthi drones launched t",
+    "11 Dec (Fri): UKMTO 240/26 - tanker struck by unknown projectile near Khasab, Oman (Strait of Hormuz); no crew/environmental damage reported"
+   ],
+   "unverified": 71,
+   "reads": {
+    "equities": "info only; ongoing-conflict noise is priced (S&P +2.3% on 9 Nov despite tanker hits)",
+    "oil": "two-way; risk premium already in",
+    "gold": "no geo edge; gold trades USD/rates",
+    "crypto": "no reliable sign"
+   }
+  },
+  "fed": {
+   "next_meeting": "26–27 Jan 2027 FOMC",
+   "target": "4.00-4.25%",
+   "kalshi": {
+    "hike_25": 0.735,
+    "hold": 0.245,
+    "any_hike": 0.76,
+    "cut": 0.01,
+    "as_of_cy": "Sat 12 Dec 2026 15:40 Cyprus"
+   },
+   "polymarket": {
+    "hike_25": 0.745,
+    "hold": 0.225,
+    "any_hike": 0.7575,
+    "as_of_cy": "Sat 12 Dec 2026 15:40 Cyprus"
+   },
+   "delta_vs_prev_morning": {
+    "kalshi_hike_pt": 9.0,
+    "polymarket_hike_pt": 8.0,
+    "driver": "Fri 11 Dec Fed speakers: Waller said the projections lock in a January hike; Cook said two or three more hikes are in order (investinglive, Yahoo Finance, Reuters/Investing.com)"
+   },
+   "last_decision": {
+    "meeting": "2026-12-09",
+    "result": "Hike 25bps",
+    "target_after": "4.00-4.25%"
+   },
+   "effect": "info only: read as the rates driver in the regime note; never an automatic flip, open or close"
+  },
+  "ipo": {
+   "event": "Anthropic IPO funding drain",
+   "file_level": "ACTIVE",
+   "expires_cy": "Sat 21 Nov 2026 23:00 Cyprus",
+   "expired": true,
+   "effect": "none: not read by the state machine; the 10 Nov funding-drain window ended"
+  },
+  "ampel": {
+   "key": "2026-12-12",
+   "ts_cy": "Sat 12 Dec 2026 15:33 Cyprus",
+   "equity": {
+    "state": "GREEN",
+    "clause": "unchanged (latched)",
+    "inputs": {
+     "bar": "2026-12-11",
+     "spx": 7066.2,
+     "m50": 7509.7,
+     "m200": 7374.1,
+     "vix": 23.25,
+     "vix_vix3m": 0.96,
+     "spx_1d_pct": 0.28,
+     "dd20_pct": -6.55,
+     "dist50_pct": -5.91,
+     "dist200_pct": -4.18,
+     "rsi14": 57.3,
+     "stress_score": 1,
+     "stress_close": false,
+     "rsp_hyg_last_bar": "2026-12-11",
+     "note": "RSP/SPY/HYG/IEF forward-filled to the SPX bar"
+    },
+    "blood": {
+     "flags": {
+      "vix_spike": false,
+      "vix_backwardation": false,
+      "spx_dd20": true,
+      "spx_day": false
+     },
+     "n": 1,
+     "state": "-"
+    },
+    "euphoria": {
+     "flags": {
+      "vix_complacent": false,
+      "spx_above50": false,
+      "spx_rsi75": false,
+      "spx_above200_12": false
+     },
+     "n": 0,
+     "state": "-"
+    }
+   },
+   "crypto": {
+    "state": "RED",
+    "clause": "weekly close < 20w SMA",
+    "inputs": {
+     "bar": "2026-12-11",
+     "btc": 46930,
+     "m50": 65664,
+     "m200": 69977,
+     "w20": 72628,
+     "dist50_pct": -28.5,
+     "dd60_pct": -44.1,
+     "d1_pct": 0.11,
+     "d3_pct": -0.78,
+     "rsi14": 28.1
+    },
+    "blood": {
+     "flags": {
+      "btc_dd60_25": true,
+      "btc_day_8": false,
+      "fear_greed_le20": true,
+      "btc_funding_neg": false,
+      "oi_flush": false,
+      "fleet_breadth_panic": false
+     },
+     "n": 2,
+     "state": "-"
+    },
+    "euphoria": {
+     "flags": {
+      "btc_above50_25": false,
+      "btc_rsi80": false,
+      "fear_greed_ge80": false,
+      "btc_funding_hot": false,
+      "oi_surge": false
+     },
+     "n": 0,
+     "state": "-"
+    }
+   },
+   "broken": "OK",
+   "flagged": [],
+   "fear_greed": 7,
+   "note": "Shadow test 8–22 Dec 2026, log only: no opens, cancels or closes depend on it"
+  },
+  "hl_marks": {
+   "xyz:SP500": 7098.55,
+   "xyz:XYZ100": 26382.5,
+   "xyz:SOXL": 34.4995,
+   "xyz:SMH": 431.405,
+   "BTC": 48104.5,
+   "ETH": 1468.15
+  }
+ },
+ "composition": {
+  "states": [
+   {
+    "id": "none",
+    "label": "none",
+    "fires": "No turn pattern",
+    "desks": "Read regime.md as written."
+   },
+   {
+    "id": "WASHOUT",
+    "label": "WASHOUT",
+    "fires": "≥ 2 washout signals on one daily bar",
+    "desks": "Blood in the street: a marker, not a sell signal."
+   },
+   {
+    "id": "TURN-WATCH",
+    "label": "TURN-WATCH",
+    "fires": "≥ 2 turn signals, within 10 sessions of a washout day or S&P ≥ 4% off its 20d high",
+    "desks": "Early turn."
+   },
+   {
+    "id": "RECOVERY",
+    "label": "RECOVERY",
+    "fires": "≥ 3 turn signals AND ≥ 1 reclaim on one bar",
+    "desks": "Confirmed turn, bullish flip."
+   },
+   {
+    "id": "BEAR-TURN",
+    "label": "BEAR-TURN",
+    "fires": "≥ 2 bear signals AND ≥ 1 break, from none/RISK-OFF, S&P < 4% off its high",
+    "desks": "Bearish flip."
+   },
+   {
+    "id": "RISK-OFF",
+    "label": "RISK-OFF",
+    "fires": "From RECOVERY: S&P close < washout low, VIX > prior 10d max, or VIX/VIX3M > 1 for 2 closes",
+    "desks": "Recovery failed, bearish flip."
+   }
+  ],
+  "transitions": [
+   {
+    "n": 1,
+    "frm": "any state",
+    "to": "WASHOUT",
+    "cond": "≥ 2 of the 6 washout signals on the bar (W1–W6). Resets the 10-session washout clock; the washout low is recorded. Bearish flip when coming from none or RECOVERY."
+   },
+   {
+    "n": 2,
+    "frm": "WASHOUT / none",
+    "to": "TURN-WATCH",
+    "cond": "≥ 2 of the 5 turn signals (T1–T5) while within 10 sessions of a washout day or the S&P is ≥ 4% below its 20d high."
+   },
+   {
+    "n": 3,
+    "frm": "WASHOUT / TURN-WATCH / none",
+    "to": "RECOVERY",
+    "cond": "≥ 3 turn signals AND ≥ 1 reclaim (R1–R4) on the same bar, under the same 10-session / −4% gate. Bullish flip."
+   },
+   {
+    "n": 4,
+    "frm": "RECOVERY",
+    "to": "RISK-OFF",
+    "cond": "S&P close below the washout low, OR VIX above the highest of the previous 10 closes, OR VIX/VIX3M > 1 on 2 consecutive closes. A 2-signal washout on the same bar wins and gives WASHOUT instead. Bearish flip."
+   },
+   {
+    "n": 5,
+    "frm": "none / RISK-OFF",
+    "to": "BEAR-TURN",
+    "cond": "≥ 2 bear signals (B1–B4) AND ≥ 1 break (K1–K4), and the S&P is less than 4% below its 20d high. Stays until the S&P closes above its prior 5d high close. Bearish flip."
+   },
+   {
+    "n": 6,
+    "frm": "WASHOUT / TURN-WATCH",
+    "to": "none",
+    "cond": "No 2-signal washout day for 10 sessions AND the S&P is less than 4% below its 20d high. Until then the state is held."
+   }
+  ]
+ },
+ "how_to_read": {
+  "states": [
+   {
+    "id": "WASHOUT",
+    "title": "WASHOUT: blood in the street",
+    "do": [
+     "New index/dip longs only as PLANNED, chart-checked resting limits (about 3% below market or at the nearest real pullback level), or a good-price market buy under the 5 Dec standing orders. Never chase.",
+     "No AGAINST essay is needed for a dip-long; the card still needs base thesis, trigger and a thesis-dead (rule 28).",
+     "Resting entries stay live through CPI/NFP/FOMC unless the print is in the card's thesis-dead (Wendel 10 Dec).",
+     "Shorts only with the extra-high-conviction checklist and a full target (last rung closes everything).",
+     "Entering WASHOUT from none/RECOVERY is stamped as a BEARISH flip, but a flip never closes anything (12 Dec 2026): every open position gets a THESIS_REVIEW flag instead (check driver/thesis; close only on thesis-dead)."
+    ],
+    "dont": [
+     "WASHOUT index probes were abolished on 5 Dec: no probe cards, no 1/desk/day cap.",
+     "A new low is not thesis-dead."
+    ]
+   },
+   {
+    "id": "TURN-WATCH",
+    "title": "TURN-WATCH: early turn",
+    "do": [
+     "Equity/semis longs count as WITH.",
+     "At least 1 long card per thinking desk per day.",
+     "Last-look may not PASS only because of RISK-OFF or an upcoming CPI; idiosyncratic risk, chase or liquidity can still PASS."
+    ],
+    "dont": [
+     "No bullish flip yet: shorts are not closed."
+    ]
+   },
+   {
+    "id": "RECOVERY",
+    "title": "RECOVERY: confirmed turn (bullish flip)",
+    "do": [
+     "Longs are WITH; index/semis shorts need an AGAINST essay.",
+     "2 cards per hunter per day; fleet goal about 1.6+ fills/day.",
+     "Bullish flip: close open shorts (profitable ones at once; losing ones Chieff decides)."
+    ],
+    "dont": [
+     "Never Team 11, never manual adds."
+    ]
+   },
+   {
+    "id": "BEAR-TURN",
+    "title": "BEAR-TURN / RISK-OFF: bearish flip",
+    "do": [
+     "No auto-close (12 Dec 2026): every open position gets a THESIS_REVIEW flag; close only on thesis-dead.",
+     "Short cards in liquid index/sector names count as WITH (extra-high conviction, 3-rung ladder, full-close target).",
+     "Losing longs wait for strength or thesis-dead."
+    ],
+    "dont": [
+     "Resting long limits are NOT cancelled automatically."
+    ]
+   },
+   {
+    "id": "none",
+    "title": "none",
+    "do": [
+     "No turn signal: use regime.md as written."
+    ],
+    "dont": []
+   }
+  ],
+  "always": [
+   "No price stops. A price level is only a re-check marker; it asks for a thesis check, it does not sell. (A runner whose thesis check gets no verdict within 30 minutes is closed reduce-only: rule 22.)",
+   "Close ONLY when the thesis is dead (driver- or regime-based). A new low is not thesis-dead.",
+   "A bear-turn or bearish flip never auto-cancels resting long limits (Wendel 8 Dec contrarian order); they are re-checked at dated events.",
+   "Geo level and Fed odds are read in the regime note; they never open or close a position on their own.",
+   "Contrarian (Wendel 8 Dec): buy blood in the streets; close and possibly short when everyone is euphoric.",
+   "Sizing is not changed by the state: 5–20% of the wallet by conviction (default 20%), isolated 3x."
+  ],
+  "tp": [
+   {
+    "phase": "EARLY",
+    "longs": "WIDE: rung 1 = next-but-one real resistance (nearest skipped), rung 2 = next-but-one after it, target rung pushed out to the next real level.",
+    "shorts": "TIGHT: nearest supports."
+   },
+   {
+    "phase": "MID",
+    "longs": "Unchanged ladder: 25/25/25 + 25% free runner (TP1 at the first real resistance, +8–12%, max +15%).",
+    "shorts": "Unchanged: 25% / 25% / 50% = full close at the target (no runner)."
+   },
+   {
+    "phase": "LATE",
+    "longs": "TIGHT: nearest real levels; target capped at the 3rd nearest level, never beyond the card target.",
+    "shorts": "WIDE: full close at the farther target."
+   },
+   {
+    "phase": "BEAR",
+    "longs": "Same as LATE (TIGHT).",
+    "shorts": "Same as LATE (WIDE)."
+   }
+  ]
+ },
+ "history": [
+  {
+   "date": "2026-10-30",
+   "state": "none",
+   "flip": null,
+   "close": 7580.1,
+   "day_pct": -1.82,
+   "vix": 19.4,
+   "w": 0,
+   "t": 0,
+   "r": 0,
+   "b": 1,
+   "k": 2
+  },
+  {
+   "date": "2026-11-02",
+   "state": "BEAR-TURN",
+   "flip": "bearish",
+   "close": 7541.4,
+   "day_pct": -0.51,
+   "vix": 21.1,
+   "w": 1,
+   "t": 0,
+   "r": 0,
+   "b": 3,
+   "k": 2
+  },
+  {
+   "date": "2026-11-03",
+   "state": "BEAR-TURN",
+   "flip": null,
+   "close": 7568.9,
+   "day_pct": 0.36,
+   "vix": 20.8,
+   "w": 0,
+   "t": 0,
+   "r": 0,
+   "b": 0,
+   "k": 0
+  },
+  {
+   "date": "2026-11-04",
+   "state": "BEAR-TURN",
+   "flip": null,
+   "close": 7688.6,
+   "day_pct": 1.58,
+   "vix": 16.6,
+   "w": 0,
+   "t": 2,
+   "r": 0,
+   "b": 1,
+   "k": 0
+  },
+  {
+   "date": "2026-11-05",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 7353.7,
+   "day_pct": -4.36,
+   "vix": 28.2,
+   "w": 4,
+   "t": 0,
+   "r": 0,
+   "b": 3,
+   "k": 3
+  },
+  {
+   "date": "2026-11-06",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 7376.9,
+   "day_pct": 0.31,
+   "vix": 25.6,
+   "w": 3,
+   "t": 1,
+   "r": 0,
+   "b": 1,
+   "k": 0
+  },
+  {
+   "date": "2026-11-09",
+   "state": "TURN-WATCH",
+   "flip": null,
+   "close": 7549.9,
+   "day_pct": 2.35,
+   "vix": 19.9,
+   "w": 0,
+   "t": 3,
+   "r": 0,
+   "b": 1,
+   "k": 0
+  },
+  {
+   "date": "2026-11-10",
+   "state": "TURN-WATCH",
+   "flip": null,
+   "close": 7520.9,
+   "day_pct": -0.38,
+   "vix": 19.5,
+   "w": 0,
+   "t": 1,
+   "r": 0,
+   "b": 0,
+   "k": 0
+  },
+  {
+   "date": "2026-11-11",
+   "state": "TURN-WATCH",
+   "flip": null,
+   "close": 7619.4,
+   "day_pct": 1.31,
+   "vix": 17.5,
+   "w": 0,
+   "t": 3,
+   "r": 0,
+   "b": 1,
+   "k": 0
+  },
+  {
+   "date": "2026-11-12",
+   "state": "TURN-WATCH",
+   "flip": null,
+   "close": 7592.4,
+   "day_pct": -0.35,
+   "vix": 18.7,
+   "w": 0,
+   "t": 1,
+   "r": 0,
+   "b": 2,
+   "k": 1
+  },
+  {
+   "date": "2026-11-13",
+   "state": "TURN-WATCH",
+   "flip": null,
+   "close": 7561.7,
+   "day_pct": -0.4,
+   "vix": 19.3,
+   "w": 0,
+   "t": 0,
+   "r": 0,
+   "b": 2,
+   "k": 0
+  },
+  {
+   "date": "2026-11-16",
+   "state": "TURN-WATCH",
+   "flip": null,
+   "close": 7416.6,
+   "day_pct": -1.92,
+   "vix": 22.9,
+   "w": 0,
+   "t": 0,
+   "r": 0,
+   "b": 4,
+   "k": 2
+  },
+  {
+   "date": "2026-11-17",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 7340.5,
+   "day_pct": -1.03,
+   "vix": 25.5,
+   "w": 3,
+   "t": 0,
+   "r": 0,
+   "b": 3,
+   "k": 2
+  },
+  {
+   "date": "2026-11-18",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 7323.6,
+   "day_pct": -0.23,
+   "vix": 24.6,
+   "w": 2,
+   "t": 0,
+   "r": 0,
+   "b": 2,
+   "k": 1
+  },
+  {
+   "date": "2026-11-19",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 7175.8,
+   "day_pct": -2.02,
+   "vix": 28.4,
+   "w": 4,
+   "t": 0,
+   "r": 0,
+   "b": 4,
+   "k": 2
+  },
+  {
+   "date": "2026-11-20",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 6910.4,
+   "day_pct": -3.7,
+   "vix": 35.9,
+   "w": 4,
+   "t": 0,
+   "r": 0,
+   "b": 4,
+   "k": 2
+  },
+  {
+   "date": "2026-11-23",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 7237.2,
+   "day_pct": 4.73,
+   "vix": 26.6,
+   "w": 3,
+   "t": 2,
+   "r": 0,
+   "b": 0,
+   "k": 0
+  },
+  {
+   "date": "2026-11-24",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 7201.1,
+   "day_pct": -0.5,
+   "vix": 26.4,
+   "w": 3,
+   "t": 0,
+   "r": 0,
+   "b": 1,
+   "k": 0
+  },
+  {
+   "date": "2026-11-25",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 7182.8,
+   "day_pct": -0.25,
+   "vix": 28.3,
+   "w": 4,
+   "t": 0,
+   "r": 0,
+   "b": 0,
+   "k": 0
+  },
+  {
+   "date": "2026-11-27",
+   "state": "RECOVERY",
+   "flip": "bullish",
+   "close": 7297.5,
+   "day_pct": 1.6,
+   "vix": 23.8,
+   "w": 1,
+   "t": 4,
+   "r": 1,
+   "b": 0,
+   "k": 0
+  },
+  {
+   "date": "2026-11-30",
+   "state": "RECOVERY",
+   "flip": null,
+   "close": 7344.7,
+   "day_pct": 0.65,
+   "vix": 22.0,
+   "w": 0,
+   "t": 1,
+   "r": 2,
+   "b": 0,
+   "k": 0
+  },
+  {
+   "date": "2026-12-01",
+   "state": "RECOVERY",
+   "flip": null,
+   "close": 7404.2,
+   "day_pct": 0.81,
+   "vix": 19.3,
+   "w": 0,
+   "t": 2,
+   "r": 4,
+   "b": 2,
+   "k": 0
+  },
+  {
+   "date": "2026-12-02",
+   "state": "RECOVERY",
+   "flip": null,
+   "close": 7401.3,
+   "day_pct": -0.04,
+   "vix": 18.4,
+   "w": 0,
+   "t": 1,
+   "r": 2,
+   "b": 1,
+   "k": 0
+  },
+  {
+   "date": "2026-12-03",
+   "state": "RECOVERY",
+   "flip": null,
+   "close": 7406.0,
+   "day_pct": 0.06,
+   "vix": 18.5,
+   "w": 0,
+   "t": 2,
+   "r": 4,
+   "b": 1,
+   "k": 0
+  },
+  {
+   "date": "2026-12-04",
+   "state": "RECOVERY",
+   "flip": null,
+   "close": 7297.1,
+   "day_pct": -1.47,
+   "vix": 21.7,
+   "w": 0,
+   "t": 0,
+   "r": 0,
+   "b": 1,
+   "k": 3
+  },
+  {
+   "date": "2026-12-07",
+   "state": "RECOVERY",
+   "flip": null,
+   "close": 7222.5,
+   "day_pct": -1.02,
+   "vix": 23.3,
+   "w": 1,
+   "t": 0,
+   "r": 0,
+   "b": 3,
+   "k": 2
+  },
+  {
+   "date": "2026-12-08",
+   "state": "RECOVERY",
+   "flip": null,
+   "close": 7257.1,
+   "day_pct": 0.48,
+   "vix": 21.8,
+   "w": 0,
+   "t": 0,
+   "r": 0,
+   "b": 0,
+   "k": 0
+  },
+  {
+   "date": "2026-12-09",
+   "state": "RECOVERY",
+   "flip": null,
+   "close": 7258.1,
+   "day_pct": 0.01,
+   "vix": 20.7,
+   "w": 0,
+   "t": 2,
+   "r": 0,
+   "b": 0,
+   "k": 0
+  },
+  {
+   "date": "2026-12-10",
+   "state": "WASHOUT",
+   "flip": "bearish",
+   "close": 7046.6,
+   "day_pct": -2.91,
+   "vix": 26.2,
+   "w": 4,
+   "t": 0,
+   "r": 0,
+   "b": 4,
+   "k": 2
+  },
+  {
+   "date": "2026-12-11",
+   "state": "WASHOUT",
+   "flip": null,
+   "close": 7066.2,
+   "day_pct": 0.28,
+   "vix": 23.2,
+   "w": 1,
+   "t": 1,
+   "r": 0,
+   "b": 1,
+   "k": 0
+  }
+ ],
+ "narrative": {
+  "lines": {},
+  "note_mtime_cy": "Sat 12 Dec 2026 16:52 Cyprus"
+ },
+ "audit": [
+  {
+   "id": "bear_from_washout",
+   "severity": "logic",
+   "text": "The published 'BEAR-TURN break' levels (S&P below the 5d low, NDX below the 5d low) cannot produce BEAR-TURN while the state is WASHOUT: the code only evaluates BEAR-TURN from state none or RISK-OFF and only when the S&P is less than 4% off its 20d high. In WASHOUT a break just adds to the break and bear counts and the state stays WASHOUT."
+  },
+  {
+   "id": "recovery_needs_three",
+   "severity": "logic",
+   "text": "RECOVERY needs at least 3 turn signals and a reclaim on the same daily bar, not just a close above 7,258 / 26,852: a close above those levels is only the reclaim half. Broad-up-day alone needs S&P ≥ +1.2%, and a 5d-high reclaim needs more than that."
+  },
+  {
+   "id": "level_windows",
+   "severity": "minor",
+   "text": "turn_state.json's 'trigger_levels_next_close' uses today's 20-bar windows (it keeps the oldest bar and leaves out the new close), so a few levels differ slightly from the exact next-bar thresholds shown here (S&P 20dma: published 7267.5 vs exact next-bar 7252.06; NDX 20dma: published 26764.6 vs exact next-bar 26702.6; S&P −5% from 20d high: published 7183.6 vs exact next-bar 7045.76). The panel shows the exact ones."
+  },
+  {
+   "id": "k2k4",
+   "severity": "minor",
+   "text": "The 20dma cross-down breaks (K2, K4) can only fire on the day of a fresh cross. When the index already sits below its 20dma (as now) they cannot fire, yet turn_state lists the 20dma among the 'BEAR-TURN break' levels."
+  },
+  {
+   "id": "washout_bearish_flip",
+   "severity": "info",
+   "text": "WASHOUT entered from none/RECOVERY is stamped as a BEARISH flip (rule 7 in the 9 Nov addendum). Since 12 Dec 2026 (Wendel, voice call; CORE_CARD rule 33) a flip NEVER auto-closes: tp_rule.py watch no longer writes REGIME_CLOSE flags (the 10 old ones are archived in exits/discarded-20261212/). Any regime change instead raises a THESIS_REVIEW flag for every open position: check driver/thesis, close only on thesis-dead."
+  },
+  {
+   "id": "geo_scope",
+   "severity": "info",
+   "text": "Geo is info-only at CALM and ELEVATED. Only ESCALATION, SEVERE and DEESCALATION adjust today's state (SEVERE → BEAR-TURN/RISK-OFF at once; ESCALATION blocks RECOVERY and eases BEAR-TURN; DEESCALATION eases RECOVERY to 2 turn signals + reclaim). It never opens or closes anything itself."
+  },
+  {
+   "id": "ampel_vs_regime",
+   "severity": "info",
+   "text": "Ampel v2 (shadow) can disagree with the regime state: its equity light stays GREEN until the S&P is below its 50dma with a stress score ≥ 2 for two closes, so it is GREEN while the regime says WASHOUT. They measure different things and the Ampel is log-only until the 22 Dec review."
+  }
+ ],
+ "code": {
+  "hashes": {
+   "regime_turn.py": "eeb913582bef",
+   "phase.py": "1c3c5b8d7bc5",
+   "geo_signal.py": "bb40f2bc434e"
+  },
+  "documented": {
+   "regime_turn.py": "eeb913582bef",
+   "phase.py": "e5bd3abd9f48",
+   "geo_signal.py": "bb40f2bc434e"
+  },
+  "docs_stale": true
+ }
+}
