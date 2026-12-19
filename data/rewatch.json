@@ -1,0 +1,25 @@
+{
+ "title": "Re-entry watch",
+ "generated_at": "2026-12-19T14:47:24+02:00",
+ "rule": "Entry orders cancelled while more than 30% away from entry are watched; one alert when the price returns within 10% of the old entry; re-arm only after it moves beyond 15% again.",
+ "last_check": "2026-12-19T14:47:24+02:00",
+ "count": 1,
+ "watches": [
+  {
+   "coin": "xyz:MINIMAX",
+   "desk": "ChinaLong",
+   "side": "buy",
+   "old_entry": 18.8,
+   "alert_at_or_below": 20.68,
+   "alert_zone": "within 10% of 18.80",
+   "price": 28.8115,
+   "distance_pct": 53.25,
+   "state": "armed",
+   "alerts": 0,
+   "last_alert_at": null,
+   "cancel_time": "2026-12-12T16:32:12-08:00",
+   "source": "manual",
+   "card_id": "Theme-20261205-1340-MINIMAX-long"
+  }
+ ]
+}

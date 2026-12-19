@@ -1,0 +1,224 @@
+{
+ "v": 1,
+ "fetchedAt": 1797684445489,
+ "books": {
+  "team8": {
+   "equity": 891.19,
+   "gross": 159.97,
+   "committed": 0.0,
+   "net": 159.97,
+   "restingEntries": 0,
+   "order20Margin": 31.99,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "team6": {
+   "equity": 495.28,
+   "gross": 495.28,
+   "committed": 0.0,
+   "net": 495.28,
+   "restingEntries": 0,
+   "order20Margin": 99.06,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "alpha": {
+   "equity": 608.42,
+   "gross": 557.78,
+   "committed": 334.3,
+   "net": 223.48,
+   "restingEntries": 3,
+   "order20Margin": 111.56,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "team7": {
+   "equity": 601.14,
+   "gross": 601.14,
+   "committed": 0.0,
+   "net": 601.14,
+   "restingEntries": 0,
+   "order20Margin": 120.23,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "pace": {
+   "equity": 4639.6,
+   "gross": 929.67,
+   "committed": 534.46,
+   "net": 395.21,
+   "restingEntries": 4,
+   "order20Margin": 185.93,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "team5": {
+   "equity": 554.58,
+   "gross": 554.58,
+   "committed": 0.0,
+   "net": 554.58,
+   "restingEntries": 0,
+   "order20Margin": 110.92,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "beta": {
+   "equity": 566.29,
+   "gross": 66.82,
+   "committed": 33.28,
+   "net": 33.54,
+   "restingEntries": 1,
+   "order20Margin": 13.36,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "team9": {
+   "equity": 525.06,
+   "gross": 525.06,
+   "committed": 0.0,
+   "net": 525.06,
+   "restingEntries": 0,
+   "order20Margin": 105.01,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "team10": {
+   "equity": 612.56,
+   "gross": 293.83,
+   "committed": 0.0,
+   "net": 293.83,
+   "restingEntries": 0,
+   "order20Margin": 58.77,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "team1": {
+   "equity": 501.26,
+   "gross": 501.26,
+   "committed": 0.0,
+   "net": 501.26,
+   "restingEntries": 0,
+   "order20Margin": 100.25,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "chieff": {
+   "equity": 492.38,
+   "gross": 492.38,
+   "committed": 0.0,
+   "net": 492.38,
+   "restingEntries": 0,
+   "order20Margin": 98.48,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "spacex": {
+   "equity": 499.6,
+   "gross": 499.6,
+   "committed": 0.0,
+   "net": 499.6,
+   "restingEntries": 0,
+   "order20Margin": 99.92,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "team3": {
+   "equity": 492.29,
+   "gross": 367.31,
+   "committed": 113.75,
+   "net": 253.57,
+   "restingEntries": 2,
+   "order20Margin": 73.46,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "twin": {
+   "equity": 545.77,
+   "gross": 498.42,
+   "committed": 388.22,
+   "net": 110.2,
+   "restingEntries": 4,
+   "order20Margin": 99.68,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "team7earnings": {
+   "equity": 578.21,
+   "gross": 364.88,
+   "committed": 145.75,
+   "net": 219.14,
+   "restingEntries": 2,
+   "order20Margin": 72.98,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "twinasia": {
+   "equity": 201.07,
+   "gross": 124.41,
+   "committed": 24.85,
+   "net": 99.57,
+   "restingEntries": 1,
+   "order20Margin": 24.88,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "pace2": {
+   "equity": 967.08,
+   "gross": 956.2,
+   "committed": 381.84,
+   "net": 574.36,
+   "restingEntries": 2,
+   "order20Margin": 191.24,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "spacex2": {
+   "equity": 201.17,
+   "gross": 201.17,
+   "committed": 39.61,
+   "net": 161.56,
+   "restingEntries": 1,
+   "order20Margin": 40.23,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "alpha2": {
+   "equity": 199.6,
+   "gross": 199.6,
+   "committed": 0.0,
+   "net": 199.6,
+   "restingEntries": 0,
+   "order20Margin": 39.92,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "chinalong": {
+   "equity": 4094.97,
+   "gross": 2832.47,
+   "committed": 0.0,
+   "net": 2832.47,
+   "restingEntries": 0,
+   "order20Margin": 566.49,
+   "order20BelowMin": false,
+   "canFundMin": true
+  },
+  "chinashort": {
+   "equity": 198.83,
+   "gross": 198.83,
+   "committed": 0.0,
+   "net": 198.83,
+   "restingEntries": 0,
+   "order20Margin": 39.77,
+   "order20BelowMin": false,
+   "canFundMin": true
+  }
+ },
+ "total": {
+  "books": 21,
+  "equity": 18466.35,
+  "gross": 11420.66,
+  "committed": 1996.06,
+  "net": 9424.63
+ },
+ "note": "net = free after resting entry limits (spot USDC total-hold + withdrawable main/xyz/para/io); gross = before resting entries (equity - position margin)"
+}

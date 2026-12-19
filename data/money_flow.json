@@ -1,0 +1,11649 @@
+{
+ "schema": 1,
+ "card": "Money Flow",
+ "generated_at": "2026-12-19T14:46:28+02:00",
+ "generated_cy": "Sat 19 Dec 2026 14:46 Cyprus",
+ "composite": -24.0,
+ "status": "SHORT",
+ "scale": "-100 money leaving risk .. +100 money flowing into risk; LONG >= +20, SHORT <= -20",
+ "coverage": 1.0,
+ "weights": {
+  "options": 25,
+  "etf": 25,
+  "sector": 15,
+  "crypto": 12,
+  "ratings": 10,
+  "cot": 7,
+  "mmf": 6
+ },
+ "weights_note": "Proposed weights: options net premium 25, ETF flows 25, sector flow 15, crypto flow 12, ratings 10, COT 7, money market funds 6 (weekly rows low). Composite = weighted mean of available rows (weights renormalised if a row is missing).",
+ "uw_calls_per_day": 0,
+ "label": "UNTESTED",
+ "note": "Display only, not a trade signal.",
+ "lines": [
+  {
+   "key": "options",
+   "label": "Options net premium (calls \u2212 puts)",
+   "weight": 25,
+   "score": -2.8,
+   "lean": "NEUTRAL",
+   "detail": "market tide +$85M net calls\u2212puts; SPX \u2212$1.16B (2026-12-17 session), SPY+QQQ +$23M; our names 15/28 call-skewed",
+   "asof": "2026-12-18",
+   "updated_at": "2026-12-19T06:31:21+02:00",
+   "updated_cy": "Sat 19 Dec 2026 06:31 Cyprus",
+   "age_min": 495,
+   "stale": false,
+   "interval_h": 6.0,
+   "source": "Unusual Whales cache (market-tide + screener/stocks of the watchlist + SPX net-prem-ticks), 0 extra calls",
+   "missing": "AAVE, BRENTOIL, BTC, CAMBRICON, CXMT, ETH, JP225, KIOXIA, KR200, LINK, MON, NIFTY, SKHX, SMSN, UNITREE have no US options market in the UW data (crypto, non-US listings), so they cannot be scored. SPX comes from the daily cached net-prem-ticks (last full session); refreshing it intraday would need extra UW calls, not enabled"
+  },
+  {
+   "key": "etf",
+   "label": "ETF flows (creations / redemptions, 5 d)",
+   "weight": 25,
+   "score": -65.4,
+   "lean": "SHORT",
+   "detail": "5 d: risk-on ETFs \u2212$11.26B (avg -0.42% of AUM, 21 funds) vs defensive +$2.90B (+0.24%, 7 funds); strongest IWM +6.48%, weakest EWG -9.28%; country ETFs +$892M (best INDA +2.26%, worst EWG -9.28%); TLT +2.95%, HYG +1.40%, GLD +0.54%, BIL +2.91%",
+   "asof": "2026-12-17",
+   "updated_at": "2026-12-18T12:22:03+02:00",
+   "updated_cy": "Fri 18 Dec 2026 12:22 Cyprus",
+   "age_min": 1584,
+   "stale": false,
+   "interval_h": 24.0,
+   "source": "Unusual Whales cache (market/sector-etfs in_out_flow + etfs/{QQQ,IWM,SMH}/in-outflow), 0 extra calls; free issuer files: iShares/BlackRock fund download (country ETFs, TLT, HYG) and SSGA NAV history (GLD, BIL), daily shares outstanding",
+   "missing": null
+  },
+  {
+   "key": "sector",
+   "label": "Sector flow (sector ETF options + top net impact)",
+   "weight": 15,
+   "score": 7.2,
+   "lean": "NEUTRAL",
+   "detail": "top inflow Energy (XLE) +$405M, top outflow Consumer Discretionary (XLY) \u2212$103k; top-20 net impact +$476M in / \u2212$394M out",
+   "asof": "2026-12-19",
+   "updated_at": "2026-12-19T14:36:50+02:00",
+   "updated_cy": "Sat 19 Dec 2026 14:36 Cyprus",
+   "age_min": 10,
+   "stale": false,
+   "interval_h": 2.0,
+   "source": "Unusual Whales cache (market/sector-etfs + market/top-net-impact, already fetched by uw_export), 0 extra calls",
+   "missing": null
+  },
+  {
+   "key": "crypto",
+   "label": "Crypto flow (BTC/ETH ETFs, stablecoins, HL whales)",
+   "weight": 12,
+   "score": -78.2,
+   "lean": "SHORT",
+   "detail": "spot ETFs 5 d: BTC -902M, ETH +48M; stablecoins $278.7B (-1.98% 30 d); HL top-25 traders BTC/ETH $10M long vs $177M short",
+   "asof": "2026-12-18",
+   "updated_at": "2026-12-19T10:10:42+02:00",
+   "updated_cy": "Sat 19 Dec 2026 10:10 Cyprus",
+   "age_min": 276,
+   "stale": false,
+   "interval_h": 3.0,
+   "source": "Farside Investors (public BTC/ETH ETF flow tables) \u00b7 DefiLlama stablecoins API \u00b7 Hyperliquid stats leaderboard + public info API (all free, no key)",
+   "missing": null
+  },
+  {
+   "key": "ratings",
+   "label": "Rating changes (analysts + credit agencies, 7 d)",
+   "weight": 10,
+   "score": -3.7,
+   "lean": "NEUTRAL",
+   "detail": "7 d analysts 24 up / 31 down, credit agencies 28 up / 23 down; our names: 0 up / 1 down (sub-score -100)",
+   "asof": "2026-12-19",
+   "updated_at": "2026-12-19T06:31:26+02:00",
+   "updated_cy": "Sat 19 Dec 2026 06:31 Cyprus",
+   "age_min": 495,
+   "stale": true,
+   "interval_h": 3.0,
+   "source": "Ratings panel output (credit: Google News RSS, free; analysts: Unusual Whales screener/analysts, already fetched), 0 extra calls",
+   "missing": "Analyst history only since the ratings panel started (17 Dec 2026) and only the newest ~500 UW rows; credit actions only when reported in news headlines"
+  },
+  {
+   "key": "cot",
+   "label": "COT futures positioning (CFTC TFF)",
+   "weight": 7,
+   "score": -11.9,
+   "lean": "NEUTRAL",
+   "detail": "ES AM p2 (-2.1pp w/w) LF p99 (-0.4pp); NQ AM p18 (-3.9pp w/w) LF p95 (+3.0pp); TY AM p96 (+0.1pp w/w) LF p28 (+0.8pp); DX AM p92 (+0.8pp w/w) LF p64 (-2.1pp) \u00b7 percentile of net % of OI over ~3 y",
+   "asof": "2026-12-16",
+   "updated_at": "2026-12-19T14:37:27+02:00",
+   "updated_cy": "Sat 19 Dec 2026 14:37 Cyprus",
+   "age_min": 9,
+   "stale": false,
+   "interval_h": 12.0,
+   "source": "CFTC Traders in Financial Futures, futures only (publicreporting.cftc.gov gpe5-46if, free, no key); weekly, Tuesday data released Friday",
+   "missing": "10y T-note is shown but not scored (leveraged-fund shorts there are mostly the cash-futures basis trade, not a directional bet)"
+  },
+  {
+   "key": "mmf",
+   "label": "Money market funds (cash on the sidelines)",
+   "weight": 6,
+   "score": 42.2,
+   "lean": "LONG",
+   "detail": "retail MMF assets $3,038B; 4-week change +0.02% vs 3-y norm +0.90% (z -1.05)",
+   "asof": "2026-11-02",
+   "updated_at": "2026-12-19T14:37:28+02:00",
+   "updated_cy": "Sat 19 Dec 2026 14:37 Cyprus",
+   "age_min": 9,
+   "stale": false,
+   "interval_h": 12.0,
+   "source": "FRED WRMFNS (ICI retail money funds, weekly, free CSV)",
+   "missing": "Institutional money funds have no current weekly FRED series (WIMFNS ended 2021); FRED publishes WRMFNS with a lag of several weeks"
+  }
+ ],
+ "held_subscore": -100.0,
+ "history": [
+  [
+   "2026-12-17T11:57:56+02:00",
+   -14.7,
+   {
+    "options": 28.3,
+    "etf": -46.6,
+    "sector": -11.4,
+    "crypto": -81.4,
+    "ratings": -7.7,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T12:38:10+02:00",
+   -25.4,
+   {
+    "options": 34.2,
+    "etf": -95.3,
+    "sector": -11.4,
+    "crypto": -81.4,
+    "ratings": -7.7,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T13:57:31+02:00",
+   -5.8,
+   {
+    "options": 34.2,
+    "etf": -16.3,
+    "sector": -11.4,
+    "crypto": -82.9,
+    "ratings": -7.7,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T14:47:59+02:00",
+   -7.9,
+   {
+    "options": 25.8,
+    "etf": -16.3,
+    "sector": -11.4,
+    "crypto": -82.6,
+    "ratings": -7.7,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T15:52:37+02:00",
+   -7.0,
+   {
+    "options": 25.8,
+    "etf": -16.3,
+    "sector": -11.4,
+    "crypto": -82.5,
+    "ratings": 0.6,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T16:52:50+02:00",
+   0.6,
+   {
+    "options": 24.3,
+    "etf": -16.4,
+    "sector": 48.7,
+    "crypto": -82.4,
+    "ratings": -9.1,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T17:49:37+02:00",
+   2.2,
+   {
+    "options": 27.8,
+    "etf": -16.5,
+    "sector": 53.8,
+    "crypto": -82.3,
+    "ratings": -9.3,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T18:51:17+02:00",
+   5.9,
+   {
+    "options": 39.8,
+    "etf": -16.4,
+    "sector": 56.3,
+    "crypto": -81.3,
+    "ratings": -7.4,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T19:57:16+02:00",
+   6.0,
+   {
+    "options": 42.3,
+    "etf": -16.5,
+    "sector": 53.0,
+    "crypto": -81.0,
+    "ratings": -7.8,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T20:55:40+02:00",
+   6.5,
+   {
+    "options": 44.1,
+    "etf": -16.5,
+    "sector": 49.7,
+    "crypto": -79.4,
+    "ratings": -4.6,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T21:54:05+02:00",
+   2.9,
+   {
+    "options": 36.8,
+    "etf": -16.5,
+    "sector": 37.6,
+    "crypto": -79.4,
+    "ratings": -4.6,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T22:55:07+02:00",
+   6.0,
+   {
+    "options": 48.4,
+    "etf": -16.4,
+    "sector": 33.7,
+    "crypto": -73.6,
+    "ratings": -3.8,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-17T23:59:13+02:00",
+   4.7,
+   {
+    "options": 47.1,
+    "etf": -16.4,
+    "sector": 31.8,
+    "crypto": -80.7,
+    "ratings": -1.9,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T00:09:14+02:00",
+   4.7,
+   {
+    "options": 47.1,
+    "etf": -16.4,
+    "sector": 31.8,
+    "crypto": -80.7,
+    "ratings": -1.9,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T01:47:07+02:00",
+   4.5,
+   {
+    "options": 47.1,
+    "etf": -16.4,
+    "sector": 27.5,
+    "crypto": -77.2,
+    "ratings": -1.9,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T02:51:48+02:00",
+   4.0,
+   {
+    "options": 47.3,
+    "etf": -16.4,
+    "sector": 27.5,
+    "crypto": -81.8,
+    "ratings": -1.9,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T03:18:23+02:00",
+   3.9,
+   {
+    "options": 47.3,
+    "etf": -16.4,
+    "sector": 27.5,
+    "crypto": -82.1,
+    "ratings": -1.9,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T06:40:46+02:00",
+   4.0,
+   {
+    "options": 47.3,
+    "etf": -16.4,
+    "sector": 27.5,
+    "crypto": -77.5,
+    "ratings": -7.1,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T07:54:46+02:00",
+   3.9,
+   {
+    "options": 47.3,
+    "etf": -16.4,
+    "sector": 27.5,
+    "crypto": -77.9,
+    "ratings": -7.1,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T08:55:16+02:00",
+   0.1,
+   {
+    "options": 47.3,
+    "etf": -30.8,
+    "sector": 27.5,
+    "crypto": -79.8,
+    "ratings": -7.1,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T09:24:15+02:00",
+   -0.0,
+   {
+    "options": 46.9,
+    "etf": -30.8,
+    "sector": 27.5,
+    "crypto": -79.8,
+    "ratings": -7.1,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T10:31:21+02:00",
+   0.0,
+   {
+    "options": 47.6,
+    "etf": -30.8,
+    "sector": 27.5,
+    "crypto": -81.0,
+    "ratings": -7.1,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T12:36:27+02:00",
+   5.5,
+   {
+    "options": 47.6,
+    "etf": -10.6,
+    "sector": 27.5,
+    "crypto": -77.5,
+    "ratings": -7.1,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T13:59:55+02:00",
+   4.8,
+   {
+    "options": 47.6,
+    "etf": -10.6,
+    "sector": 27.5,
+    "crypto": -80.8,
+    "ratings": -9.9,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T14:50:03+02:00",
+   4.3,
+   {
+    "options": 43.4,
+    "etf": -9.6,
+    "sector": 27.5,
+    "crypto": -80.9,
+    "ratings": -7.3,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T15:50:52+02:00",
+   4.6,
+   {
+    "options": 43.4,
+    "etf": -9.6,
+    "sector": 27.5,
+    "crypto": -78.1,
+    "ratings": -7.1,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T16:50:20+02:00",
+   -16.3,
+   {
+    "options": -12.3,
+    "etf": -9.7,
+    "sector": -20.6,
+    "crypto": -74.7,
+    "ratings": -8.8,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T17:59:21+02:00",
+   -11.8,
+   {
+    "options": -10.6,
+    "etf": -9.5,
+    "sector": 12.7,
+    "crypto": -77.9,
+    "ratings": -14.1,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T18:57:17+02:00",
+   -9.1,
+   {
+    "options": -3.6,
+    "etf": -9.5,
+    "sector": 13.0,
+    "crypto": -78.1,
+    "ratings": -5.2,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T19:58:54+02:00",
+   -7.6,
+   {
+    "options": -0.8,
+    "etf": -9.7,
+    "sector": 18.6,
+    "crypto": -78.2,
+    "ratings": -5.2,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T20:58:33+02:00",
+   -9.8,
+   {
+    "options": -6.0,
+    "etf": -9.7,
+    "sector": 12.7,
+    "crypto": -78.1,
+    "ratings": -5.2,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T21:53:09+02:00",
+   -6.5,
+   {
+    "options": -5.2,
+    "etf": -9.8,
+    "sector": 30.7,
+    "crypto": -78.1,
+    "ratings": -0.8,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T22:53:21+02:00",
+   -9.1,
+   {
+    "options": -4.1,
+    "etf": -9.8,
+    "sector": 10.9,
+    "crypto": -77.9,
+    "ratings": -0.8,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-18T23:53:45+02:00",
+   -8.7,
+   {
+    "options": -0.9,
+    "etf": -9.8,
+    "sector": 8.5,
+    "crypto": -77.8,
+    "ratings": -0.8,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-19T00:03:20+02:00",
+   -8.7,
+   {
+    "options": -0.9,
+    "etf": -9.8,
+    "sector": 8.5,
+    "crypto": -77.8,
+    "ratings": -0.8,
+    "cot": -5.8,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-19T02:53:49+02:00",
+   -9.5,
+   {
+    "options": -0.9,
+    "etf": -9.8,
+    "sector": 7.2,
+    "crypto": -77.7,
+    "ratings": -2.6,
+    "cot": -11.9,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-19T06:40:14+02:00",
+   -23.1,
+   {
+    "options": -2.8,
+    "etf": -65.4,
+    "sector": 7.2,
+    "crypto": -71.4,
+    "ratings": -2.6,
+    "cot": -11.9,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-19T07:50:50+02:00",
+   -23.9,
+   {
+    "options": -2.8,
+    "etf": -65.4,
+    "sector": 7.2,
+    "crypto": -77.9,
+    "ratings": -2.6,
+    "cot": -11.9,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-19T10:50:41+02:00",
+   -24.0,
+   {
+    "options": -2.8,
+    "etf": -65.4,
+    "sector": 7.2,
+    "crypto": -78.4,
+    "ratings": -3.7,
+    "cot": -11.9,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-19T11:50:17+02:00",
+   -24.0,
+   {
+    "options": -2.8,
+    "etf": -65.4,
+    "sector": 7.2,
+    "crypto": -78.4,
+    "ratings": -3.7,
+    "cot": -11.9,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-19T12:58:46+02:00",
+   -24.0,
+   {
+    "options": -2.8,
+    "etf": -65.4,
+    "sector": 7.2,
+    "crypto": -78.4,
+    "ratings": -3.7,
+    "cot": -11.9,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-19T13:08:17+02:00",
+   -24.0,
+   {
+    "options": -2.8,
+    "etf": -65.4,
+    "sector": 7.2,
+    "crypto": -78.4,
+    "ratings": -3.7,
+    "cot": -11.9,
+    "mmf": 42.2
+   }
+  ],
+  [
+   "2026-12-19T14:46:28+02:00",
+   -24.0,
+   {
+    "options": -2.8,
+    "etf": -65.4,
+    "sector": 7.2,
+    "crypto": -78.2,
+    "ratings": -3.7,
+    "cot": -11.9,
+    "mmf": 42.2
+   }
+  ]
+ ],
+ "history_daily": [
+  [
+   "2023-12-18",
+   20.1,
+   {
+    "options": null,
+    "etf": 33.2,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 3.1,
+    "mmf": -14.8
+   },
+   3
+  ],
+  [
+   "2023-12-19",
+   31.0,
+   {
+    "options": null,
+    "etf": 45.5,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": -14.8
+   },
+   3
+  ],
+  [
+   "2023-12-20",
+   27.4,
+   {
+    "options": null,
+    "etf": 40.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": -14.8
+   },
+   3
+  ],
+  [
+   "2023-12-21",
+   66.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": -14.8
+   },
+   3
+  ],
+  [
+   "2023-12-22",
+   66.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": -14.8
+   },
+   3
+  ],
+  [
+   "2023-12-25",
+   67.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": -11.3
+   },
+   3
+  ],
+  [
+   "2023-12-26",
+   66.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 15.7,
+    "mmf": -11.3
+   },
+   3
+  ],
+  [
+   "2023-12-27",
+   66.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 15.7,
+    "mmf": -11.3
+   },
+   3
+  ],
+  [
+   "2023-12-28",
+   66.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 15.7,
+    "mmf": -11.3
+   },
+   3
+  ],
+  [
+   "2023-12-29",
+   64.9,
+   {
+    "options": null,
+    "etf": 97.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 15.7,
+    "mmf": -11.3
+   },
+   3
+  ],
+  [
+   "2024-01-01",
+   63.2,
+   {
+    "options": null,
+    "etf": 97.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 15.7,
+    "mmf": -22.2
+   },
+   3
+  ],
+  [
+   "2024-01-02",
+   23.2,
+   {
+    "options": null,
+    "etf": 34.9,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 20.2,
+    "mmf": -22.2
+   },
+   3
+  ],
+  [
+   "2024-01-03",
+   18.4,
+   {
+    "options": null,
+    "etf": 27.7,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 20.2,
+    "mmf": -22.2
+   },
+   3
+  ],
+  [
+   "2024-01-04",
+   66.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 20.2,
+    "mmf": -22.2
+   },
+   3
+  ],
+  [
+   "2024-01-05",
+   35.5,
+   {
+    "options": null,
+    "etf": 53.6,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 20.2,
+    "mmf": -22.2
+   },
+   3
+  ],
+  [
+   "2024-01-08",
+   -21.7,
+   {
+    "options": null,
+    "etf": -28.6,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 20.2,
+    "mmf": -41.7
+   },
+   3
+  ],
+  [
+   "2024-01-09",
+   -22.2,
+   {
+    "options": null,
+    "etf": -31.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": -41.7
+   },
+   3
+  ],
+  [
+   "2024-01-10",
+   -27.1,
+   {
+    "options": null,
+    "etf": -38.4,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": -41.7
+   },
+   3
+  ],
+  [
+   "2024-01-11",
+   -39.2,
+   {
+    "options": null,
+    "etf": -56.8,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": -41.7
+   },
+   3
+  ],
+  [
+   "2024-01-12",
+   -11.3,
+   {
+    "options": null,
+    "etf": -14.3,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": -41.7
+   },
+   3
+  ],
+  [
+   "2024-01-15",
+   -11.3,
+   {
+    "options": null,
+    "etf": -14.3,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": -41.7
+   },
+   3
+  ],
+  [
+   "2024-01-16",
+   5.6,
+   {
+    "options": null,
+    "etf": 8.9,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 34.3,
+    "mmf": -41.7
+   },
+   3
+  ],
+  [
+   "2024-01-17",
+   12.5,
+   {
+    "options": null,
+    "etf": -18.6,
+    "sector": null,
+    "crypto": 91.5,
+    "ratings": null,
+    "cot": 34.3,
+    "mmf": -41.7
+   },
+   4
+  ],
+  [
+   "2024-01-18",
+   -19.3,
+   {
+    "options": null,
+    "etf": -71.0,
+    "sector": null,
+    "crypto": 68.2,
+    "ratings": null,
+    "cot": 34.3,
+    "mmf": -41.7
+   },
+   4
+  ],
+  [
+   "2024-01-19",
+   -23.9,
+   {
+    "options": null,
+    "etf": -76.3,
+    "sector": null,
+    "crypto": 60.4,
+    "ratings": null,
+    "cot": 34.3,
+    "mmf": -41.7
+   },
+   4
+  ],
+  [
+   "2024-01-22",
+   5.2,
+   {
+    "options": null,
+    "etf": -18.3,
+    "sector": null,
+    "crypto": 55.8,
+    "ratings": null,
+    "cot": 34.3,
+    "mmf": -31.7
+   },
+   4
+  ],
+  [
+   "2024-01-23",
+   13.9,
+   {
+    "options": null,
+    "etf": 1.7,
+    "sector": null,
+    "crypto": 52.9,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": -31.7
+   },
+   4
+  ],
+  [
+   "2024-01-24",
+   18.4,
+   {
+    "options": null,
+    "etf": 26.7,
+    "sector": null,
+    "crypto": 19.5,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": -31.7
+   },
+   4
+  ],
+  [
+   "2024-01-25",
+   55.6,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 21.7,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": -31.7
+   },
+   4
+  ],
+  [
+   "2024-01-26",
+   55.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 20.3,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": -31.7
+   },
+   4
+  ],
+  [
+   "2024-01-29",
+   60.5,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 38.6,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": -24.2
+   },
+   4
+  ],
+  [
+   "2024-01-30",
+   66.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 58.4,
+    "ratings": null,
+    "cot": 41.5,
+    "mmf": -24.2
+   },
+   4
+  ],
+  [
+   "2024-01-31",
+   70.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 74.9,
+    "ratings": null,
+    "cot": 41.5,
+    "mmf": -24.2
+   },
+   4
+  ],
+  [
+   "2024-02-01",
+   71.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 79.3,
+    "ratings": null,
+    "cot": 41.5,
+    "mmf": -24.2
+   },
+   4
+  ],
+  [
+   "2024-02-02",
+   72.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 81.4,
+    "ratings": null,
+    "cot": 41.5,
+    "mmf": -24.2
+   },
+   4
+  ],
+  [
+   "2024-02-05",
+   73.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 70.2,
+    "ratings": null,
+    "cot": 41.5,
+    "mmf": 6.3
+   },
+   4
+  ],
+  [
+   "2024-02-06",
+   28.8,
+   {
+    "options": null,
+    "etf": 19.7,
+    "sector": null,
+    "crypto": 56.3,
+    "ratings": null,
+    "cot": 33.6,
+    "mmf": 6.3
+   },
+   4
+  ],
+  [
+   "2024-02-07",
+   10.1,
+   {
+    "options": null,
+    "etf": -18.7,
+    "sector": null,
+    "crypto": 58.4,
+    "ratings": null,
+    "cot": 33.6,
+    "mmf": 6.3
+   },
+   4
+  ],
+  [
+   "2024-02-08",
+   -26.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 76.9,
+    "ratings": null,
+    "cot": 33.6,
+    "mmf": 6.3
+   },
+   4
+  ],
+  [
+   "2024-02-09",
+   -22.8,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 90.4,
+    "ratings": null,
+    "cot": 33.6,
+    "mmf": 6.3
+   },
+   4
+  ],
+  [
+   "2024-02-12",
+   -13.3,
+   {
+    "options": null,
+    "etf": -80.7,
+    "sector": null,
+    "crypto": 94.3,
+    "ratings": null,
+    "cot": 33.6,
+    "mmf": -2.4
+   },
+   4
+  ],
+  [
+   "2024-02-13",
+   63.7,
+   {
+    "options": null,
+    "etf": 79.0,
+    "sector": null,
+    "crypto": 82.2,
+    "ratings": null,
+    "cot": 33.8,
+    "mmf": -2.4
+   },
+   4
+  ],
+  [
+   "2024-02-14",
+   53.2,
+   {
+    "options": null,
+    "etf": 58.2,
+    "sector": null,
+    "crypto": 81.8,
+    "ratings": null,
+    "cot": 33.8,
+    "mmf": -2.4
+   },
+   4
+  ],
+  [
+   "2024-02-15",
+   59.4,
+   {
+    "options": null,
+    "etf": 62.2,
+    "sector": null,
+    "crypto": 99.2,
+    "ratings": null,
+    "cot": 33.8,
+    "mmf": -2.4
+   },
+   4
+  ],
+  [
+   "2024-02-16",
+   47.1,
+   {
+    "options": null,
+    "etf": 39.9,
+    "sector": null,
+    "crypto": 94.7,
+    "ratings": null,
+    "cot": 33.8,
+    "mmf": -2.4
+   },
+   4
+  ],
+  [
+   "2024-02-19",
+   47.2,
+   {
+    "options": null,
+    "etf": 39.9,
+    "sector": null,
+    "crypto": 95.3,
+    "ratings": null,
+    "cot": 33.8,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-02-20",
+   62.8,
+   {
+    "options": null,
+    "etf": 75.4,
+    "sector": null,
+    "crypto": 87.9,
+    "ratings": null,
+    "cot": 30.7,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-02-21",
+   19.1,
+   {
+    "options": null,
+    "etf": -10.1,
+    "sector": null,
+    "crypto": 84.0,
+    "ratings": null,
+    "cot": 30.7,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-02-22",
+   41.4,
+   {
+    "options": null,
+    "etf": 38.1,
+    "sector": null,
+    "crypto": 76.7,
+    "ratings": null,
+    "cot": 30.7,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-02-23",
+   54.8,
+   {
+    "options": null,
+    "etf": 66.6,
+    "sector": null,
+    "crypto": 72.9,
+    "ratings": null,
+    "cot": 30.7,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-02-26",
+   56.6,
+   {
+    "options": null,
+    "etf": 61.8,
+    "sector": null,
+    "crypto": 88.7,
+    "ratings": null,
+    "cot": 30.7,
+    "mmf": 0.7
+   },
+   4
+  ],
+  [
+   "2024-02-27",
+   38.5,
+   {
+    "options": null,
+    "etf": 25.9,
+    "sector": null,
+    "crypto": 95.0,
+    "ratings": null,
+    "cot": 19.1,
+    "mmf": 0.7
+   },
+   4
+  ],
+  [
+   "2024-02-28",
+   64.6,
+   {
+    "options": null,
+    "etf": 76.3,
+    "sector": null,
+    "crypto": 98.8,
+    "ratings": null,
+    "cot": 19.1,
+    "mmf": 0.7
+   },
+   4
+  ],
+  [
+   "2024-02-29",
+   26.6,
+   {
+    "options": null,
+    "etf": 0.6,
+    "sector": null,
+    "crypto": 98.3,
+    "ratings": null,
+    "cot": 19.1,
+    "mmf": 0.7
+   },
+   4
+  ],
+  [
+   "2024-03-01",
+   13.6,
+   {
+    "options": null,
+    "etf": -24.6,
+    "sector": null,
+    "crypto": 96.5,
+    "ratings": null,
+    "cot": 19.1,
+    "mmf": 0.7
+   },
+   4
+  ],
+  [
+   "2024-03-04",
+   58.5,
+   {
+    "options": null,
+    "etf": 63.6,
+    "sector": null,
+    "crypto": 96.8,
+    "ratings": null,
+    "cot": 19.1,
+    "mmf": 6.9
+   },
+   4
+  ],
+  [
+   "2024-03-05",
+   54.4,
+   {
+    "options": null,
+    "etf": 55.4,
+    "sector": null,
+    "crypto": 97.2,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 6.9
+   },
+   4
+  ],
+  [
+   "2024-03-06",
+   52.7,
+   {
+    "options": null,
+    "etf": 53.4,
+    "sector": null,
+    "crypto": 94.5,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 6.9
+   },
+   4
+  ],
+  [
+   "2024-03-07",
+   49.9,
+   {
+    "options": null,
+    "etf": 46.4,
+    "sector": null,
+    "crypto": 97.4,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 6.9
+   },
+   4
+  ],
+  [
+   "2024-03-08",
+   59.1,
+   {
+    "options": null,
+    "etf": 64.1,
+    "sector": null,
+    "crypto": 98.7,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 6.9
+   },
+   4
+  ],
+  [
+   "2024-03-11",
+   33.1,
+   {
+    "options": null,
+    "etf": 12.2,
+    "sector": null,
+    "crypto": 98.6,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 6.6
+   },
+   4
+  ],
+  [
+   "2024-03-12",
+   33.9,
+   {
+    "options": null,
+    "etf": 15.7,
+    "sector": null,
+    "crypto": 99.3,
+    "ratings": null,
+    "cot": 10.1,
+    "mmf": 6.6
+   },
+   4
+  ],
+  [
+   "2024-03-13",
+   36.3,
+   {
+    "options": null,
+    "etf": 20.4,
+    "sector": null,
+    "crypto": 99.7,
+    "ratings": null,
+    "cot": 10.1,
+    "mmf": 6.6
+   },
+   4
+  ],
+  [
+   "2024-03-14",
+   76.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 99.4,
+    "ratings": null,
+    "cot": 10.1,
+    "mmf": 6.6
+   },
+   4
+  ],
+  [
+   "2024-03-15",
+   69.1,
+   {
+    "options": null,
+    "etf": 86.1,
+    "sector": null,
+    "crypto": 99.3,
+    "ratings": null,
+    "cot": 10.1,
+    "mmf": 6.6
+   },
+   4
+  ],
+  [
+   "2024-03-18",
+   1.2,
+   {
+    "options": null,
+    "etf": -47.7,
+    "sector": null,
+    "crypto": 97.5,
+    "ratings": null,
+    "cot": 10.1,
+    "mmf": 2.1
+   },
+   4
+  ],
+  [
+   "2024-03-19",
+   -10.3,
+   {
+    "options": null,
+    "etf": -62.3,
+    "sector": null,
+    "crypto": 70.8,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": 2.1
+   },
+   4
+  ],
+  [
+   "2024-03-20",
+   -41.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 20.6,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": 2.1
+   },
+   4
+  ],
+  [
+   "2024-03-21",
+   -43.6,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 10.7,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": 2.1
+   },
+   4
+  ],
+  [
+   "2024-03-22",
+   -7.7,
+   {
+    "options": null,
+    "etf": -24.2,
+    "sector": null,
+    "crypto": 2.3,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": 2.1
+   },
+   4
+  ],
+  [
+   "2024-03-25",
+   34.8,
+   {
+    "options": null,
+    "etf": 59.6,
+    "sector": null,
+    "crypto": 7.7,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": -3.2
+   },
+   4
+  ],
+  [
+   "2024-03-26",
+   63.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 44.4,
+    "ratings": null,
+    "cot": 19.8,
+    "mmf": -3.2
+   },
+   4
+  ],
+  [
+   "2024-03-27",
+   69.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 70.6,
+    "ratings": null,
+    "cot": 19.8,
+    "mmf": -3.2
+   },
+   4
+  ],
+  [
+   "2024-03-28",
+   71.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 81.1,
+    "ratings": null,
+    "cot": 19.8,
+    "mmf": -3.2
+   },
+   4
+  ],
+  [
+   "2024-03-29",
+   72.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 82.6,
+    "ratings": null,
+    "cot": 19.8,
+    "mmf": -3.2
+   },
+   4
+  ],
+  [
+   "2024-04-01",
+   64.8,
+   {
+    "options": null,
+    "etf": 87.0,
+    "sector": null,
+    "crypto": 79.4,
+    "ratings": null,
+    "cot": 19.8,
+    "mmf": -4.1
+   },
+   4
+  ],
+  [
+   "2024-04-02",
+   68.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 63.6,
+    "ratings": null,
+    "cot": 23.2,
+    "mmf": -4.1
+   },
+   4
+  ],
+  [
+   "2024-04-03",
+   66.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 56.9,
+    "ratings": null,
+    "cot": 23.2,
+    "mmf": -4.1
+   },
+   4
+  ],
+  [
+   "2024-04-04",
+   66.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 58.5,
+    "ratings": null,
+    "cot": 23.2,
+    "mmf": -4.1
+   },
+   4
+  ],
+  [
+   "2024-04-05",
+   69.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 68.5,
+    "ratings": null,
+    "cot": 23.2,
+    "mmf": -4.1
+   },
+   4
+  ],
+  [
+   "2024-04-08",
+   66.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 61.9,
+    "ratings": null,
+    "cot": 23.2,
+    "mmf": -14.6
+   },
+   4
+  ],
+  [
+   "2024-04-09",
+   66.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 58.8,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": -14.6
+   },
+   4
+  ],
+  [
+   "2024-04-10",
+   66.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 59.3,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": -14.6
+   },
+   4
+  ],
+  [
+   "2024-04-11",
+   64.6,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 52.7,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": -14.6
+   },
+   4
+  ],
+  [
+   "2024-04-12",
+   56.5,
+   {
+    "options": null,
+    "etf": 90.8,
+    "sector": null,
+    "crypto": 38.1,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": -14.6
+   },
+   4
+  ],
+  [
+   "2024-04-15",
+   44.9,
+   {
+    "options": null,
+    "etf": 57.3,
+    "sector": null,
+    "crypto": 48.8,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": 7.3
+   },
+   4
+  ],
+  [
+   "2024-04-16",
+   38.1,
+   {
+    "options": null,
+    "etf": 42.1,
+    "sector": null,
+    "crypto": 46.6,
+    "ratings": null,
+    "cot": 35.8,
+    "mmf": 7.3
+   },
+   4
+  ],
+  [
+   "2024-04-17",
+   -2.4,
+   {
+    "options": null,
+    "etf": -31.1,
+    "sector": null,
+    "crypto": 30.3,
+    "ratings": null,
+    "cot": 35.8,
+    "mmf": 7.3
+   },
+   4
+  ],
+  [
+   "2024-04-18",
+   -37.6,
+   {
+    "options": null,
+    "etf": -99.1,
+    "sector": null,
+    "crypto": 25.2,
+    "ratings": null,
+    "cot": 35.8,
+    "mmf": 7.3
+   },
+   4
+  ],
+  [
+   "2024-04-19",
+   -21.4,
+   {
+    "options": null,
+    "etf": -69.7,
+    "sector": null,
+    "crypto": 31.3,
+    "ratings": null,
+    "cot": 35.8,
+    "mmf": 7.3
+   },
+   4
+  ],
+  [
+   "2024-04-22",
+   45.8,
+   {
+    "options": null,
+    "etf": 55.3,
+    "sector": null,
+    "crypto": 36.9,
+    "ratings": null,
+    "cot": 35.8,
+    "mmf": 35.4
+   },
+   4
+  ],
+  [
+   "2024-04-23",
+   43.6,
+   {
+    "options": null,
+    "etf": 49.3,
+    "sector": null,
+    "crypto": 42.0,
+    "ratings": null,
+    "cot": 33.0,
+    "mmf": 35.4
+   },
+   4
+  ],
+  [
+   "2024-04-24",
+   50.8,
+   {
+    "options": null,
+    "etf": 62.5,
+    "sector": null,
+    "crypto": 44.5,
+    "ratings": null,
+    "cot": 33.0,
+    "mmf": 35.4
+   },
+   4
+  ],
+  [
+   "2024-04-25",
+   66.6,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 32.4,
+    "ratings": null,
+    "cot": 33.0,
+    "mmf": 35.4
+   },
+   4
+  ],
+  [
+   "2024-04-26",
+   37.9,
+   {
+    "options": null,
+    "etf": 46.1,
+    "sector": null,
+    "crypto": 24.8,
+    "ratings": null,
+    "cot": 33.0,
+    "mmf": 35.4
+   },
+   4
+  ],
+  [
+   "2024-04-29",
+   -18.8,
+   {
+    "options": null,
+    "etf": -65.7,
+    "sector": null,
+    "crypto": 19.1,
+    "ratings": null,
+    "cot": 33.0,
+    "mmf": 40.7
+   },
+   4
+  ],
+  [
+   "2024-04-30",
+   -38.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 10.8,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 40.7
+   },
+   4
+  ],
+  [
+   "2024-05-01",
+   -41.6,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -2.4,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 40.7
+   },
+   4
+  ],
+  [
+   "2024-05-02",
+   -40.5,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 2.1,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 40.7
+   },
+   4
+  ],
+  [
+   "2024-05-03",
+   -36.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 19.6,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 40.7
+   },
+   4
+  ],
+  [
+   "2024-05-06",
+   -31.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 33.5,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 55.7
+   },
+   4
+  ],
+  [
+   "2024-05-07",
+   -17.1,
+   {
+    "options": null,
+    "etf": -75.8,
+    "sector": null,
+    "crypto": 41.8,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 55.7
+   },
+   4
+  ],
+  [
+   "2024-05-08",
+   3.1,
+   {
+    "options": null,
+    "etf": -49.8,
+    "sector": null,
+    "crypto": 71.7,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 55.7
+   },
+   4
+  ],
+  [
+   "2024-05-09",
+   11.6,
+   {
+    "options": null,
+    "etf": -33.3,
+    "sector": null,
+    "crypto": 72.7,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 55.7
+   },
+   4
+  ],
+  [
+   "2024-05-10",
+   4.2,
+   {
+    "options": null,
+    "etf": -37.0,
+    "sector": null,
+    "crypto": 49.5,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 55.7
+   },
+   4
+  ],
+  [
+   "2024-05-13",
+   -1.4,
+   {
+    "options": null,
+    "etf": -38.8,
+    "sector": null,
+    "crypto": 40.9,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": 33.5
+   },
+   4
+  ],
+  [
+   "2024-05-14",
+   -2.6,
+   {
+    "options": null,
+    "etf": -43.1,
+    "sector": null,
+    "crypto": 47.5,
+    "ratings": null,
+    "cot": 25.4,
+    "mmf": 33.5
+   },
+   4
+  ],
+  [
+   "2024-05-15",
+   23.8,
+   {
+    "options": null,
+    "etf": 2.1,
+    "sector": null,
+    "crypto": 63.2,
+    "ratings": null,
+    "cot": 25.4,
+    "mmf": 33.5
+   },
+   4
+  ],
+  [
+   "2024-05-16",
+   6.4,
+   {
+    "options": null,
+    "etf": -38.4,
+    "sector": null,
+    "crypto": 75.2,
+    "ratings": null,
+    "cot": 25.4,
+    "mmf": 33.5
+   },
+   4
+  ],
+  [
+   "2024-05-17",
+   8.1,
+   {
+    "options": null,
+    "etf": -38.1,
+    "sector": null,
+    "crypto": 81.6,
+    "ratings": null,
+    "cot": 25.4,
+    "mmf": 33.5
+   },
+   4
+  ],
+  [
+   "2024-05-20",
+   38.6,
+   {
+    "options": null,
+    "etf": 24.8,
+    "sector": null,
+    "crypto": 89.0,
+    "ratings": null,
+    "cot": 25.4,
+    "mmf": 10.3
+   },
+   4
+  ],
+  [
+   "2024-05-21",
+   70.0,
+   {
+    "options": null,
+    "etf": 93.5,
+    "sector": null,
+    "crypto": 75.5,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 10.3
+   },
+   4
+  ],
+  [
+   "2024-05-22",
+   56.6,
+   {
+    "options": null,
+    "etf": 69.2,
+    "sector": null,
+    "crypto": 70.4,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 10.3
+   },
+   4
+  ],
+  [
+   "2024-05-23",
+   70.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 62.3,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 10.3
+   },
+   4
+  ],
+  [
+   "2024-05-24",
+   69.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 58.3,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 10.3
+   },
+   4
+  ],
+  [
+   "2024-05-27",
+   31.8,
+   {
+    "options": null,
+    "etf": null,
+    "sector": null,
+    "crypto": 47.9,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 4.5
+   },
+   3
+  ],
+  [
+   "2024-05-28",
+   62.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 34.8,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 4.5
+   },
+   4
+  ],
+  [
+   "2024-05-29",
+   19.8,
+   {
+    "options": null,
+    "etf": 18.1,
+    "sector": null,
+    "crypto": 26.5,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 4.5
+   },
+   4
+  ],
+  [
+   "2024-05-30",
+   -15.9,
+   {
+    "options": null,
+    "etf": -51.6,
+    "sector": null,
+    "crypto": 23.0,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 4.5
+   },
+   4
+  ],
+  [
+   "2024-05-31",
+   -37.1,
+   {
+    "options": null,
+    "etf": -90.8,
+    "sector": null,
+    "crypto": 16.3,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 4.5
+   },
+   4
+  ],
+  [
+   "2024-06-03",
+   -10.4,
+   {
+    "options": null,
+    "etf": -40.8,
+    "sector": null,
+    "crypto": 17.0,
+    "ratings": null,
+    "cot": 27.6,
+    "mmf": 16.8
+   },
+   4
+  ],
+  [
+   "2024-06-04",
+   -31.8,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 49.7,
+    "ratings": null,
+    "cot": 30.5,
+    "mmf": 16.8
+   },
+   4
+  ],
+  [
+   "2024-06-05",
+   -19.9,
+   {
+    "options": null,
+    "etf": -80.8,
+    "sector": null,
+    "crypto": 59.2,
+    "ratings": null,
+    "cot": 30.5,
+    "mmf": 16.8
+   },
+   4
+  ],
+  [
+   "2024-06-06",
+   -4.3,
+   {
+    "options": null,
+    "etf": -51.4,
+    "sector": null,
+    "crypto": 62.8,
+    "ratings": null,
+    "cot": 30.5,
+    "mmf": 16.8
+   },
+   4
+  ],
+  [
+   "2024-06-07",
+   -4.5,
+   {
+    "options": null,
+    "etf": -53.8,
+    "sector": null,
+    "crypto": 67.3,
+    "ratings": null,
+    "cot": 30.5,
+    "mmf": 16.8
+   },
+   4
+  ],
+  [
+   "2024-06-10",
+   -27.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 72.2,
+    "ratings": null,
+    "cot": 30.5,
+    "mmf": 10.2
+   },
+   4
+  ],
+  [
+   "2024-06-11",
+   -5.6,
+   {
+    "options": null,
+    "etf": -41.1,
+    "sector": null,
+    "crypto": 43.2,
+    "ratings": null,
+    "cot": 23.8,
+    "mmf": 10.2
+   },
+   4
+  ],
+  [
+   "2024-06-12",
+   -5.7,
+   {
+    "options": null,
+    "etf": -31.5,
+    "sector": null,
+    "crypto": 22.7,
+    "ratings": null,
+    "cot": 23.8,
+    "mmf": 10.2
+   },
+   4
+  ],
+  [
+   "2024-06-13",
+   -4.6,
+   {
+    "options": null,
+    "etf": -17.0,
+    "sector": null,
+    "crypto": -2.7,
+    "ratings": null,
+    "cot": 23.8,
+    "mmf": 10.2
+   },
+   4
+  ],
+  [
+   "2024-06-14",
+   -25.9,
+   {
+    "options": null,
+    "etf": -53.6,
+    "sector": null,
+    "crypto": -15.2,
+    "ratings": null,
+    "cot": 23.8,
+    "mmf": 10.2
+   },
+   4
+  ],
+  [
+   "2024-06-17",
+   -52.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -31.2,
+    "ratings": null,
+    "cot": 23.8,
+    "mmf": 15.5
+   },
+   4
+  ],
+  [
+   "2024-06-18",
+   -49.9,
+   {
+    "options": null,
+    "etf": -87.4,
+    "sector": null,
+    "crypto": -33.6,
+    "ratings": null,
+    "cot": -0.2,
+    "mmf": 15.5
+   },
+   4
+  ],
+  [
+   "2024-06-19",
+   -12.0,
+   {
+    "options": null,
+    "etf": null,
+    "sector": null,
+    "crypto": -32.7,
+    "ratings": null,
+    "cot": -0.2,
+    "mmf": 15.5
+   },
+   3
+  ],
+  [
+   "2024-06-20",
+   7.1,
+   {
+    "options": null,
+    "etf": 24.8,
+    "sector": null,
+    "crypto": -29.7,
+    "ratings": null,
+    "cot": -0.2,
+    "mmf": 15.5
+   },
+   4
+  ],
+  [
+   "2024-06-21",
+   3.7,
+   {
+    "options": null,
+    "etf": 16.0,
+    "sector": null,
+    "crypto": -25.5,
+    "ratings": null,
+    "cot": -0.2,
+    "mmf": 15.5
+   },
+   4
+  ],
+  [
+   "2024-06-24",
+   -12.9,
+   {
+    "options": null,
+    "etf": -15.9,
+    "sector": null,
+    "crypto": -27.9,
+    "ratings": null,
+    "cot": -0.2,
+    "mmf": 15.1
+   },
+   4
+  ],
+  [
+   "2024-06-25",
+   -13.5,
+   {
+    "options": null,
+    "etf": -26.6,
+    "sector": null,
+    "crypto": -19.4,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": 15.1
+   },
+   4
+  ],
+  [
+   "2024-06-26",
+   -37.1,
+   {
+    "options": null,
+    "etf": -76.9,
+    "sector": null,
+    "crypto": -12.9,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": 15.1
+   },
+   4
+  ],
+  [
+   "2024-06-27",
+   -46.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -2.8,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": 15.1
+   },
+   4
+  ],
+  [
+   "2024-06-28",
+   -43.6,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 8.4,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": 15.1
+   },
+   4
+  ],
+  [
+   "2024-07-01",
+   -40.8,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 16.4,
+    "ratings": null,
+    "cot": 18.6,
+    "mmf": 21.9
+   },
+   4
+  ],
+  [
+   "2024-07-02",
+   -28.0,
+   {
+    "options": null,
+    "etf": -75.0,
+    "sector": null,
+    "crypto": 16.2,
+    "ratings": null,
+    "cot": 21.0,
+    "mmf": 21.9
+   },
+   4
+  ],
+  [
+   "2024-07-03",
+   -26.5,
+   {
+    "options": null,
+    "etf": -71.2,
+    "sector": null,
+    "crypto": 14.8,
+    "ratings": null,
+    "cot": 21.0,
+    "mmf": 21.9
+   },
+   4
+  ],
+  [
+   "2024-07-04",
+   17.1,
+   {
+    "options": null,
+    "etf": null,
+    "sector": null,
+    "crypto": 12.5,
+    "ratings": null,
+    "cot": 21.0,
+    "mmf": 21.9
+   },
+   3
+  ],
+  [
+   "2024-07-05",
+   -14.4,
+   {
+    "options": null,
+    "etf": -48.4,
+    "sector": null,
+    "crypto": 17.7,
+    "ratings": null,
+    "cot": 21.0,
+    "mmf": 21.9
+   },
+   4
+  ],
+  [
+   "2024-07-08",
+   3.4,
+   {
+    "options": null,
+    "etf": -16.0,
+    "sector": null,
+    "crypto": 26.3,
+    "ratings": null,
+    "cot": 21.0,
+    "mmf": 18.0
+   },
+   4
+  ],
+  [
+   "2024-07-09",
+   -3.6,
+   {
+    "options": null,
+    "etf": -32.6,
+    "sector": null,
+    "crypto": 36.8,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 18.0
+   },
+   4
+  ],
+  [
+   "2024-07-10",
+   0.2,
+   {
+    "options": null,
+    "etf": -29.3,
+    "sector": null,
+    "crypto": 45.5,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 18.0
+   },
+   4
+  ],
+  [
+   "2024-07-11",
+   -1.2,
+   {
+    "options": null,
+    "etf": -36.8,
+    "sector": null,
+    "crypto": 55.5,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 18.0
+   },
+   4
+  ],
+  [
+   "2024-07-12",
+   2.2,
+   {
+    "options": null,
+    "etf": -32.6,
+    "sector": null,
+    "crypto": 60.9,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 18.0
+   },
+   4
+  ],
+  [
+   "2024-07-15",
+   22.2,
+   {
+    "options": null,
+    "etf": 7.6,
+    "sector": null,
+    "crypto": 61.4,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-07-16",
+   3.2,
+   {
+    "options": null,
+    "etf": -32.8,
+    "sector": null,
+    "crypto": 67.7,
+    "ratings": null,
+    "cot": 9.9,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-07-17",
+   20.8,
+   {
+    "options": null,
+    "etf": 2.4,
+    "sector": null,
+    "crypto": 67.8,
+    "ratings": null,
+    "cot": 9.9,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-07-18",
+   10.7,
+   {
+    "options": null,
+    "etf": -18.5,
+    "sector": null,
+    "crypto": 69.4,
+    "ratings": null,
+    "cot": 9.9,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-07-19",
+   -3.8,
+   {
+    "options": null,
+    "etf": -46.3,
+    "sector": null,
+    "crypto": 67.0,
+    "ratings": null,
+    "cot": 9.9,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-07-22",
+   -1.3,
+   {
+    "options": null,
+    "etf": -47.4,
+    "sector": null,
+    "crypto": 79.1,
+    "ratings": null,
+    "cot": 9.9,
+    "mmf": 16.6
+   },
+   4
+  ],
+  [
+   "2024-07-23",
+   2.0,
+   {
+    "options": null,
+    "etf": -41.8,
+    "sector": null,
+    "crypto": 73.2,
+    "ratings": null,
+    "cot": 23.5,
+    "mmf": 16.6
+   },
+   4
+  ],
+  [
+   "2024-07-24",
+   -1.5,
+   {
+    "options": null,
+    "etf": -49.0,
+    "sector": null,
+    "crypto": 73.7,
+    "ratings": null,
+    "cot": 23.5,
+    "mmf": 16.6
+   },
+   4
+  ],
+  [
+   "2024-07-25",
+   -7.9,
+   {
+    "options": null,
+    "etf": -59.2,
+    "sector": null,
+    "crypto": 68.6,
+    "ratings": null,
+    "cot": 23.5,
+    "mmf": 16.6
+   },
+   4
+  ],
+  [
+   "2024-07-26",
+   -22.7,
+   {
+    "options": null,
+    "etf": -74.5,
+    "sector": null,
+    "crypto": 38.7,
+    "ratings": null,
+    "cot": 23.5,
+    "mmf": 16.6
+   },
+   4
+  ],
+  [
+   "2024-07-29",
+   -34.5,
+   {
+    "options": null,
+    "etf": -88.7,
+    "sector": null,
+    "crypto": 20.1,
+    "ratings": null,
+    "cot": 23.5,
+    "mmf": 14.6
+   },
+   4
+  ],
+  [
+   "2024-07-30",
+   -19.2,
+   {
+    "options": null,
+    "etf": -57.2,
+    "sector": null,
+    "crypto": 15.0,
+    "ratings": null,
+    "cot": 28.6,
+    "mmf": 14.6
+   },
+   4
+  ],
+  [
+   "2024-07-31",
+   -23.5,
+   {
+    "options": null,
+    "etf": -67.3,
+    "sector": null,
+    "crypto": 18.4,
+    "ratings": null,
+    "cot": 28.6,
+    "mmf": 14.6
+   },
+   4
+  ],
+  [
+   "2024-08-01",
+   -5.5,
+   {
+    "options": null,
+    "etf": -35.1,
+    "sector": null,
+    "crypto": 26.3,
+    "ratings": null,
+    "cot": 28.6,
+    "mmf": 14.6
+   },
+   4
+  ],
+  [
+   "2024-08-02",
+   -26.1,
+   {
+    "options": null,
+    "etf": -70.0,
+    "sector": null,
+    "crypto": 13.0,
+    "ratings": null,
+    "cot": 28.6,
+    "mmf": 14.6
+   },
+   4
+  ],
+  [
+   "2024-08-05",
+   -43.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -1.8,
+    "ratings": null,
+    "cot": 28.6,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2024-08-06",
+   -44.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -4.2,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2024-08-07",
+   -41.7,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 6.6,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2024-08-08",
+   -36.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 28.9,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2024-08-09",
+   -35.6,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 32.0,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2024-08-12",
+   -34.8,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 41.2,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-08-13",
+   -34.0,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 50.5,
+    "ratings": null,
+    "cot": 14.1,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-08-14",
+   -34.9,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 46.9,
+    "ratings": null,
+    "cot": 14.1,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-08-15",
+   -38.7,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 30.8,
+    "ratings": null,
+    "cot": 14.1,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-08-16",
+   -37.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 37.2,
+    "ratings": null,
+    "cot": 14.1,
+    "mmf": 16.0
+   },
+   4
+  ],
+  [
+   "2024-08-19",
+   -21.9,
+   {
+    "options": null,
+    "etf": -70.8,
+    "sector": null,
+    "crypto": 36.6,
+    "ratings": null,
+    "cot": 14.1,
+    "mmf": 22.5
+   },
+   4
+  ],
+  [
+   "2024-08-20",
+   -31.1,
+   {
+    "options": null,
+    "etf": -86.4,
+    "sector": null,
+    "crypto": 38.0,
+    "ratings": null,
+    "cot": 2.1,
+    "mmf": 22.5
+   },
+   4
+  ],
+  [
+   "2024-08-21",
+   -18.2,
+   {
+    "options": null,
+    "etf": -66.9,
+    "sector": null,
+    "crypto": 51.1,
+    "ratings": null,
+    "cot": 2.1,
+    "mmf": 22.5
+   },
+   4
+  ],
+  [
+   "2024-08-22",
+   -33.3,
+   {
+    "options": null,
+    "etf": -99.6,
+    "sector": null,
+    "crypto": 56.1,
+    "ratings": null,
+    "cot": 2.1,
+    "mmf": 22.5
+   },
+   4
+  ],
+  [
+   "2024-08-23",
+   9.6,
+   {
+    "options": null,
+    "etf": -19.2,
+    "sector": null,
+    "crypto": 67.5,
+    "ratings": null,
+    "cot": 2.1,
+    "mmf": 22.5
+   },
+   4
+  ],
+  [
+   "2024-08-26",
+   15.0,
+   {
+    "options": null,
+    "etf": -7.7,
+    "sector": null,
+    "crypto": 73.7,
+    "ratings": null,
+    "cot": 2.1,
+    "mmf": 7.5
+   },
+   4
+  ],
+  [
+   "2024-08-27",
+   25.1,
+   {
+    "options": null,
+    "etf": 15.6,
+    "sector": null,
+    "crypto": 64.1,
+    "ratings": null,
+    "cot": 7.5,
+    "mmf": 7.5
+   },
+   4
+  ],
+  [
+   "2024-08-28",
+   46.8,
+   {
+    "options": null,
+    "etf": 62.0,
+    "sector": null,
+    "crypto": 57.9,
+    "ratings": null,
+    "cot": 7.5,
+    "mmf": 7.5
+   },
+   4
+  ],
+  [
+   "2024-08-29",
+   28.2,
+   {
+    "options": null,
+    "etf": 28.4,
+    "sector": null,
+    "crypto": 50.4,
+    "ratings": null,
+    "cot": 7.5,
+    "mmf": 7.5
+   },
+   4
+  ],
+  [
+   "2024-08-30",
+   -22.8,
+   {
+    "options": null,
+    "etf": -62.3,
+    "sector": null,
+    "crypto": 26.8,
+    "ratings": null,
+    "cot": 7.5,
+    "mmf": 7.5
+   },
+   4
+  ],
+  [
+   "2024-09-02",
+   13.5,
+   {
+    "options": null,
+    "etf": null,
+    "sector": null,
+    "crypto": 17.4,
+    "ratings": null,
+    "cot": 7.5,
+    "mmf": 12.9
+   },
+   3
+  ],
+  [
+   "2024-09-03",
+   -17.7,
+   {
+    "options": null,
+    "etf": -47.0,
+    "sector": null,
+    "crypto": 8.9,
+    "ratings": null,
+    "cot": 15.4,
+    "mmf": 12.9
+   },
+   4
+  ],
+  [
+   "2024-09-04",
+   -43.9,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 9.8,
+    "ratings": null,
+    "cot": 15.4,
+    "mmf": 12.9
+   },
+   4
+  ],
+  [
+   "2024-09-05",
+   -45.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 5.0,
+    "ratings": null,
+    "cot": 15.4,
+    "mmf": 12.9
+   },
+   4
+  ],
+  [
+   "2024-09-06",
+   -45.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 5.0,
+    "ratings": null,
+    "cot": 15.4,
+    "mmf": 12.9
+   },
+   4
+  ],
+  [
+   "2024-09-09",
+   -46.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 5.8,
+    "ratings": null,
+    "cot": 15.4,
+    "mmf": 2.7
+   },
+   4
+  ],
+  [
+   "2024-09-10",
+   -40.7,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 25.7,
+    "ratings": null,
+    "cot": 20.3,
+    "mmf": 2.7
+   },
+   4
+  ],
+  [
+   "2024-09-11",
+   -40.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 27.3,
+    "ratings": null,
+    "cot": 20.3,
+    "mmf": 2.7
+   },
+   4
+  ],
+  [
+   "2024-09-12",
+   -37.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 40.0,
+    "ratings": null,
+    "cot": 20.3,
+    "mmf": 2.7
+   },
+   4
+  ],
+  [
+   "2024-09-13",
+   -31.9,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 62.3,
+    "ratings": null,
+    "cot": 20.3,
+    "mmf": 2.7
+   },
+   4
+  ],
+  [
+   "2024-09-16",
+   -33.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 56.6,
+    "ratings": null,
+    "cot": 20.3,
+    "mmf": 3.8
+   },
+   4
+  ],
+  [
+   "2024-09-17",
+   -34.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 55.7,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 3.8
+   },
+   4
+  ],
+  [
+   "2024-09-18",
+   9.9,
+   {
+    "options": null,
+    "etf": -13.7,
+    "sector": null,
+    "crypto": 60.6,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 3.8
+   },
+   4
+  ],
+  [
+   "2024-09-19",
+   9.1,
+   {
+    "options": null,
+    "etf": -19.8,
+    "sector": null,
+    "crypto": 70.1,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 3.8
+   },
+   4
+  ],
+  [
+   "2024-09-20",
+   18.3,
+   {
+    "options": null,
+    "etf": 11.3,
+    "sector": null,
+    "crypto": 43.7,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 3.8
+   },
+   4
+  ],
+  [
+   "2024-09-23",
+   52.7,
+   {
+    "options": null,
+    "etf": 80.9,
+    "sector": null,
+    "crypto": 37.5,
+    "ratings": null,
+    "cot": 12.5,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2024-09-24",
+   59.3,
+   {
+    "options": null,
+    "etf": 93.4,
+    "sector": null,
+    "crypto": 34.7,
+    "ratings": null,
+    "cot": 20.1,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2024-09-25",
+   48.8,
+   {
+    "options": null,
+    "etf": 67.1,
+    "sector": null,
+    "crypto": 45.4,
+    "ratings": null,
+    "cot": 20.1,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2024-09-26",
+   68.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 60.6,
+    "ratings": null,
+    "cot": 20.1,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2024-09-27",
+   72.7,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 76.5,
+    "ratings": null,
+    "cot": 20.1,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2024-09-30",
+   48.7,
+   {
+    "options": null,
+    "etf": 55.7,
+    "sector": null,
+    "crypto": 71.8,
+    "ratings": null,
+    "cot": 20.1,
+    "mmf": 7.0
+   },
+   4
+  ],
+  [
+   "2024-10-01",
+   64.6,
+   {
+    "options": null,
+    "etf": 94.9,
+    "sector": null,
+    "crypto": 57.9,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 7.0
+   },
+   4
+  ],
+  [
+   "2024-10-02",
+   28.8,
+   {
+    "options": null,
+    "etf": 27.7,
+    "sector": null,
+    "crypto": 49.1,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 7.0
+   },
+   4
+  ],
+  [
+   "2024-10-03",
+   47.9,
+   {
+    "options": null,
+    "etf": 75.5,
+    "sector": null,
+    "crypto": 29.1,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 7.0
+   },
+   4
+  ],
+  [
+   "2024-10-04",
+   53.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 2.9,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 7.0
+   },
+   4
+  ],
+  [
+   "2024-10-07",
+   55.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 8.3,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 5.8
+   },
+   4
+  ],
+  [
+   "2024-10-08",
+   60.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 24.1,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": 5.8
+   },
+   4
+  ],
+  [
+   "2024-10-09",
+   60.6,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 26.4,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": 5.8
+   },
+   4
+  ],
+  [
+   "2024-10-10",
+   58.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 18.9,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": 5.8
+   },
+   4
+  ],
+  [
+   "2024-10-11",
+   61.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 28.5,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": 5.8
+   },
+   4
+  ],
+  [
+   "2024-10-14",
+   62.8,
+   {
+    "options": null,
+    "etf": 95.5,
+    "sector": null,
+    "crypto": 49.0,
+    "ratings": null,
+    "cot": 25.7,
+    "mmf": -2.8
+   },
+   4
+  ],
+  [
+   "2024-10-15",
+   54.9,
+   {
+    "options": null,
+    "etf": 79.1,
+    "sector": null,
+    "crypto": 48.0,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": -2.8
+   },
+   4
+  ],
+  [
+   "2024-10-16",
+   -4.0,
+   {
+    "options": null,
+    "etf": -44.2,
+    "sector": null,
+    "crypto": 59.5,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": -2.8
+   },
+   4
+  ],
+  [
+   "2024-10-17",
+   5.4,
+   {
+    "options": null,
+    "etf": -26.4,
+    "sector": null,
+    "crypto": 61.7,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": -2.8
+   },
+   4
+  ],
+  [
+   "2024-10-18",
+   -9.1,
+   {
+    "options": null,
+    "etf": -52.7,
+    "sector": null,
+    "crypto": 56.1,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": -2.8
+   },
+   4
+  ],
+  [
+   "2024-10-21",
+   -13.7,
+   {
+    "options": null,
+    "etf": -58.4,
+    "sector": null,
+    "crypto": 50.8,
+    "ratings": null,
+    "cot": 29.5,
+    "mmf": -6.8
+   },
+   4
+  ],
+  [
+   "2024-10-22",
+   -0.2,
+   {
+    "options": null,
+    "etf": -30.7,
+    "sector": null,
+    "crypto": 46.0,
+    "ratings": null,
+    "cot": 35.4,
+    "mmf": -6.8
+   },
+   4
+  ],
+  [
+   "2024-10-23",
+   10.8,
+   {
+    "options": null,
+    "etf": -6.2,
+    "sector": null,
+    "crypto": 40.7,
+    "ratings": null,
+    "cot": 35.4,
+    "mmf": -6.8
+   },
+   4
+  ],
+  [
+   "2024-10-24",
+   -2.1,
+   {
+    "options": null,
+    "etf": -27.0,
+    "sector": null,
+    "crypto": 30.1,
+    "ratings": null,
+    "cot": 35.4,
+    "mmf": -6.8
+   },
+   4
+  ],
+  [
+   "2024-10-25",
+   -7.5,
+   {
+    "options": null,
+    "etf": -35.3,
+    "sector": null,
+    "crypto": 24.9,
+    "ratings": null,
+    "cot": 35.4,
+    "mmf": -6.8
+   },
+   4
+  ],
+  [
+   "2024-10-28",
+   18.1,
+   {
+    "options": null,
+    "etf": 9.9,
+    "sector": null,
+    "crypto": 38.7,
+    "ratings": null,
+    "cot": 35.4,
+    "mmf": -8.7
+   },
+   4
+  ],
+  [
+   "2024-10-29",
+   -4.9,
+   {
+    "options": null,
+    "etf": -37.6,
+    "sector": null,
+    "crypto": 41.1,
+    "ratings": null,
+    "cot": 36.5,
+    "mmf": -8.7
+   },
+   4
+  ],
+  [
+   "2024-10-30",
+   -20.6,
+   {
+    "options": null,
+    "etf": -77.0,
+    "sector": null,
+    "crypto": 57.6,
+    "ratings": null,
+    "cot": 36.5,
+    "mmf": -8.7
+   },
+   4
+  ],
+  [
+   "2024-10-31",
+   -2.2,
+   {
+    "options": null,
+    "etf": -43.8,
+    "sector": null,
+    "crypto": 65.0,
+    "ratings": null,
+    "cot": 36.5,
+    "mmf": -8.7
+   },
+   4
+  ],
+  [
+   "2024-11-01",
+   20.6,
+   {
+    "options": null,
+    "etf": 6.7,
+    "sector": null,
+    "crypto": 54.8,
+    "ratings": null,
+    "cot": 36.5,
+    "mmf": -8.7
+   },
+   4
+  ],
+  [
+   "2024-11-04",
+   -10.5,
+   {
+    "options": null,
+    "etf": -61.5,
+    "sector": null,
+    "crypto": 55.3,
+    "ratings": null,
+    "cot": 36.5,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2024-11-05",
+   -12.4,
+   {
+    "options": null,
+    "etf": -46.9,
+    "sector": null,
+    "crypto": 13.9,
+    "ratings": null,
+    "cot": 41.9,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2024-11-06",
+   35.6,
+   {
+    "options": null,
+    "etf": 48.4,
+    "sector": null,
+    "crypto": 15.3,
+    "ratings": null,
+    "cot": 41.9,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2024-11-07",
+   77.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 81.8,
+    "ratings": null,
+    "cot": 41.9,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2024-11-08",
+   80.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 93.0,
+    "ratings": null,
+    "cot": 41.9,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2024-11-11",
+   78.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": 41.9,
+    "mmf": -9.0
+   },
+   4
+  ],
+  [
+   "2024-11-12",
+   78.5,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 39.6,
+    "mmf": -9.0
+   },
+   4
+  ],
+  [
+   "2024-11-13",
+   78.5,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 39.6,
+    "mmf": -9.0
+   },
+   4
+  ],
+  [
+   "2024-11-14",
+   78.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 99.7,
+    "ratings": null,
+    "cot": 39.6,
+    "mmf": -9.0
+   },
+   4
+  ],
+  [
+   "2024-11-15",
+   78.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 98.6,
+    "ratings": null,
+    "cot": 39.6,
+    "mmf": -9.0
+   },
+   4
+  ],
+  [
+   "2024-11-18",
+   75.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 86.2,
+    "ratings": null,
+    "cot": 39.6,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-11-19",
+   47.5,
+   {
+    "options": null,
+    "etf": 45.0,
+    "sector": null,
+    "crypto": 80.4,
+    "ratings": null,
+    "cot": 42.7,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-11-20",
+   -2.0,
+   {
+    "options": null,
+    "etf": -55.2,
+    "sector": null,
+    "crypto": 83.0,
+    "ratings": null,
+    "cot": 42.7,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-11-21",
+   5.9,
+   {
+    "options": null,
+    "etf": -47.0,
+    "sector": null,
+    "crypto": 98.8,
+    "ratings": null,
+    "cot": 42.7,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-11-22",
+   -8.7,
+   {
+    "options": null,
+    "etf": -76.7,
+    "sector": null,
+    "crypto": 99.8,
+    "ratings": null,
+    "cot": 42.7,
+    "mmf": -2.6
+   },
+   4
+  ],
+  [
+   "2024-11-25",
+   -13.0,
+   {
+    "options": null,
+    "etf": -85.5,
+    "sector": null,
+    "crypto": 99.4,
+    "ratings": null,
+    "cot": 42.7,
+    "mmf": -0.9
+   },
+   4
+  ],
+  [
+   "2024-11-26",
+   -4.5,
+   {
+    "options": null,
+    "etf": -65.2,
+    "sector": null,
+    "crypto": 97.0,
+    "ratings": null,
+    "cot": 35.5,
+    "mmf": -0.9
+   },
+   4
+  ],
+  [
+   "2024-11-27",
+   21.2,
+   {
+    "options": null,
+    "etf": -11.1,
+    "sector": null,
+    "crypto": 91.4,
+    "ratings": null,
+    "cot": 35.5,
+    "mmf": -0.9
+   },
+   4
+  ],
+  [
+   "2024-11-28",
+   15.2,
+   {
+    "options": null,
+    "etf": -6.8,
+    "sector": null,
+    "crypto": 57.4,
+    "ratings": null,
+    "cot": 35.5,
+    "mmf": -0.9
+   },
+   4
+  ],
+  [
+   "2024-11-29",
+   -6.9,
+   {
+    "options": null,
+    "etf": -52.9,
+    "sector": null,
+    "crypto": 61.1,
+    "ratings": null,
+    "cot": 35.5,
+    "mmf": -0.9
+   },
+   4
+  ],
+  [
+   "2024-12-02",
+   27.2,
+   {
+    "options": null,
+    "etf": 0.5,
+    "sector": null,
+    "crypto": 89.4,
+    "ratings": null,
+    "cot": 35.5,
+    "mmf": 4.2
+   },
+   4
+  ],
+  [
+   "2024-12-03",
+   32.2,
+   {
+    "options": null,
+    "etf": 8.9,
+    "sector": null,
+    "crypto": 98.1,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": 4.2
+   },
+   4
+  ],
+  [
+   "2024-12-04",
+   33.1,
+   {
+    "options": null,
+    "etf": 10.2,
+    "sector": null,
+    "crypto": 99.3,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": 4.2
+   },
+   4
+  ],
+  [
+   "2024-12-05",
+   34.0,
+   {
+    "options": null,
+    "etf": 11.6,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": 4.2
+   },
+   4
+  ],
+  [
+   "2024-12-06",
+   41.7,
+   {
+    "options": null,
+    "etf": 27.0,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": 4.2
+   },
+   4
+  ],
+  [
+   "2024-12-09",
+   37.5,
+   {
+    "options": null,
+    "etf": 16.4,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": 26.3,
+    "mmf": 13.8
+   },
+   4
+  ],
+  [
+   "2024-12-10",
+   40.8,
+   {
+    "options": null,
+    "etf": 19.6,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": 38.2,
+    "mmf": 13.8
+   },
+   4
+  ],
+  [
+   "2024-12-11",
+   51.1,
+   {
+    "options": null,
+    "etf": 40.2,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": 38.2,
+    "mmf": 13.8
+   },
+   4
+  ],
+  [
+   "2024-12-12",
+   70.7,
+   {
+    "options": null,
+    "etf": 79.5,
+    "sector": null,
+    "crypto": 99.7,
+    "ratings": null,
+    "cot": 38.2,
+    "mmf": 13.8
+   },
+   4
+  ],
+  [
+   "2024-12-13",
+   63.8,
+   {
+    "options": null,
+    "etf": 65.7,
+    "sector": null,
+    "crypto": 99.7,
+    "ratings": null,
+    "cot": 38.2,
+    "mmf": 13.8
+   },
+   4
+  ],
+  [
+   "2024-12-16",
+   35.2,
+   {
+    "options": null,
+    "etf": 7.2,
+    "sector": null,
+    "crypto": 99.8,
+    "ratings": null,
+    "cot": 38.2,
+    "mmf": 19.1
+   },
+   4
+  ],
+  [
+   "2024-12-17",
+   40.5,
+   {
+    "options": null,
+    "etf": 25.7,
+    "sector": null,
+    "crypto": 99.7,
+    "ratings": null,
+    "cot": 10.2,
+    "mmf": 19.1
+   },
+   4
+  ],
+  [
+   "2024-12-18",
+   33.7,
+   {
+    "options": null,
+    "etf": 12.2,
+    "sector": null,
+    "crypto": 99.7,
+    "ratings": null,
+    "cot": 10.2,
+    "mmf": 19.1
+   },
+   4
+  ],
+  [
+   "2024-12-19",
+   9.8,
+   {
+    "options": null,
+    "etf": -32.2,
+    "sector": null,
+    "crypto": 92.5,
+    "ratings": null,
+    "cot": 10.2,
+    "mmf": 19.1
+   },
+   4
+  ],
+  [
+   "2024-12-20",
+   7.2,
+   {
+    "options": null,
+    "etf": -26.6,
+    "sector": null,
+    "crypto": 70.1,
+    "ratings": null,
+    "cot": 10.2,
+    "mmf": 19.1
+   },
+   4
+  ],
+  [
+   "2024-12-23",
+   0.2,
+   {
+    "options": null,
+    "etf": -21.8,
+    "sector": null,
+    "crypto": 28.1,
+    "ratings": null,
+    "cot": 10.2,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2024-12-24",
+   -22.3,
+   {
+    "options": null,
+    "etf": -52.0,
+    "sector": null,
+    "crypto": -4.6,
+    "ratings": null,
+    "cot": 13.1,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2024-12-25",
+   -23.5,
+   {
+    "options": null,
+    "etf": -52.5,
+    "sector": null,
+    "crypto": -8.5,
+    "ratings": null,
+    "cot": 13.1,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2024-12-26",
+   -15.8,
+   {
+    "options": null,
+    "etf": -57.9,
+    "sector": null,
+    "crypto": 34.9,
+    "ratings": null,
+    "cot": 13.1,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2024-12-27",
+   -1.8,
+   {
+    "options": null,
+    "etf": -32.9,
+    "sector": null,
+    "crypto": 41.2,
+    "ratings": null,
+    "cot": 13.1,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2024-12-30",
+   -29.5,
+   {
+    "options": null,
+    "etf": -74.1,
+    "sector": null,
+    "crypto": 21.0,
+    "ratings": null,
+    "cot": 13.1,
+    "mmf": 5.6
+   },
+   4
+  ],
+  [
+   "2024-12-31",
+   3.3,
+   {
+    "options": null,
+    "etf": -18.0,
+    "sector": null,
+    "crypto": 38.5,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 5.6
+   },
+   4
+  ],
+  [
+   "2025-01-01",
+   3.3,
+   {
+    "options": null,
+    "etf": -18.0,
+    "sector": null,
+    "crypto": 38.5,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 5.6
+   },
+   4
+  ],
+  [
+   "2025-01-02",
+   -0.3,
+   {
+    "options": null,
+    "etf": -6.4,
+    "sector": null,
+    "crypto": -0.4,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 5.6
+   },
+   4
+  ],
+  [
+   "2025-01-03",
+   -15.9,
+   {
+    "options": null,
+    "etf": -64.4,
+    "sector": null,
+    "crypto": 55.1,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 5.6
+   },
+   4
+  ],
+  [
+   "2025-01-06",
+   -16.3,
+   {
+    "options": null,
+    "etf": -85.0,
+    "sector": null,
+    "crypto": 96.9,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 4.6
+   },
+   4
+  ],
+  [
+   "2025-01-07",
+   -25.6,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 96.5,
+    "ratings": null,
+    "cot": 4.9,
+    "mmf": 4.6
+   },
+   4
+  ],
+  [
+   "2025-01-08",
+   -28.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 86.2,
+    "ratings": null,
+    "cot": 4.9,
+    "mmf": 4.6
+   },
+   4
+  ],
+  [
+   "2025-01-09",
+   -26.6,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 92.3,
+    "ratings": null,
+    "cot": 4.9,
+    "mmf": 4.6
+   },
+   4
+  ],
+  [
+   "2025-01-10",
+   -36.7,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 50.1,
+    "ratings": null,
+    "cot": 4.9,
+    "mmf": 4.6
+   },
+   4
+  ],
+  [
+   "2025-01-13",
+   -57.0,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -20.2,
+    "ratings": null,
+    "cot": 4.9,
+    "mmf": -23.5
+   },
+   4
+  ],
+  [
+   "2025-01-14",
+   -58.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -25.6,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": -23.5
+   },
+   4
+  ],
+  [
+   "2025-01-15",
+   -44.7,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 31.3,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": -23.5
+   },
+   4
+  ],
+  [
+   "2025-01-16",
+   -35.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 70.9,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": -23.5
+   },
+   4
+  ],
+  [
+   "2025-01-17",
+   -31.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 87.4,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": -23.5
+   },
+   4
+  ],
+  [
+   "2025-01-20",
+   -27.8,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 99.2,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": -18.1
+   },
+   4
+  ],
+  [
+   "2025-01-21",
+   -16.2,
+   {
+    "options": null,
+    "etf": -71.9,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": -15.0,
+    "mmf": -18.1
+   },
+   4
+  ],
+  [
+   "2025-01-22",
+   11.7,
+   {
+    "options": null,
+    "etf": -15.9,
+    "sector": null,
+    "crypto": 99.8,
+    "ratings": null,
+    "cot": -15.0,
+    "mmf": -18.1
+   },
+   4
+  ],
+  [
+   "2025-01-23",
+   19.0,
+   {
+    "options": null,
+    "etf": -1.1,
+    "sector": null,
+    "crypto": 99.2,
+    "ratings": null,
+    "cot": -15.0,
+    "mmf": -18.1
+   },
+   4
+  ],
+  [
+   "2025-01-24",
+   -7.3,
+   {
+    "options": null,
+    "etf": -52.9,
+    "sector": null,
+    "crypto": 97.5,
+    "ratings": null,
+    "cot": -15.0,
+    "mmf": -18.1
+   },
+   4
+  ],
+  [
+   "2025-01-27",
+   12.5,
+   {
+    "options": null,
+    "etf": -13.8,
+    "sector": null,
+    "crypto": 92.1,
+    "ratings": null,
+    "cot": -15.0,
+    "mmf": -5.0
+   },
+   4
+  ],
+  [
+   "2025-01-28",
+   -1.1,
+   {
+    "options": null,
+    "etf": -27.0,
+    "sector": null,
+    "crypto": 66.7,
+    "ratings": null,
+    "cot": -21.2,
+    "mmf": -5.0
+   },
+   4
+  ],
+  [
+   "2025-01-29",
+   3.5,
+   {
+    "options": null,
+    "etf": -12.1,
+    "sector": null,
+    "crypto": 54.8,
+    "ratings": null,
+    "cot": -21.2,
+    "mmf": -5.0
+   },
+   4
+  ],
+  [
+   "2025-01-30",
+   8.7,
+   {
+    "options": null,
+    "etf": -12.6,
+    "sector": null,
+    "crypto": 77.2,
+    "ratings": null,
+    "cot": -21.2,
+    "mmf": -5.0
+   },
+   4
+  ],
+  [
+   "2025-01-31",
+   35.1,
+   {
+    "options": null,
+    "etf": 43.8,
+    "sector": null,
+    "crypto": 69.9,
+    "ratings": null,
+    "cot": -21.2,
+    "mmf": -5.0
+   },
+   4
+  ],
+  [
+   "2025-02-03",
+   40.4,
+   {
+    "options": null,
+    "etf": 38.4,
+    "sector": null,
+    "crypto": 85.3,
+    "ratings": null,
+    "cot": -21.2,
+    "mmf": 30.7
+   },
+   4
+  ],
+  [
+   "2025-02-04",
+   45.3,
+   {
+    "options": null,
+    "etf": 41.9,
+    "sector": null,
+    "crypto": 95.4,
+    "ratings": null,
+    "cot": -16.0,
+    "mmf": 30.7
+   },
+   4
+  ],
+  [
+   "2025-02-05",
+   65.1,
+   {
+    "options": null,
+    "etf": 81.6,
+    "sector": null,
+    "crypto": 95.4,
+    "ratings": null,
+    "cot": -16.0,
+    "mmf": 30.7
+   },
+   4
+  ],
+  [
+   "2025-02-06",
+   61.2,
+   {
+    "options": null,
+    "etf": 80.8,
+    "sector": null,
+    "crypto": 80.8,
+    "ratings": null,
+    "cot": -16.0,
+    "mmf": 30.7
+   },
+   4
+  ],
+  [
+   "2025-02-07",
+   69.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 74.5,
+    "ratings": null,
+    "cot": -16.0,
+    "mmf": 30.7
+   },
+   4
+  ],
+  [
+   "2025-02-10",
+   54.6,
+   {
+    "options": null,
+    "etf": 72.3,
+    "sector": null,
+    "crypto": 72.1,
+    "ratings": null,
+    "cot": -16.0,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2025-02-11",
+   18.1,
+   {
+    "options": null,
+    "etf": 16.9,
+    "sector": null,
+    "crypto": 35.7,
+    "ratings": null,
+    "cot": -16.5,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2025-02-12",
+   0.2,
+   {
+    "options": null,
+    "etf": -9.5,
+    "sector": null,
+    "crypto": 16.3,
+    "ratings": null,
+    "cot": -16.5,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2025-02-13",
+   -7.6,
+   {
+    "options": null,
+    "etf": -24.9,
+    "sector": null,
+    "crypto": 15.6,
+    "ratings": null,
+    "cot": -16.5,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2025-02-14",
+   -30.8,
+   {
+    "options": null,
+    "etf": -69.3,
+    "sector": null,
+    "crypto": 11.7,
+    "ratings": null,
+    "cot": -16.5,
+    "mmf": 28.1
+   },
+   4
+  ],
+  [
+   "2025-02-17",
+   -26.7,
+   {
+    "options": null,
+    "etf": -65.0,
+    "sector": null,
+    "crypto": 21.0,
+    "ratings": null,
+    "cot": -16.5,
+    "mmf": 25.2
+   },
+   4
+  ],
+  [
+   "2025-02-18",
+   -24.1,
+   {
+    "options": null,
+    "etf": -58.2,
+    "sector": null,
+    "crypto": 20.4,
+    "ratings": null,
+    "cot": -20.6,
+    "mmf": 25.2
+   },
+   4
+  ],
+  [
+   "2025-02-19",
+   4.3,
+   {
+    "options": null,
+    "etf": -7.5,
+    "sector": null,
+    "crypto": 32.9,
+    "ratings": null,
+    "cot": -20.6,
+    "mmf": 25.2
+   },
+   4
+  ],
+  [
+   "2025-02-20",
+   -1.5,
+   {
+    "options": null,
+    "etf": -13.3,
+    "sector": null,
+    "crypto": 20.7,
+    "ratings": null,
+    "cot": -20.6,
+    "mmf": 25.2
+   },
+   4
+  ],
+  [
+   "2025-02-21",
+   -7.9,
+   {
+    "options": null,
+    "etf": -22.7,
+    "sector": null,
+    "crypto": 13.9,
+    "ratings": null,
+    "cot": -20.6,
+    "mmf": 25.2
+   },
+   4
+  ],
+  [
+   "2025-02-24",
+   -34.5,
+   {
+    "options": null,
+    "etf": -65.3,
+    "sector": null,
+    "crypto": -4.8,
+    "ratings": null,
+    "cot": -20.6,
+    "mmf": 18.6
+   },
+   4
+  ],
+  [
+   "2025-02-25",
+   -30.7,
+   {
+    "options": null,
+    "etf": -60.8,
+    "sector": null,
+    "crypto": -13.2,
+    "ratings": null,
+    "cot": 4.6,
+    "mmf": 18.6
+   },
+   4
+  ],
+  [
+   "2025-02-26",
+   -40.2,
+   {
+    "options": null,
+    "etf": -79.3,
+    "sector": null,
+    "crypto": -14.1,
+    "ratings": null,
+    "cot": 4.6,
+    "mmf": 18.6
+   },
+   4
+  ],
+  [
+   "2025-02-27",
+   -32.7,
+   {
+    "options": null,
+    "etf": -64.4,
+    "sector": null,
+    "crypto": -14.0,
+    "ratings": null,
+    "cot": 4.6,
+    "mmf": 18.6
+   },
+   4
+  ],
+  [
+   "2025-02-28",
+   13.0,
+   {
+    "options": null,
+    "etf": 27.0,
+    "sector": null,
+    "crypto": -14.0,
+    "ratings": null,
+    "cot": 4.6,
+    "mmf": 18.6
+   },
+   4
+  ],
+  [
+   "2025-03-03",
+   19.0,
+   {
+    "options": null,
+    "etf": 44.5,
+    "sector": null,
+    "crypto": -13.3,
+    "ratings": null,
+    "cot": 4.6,
+    "mmf": -5.5
+   },
+   4
+  ],
+  [
+   "2025-03-04",
+   13.8,
+   {
+    "options": null,
+    "etf": 27.1,
+    "sector": null,
+    "crypto": -7.2,
+    "ratings": null,
+    "cot": 19.0,
+    "mmf": -5.5
+   },
+   4
+  ],
+  [
+   "2025-03-05",
+   22.6,
+   {
+    "options": null,
+    "etf": 35.5,
+    "sector": null,
+    "crypto": 11.7,
+    "ratings": null,
+    "cot": 19.0,
+    "mmf": -5.5
+   },
+   4
+  ],
+  [
+   "2025-03-06",
+   4.0,
+   {
+    "options": null,
+    "etf": -5.9,
+    "sector": null,
+    "crypto": 20.7,
+    "ratings": null,
+    "cot": 19.0,
+    "mmf": -5.5
+   },
+   4
+  ],
+  [
+   "2025-03-07",
+   -48.5,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -2.1,
+    "ratings": null,
+    "cot": 19.0,
+    "mmf": -5.5
+   },
+   4
+  ],
+  [
+   "2025-03-10",
+   -53.1,
+   {
+    "options": null,
+    "etf": -97.5,
+    "sector": null,
+    "crypto": -23.9,
+    "ratings": null,
+    "cot": 19.0,
+    "mmf": -10.5
+   },
+   4
+  ],
+  [
+   "2025-03-11",
+   -55.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -31.2,
+    "ratings": null,
+    "cot": 25.8,
+    "mmf": -10.5
+   },
+   4
+  ],
+  [
+   "2025-03-12",
+   -34.0,
+   {
+    "options": null,
+    "etf": -60.8,
+    "sector": null,
+    "crypto": -25.0,
+    "ratings": null,
+    "cot": 25.8,
+    "mmf": -10.5
+   },
+   4
+  ],
+  [
+   "2025-03-13",
+   -38.2,
+   {
+    "options": null,
+    "etf": -69.3,
+    "sector": null,
+    "crypto": -24.4,
+    "ratings": null,
+    "cot": 25.8,
+    "mmf": -10.5
+   },
+   4
+  ],
+  [
+   "2025-03-14",
+   -51.1,
+   {
+    "options": null,
+    "etf": -99.3,
+    "sector": null,
+    "crypto": -16.0,
+    "ratings": null,
+    "cot": 25.8,
+    "mmf": -10.5
+   },
+   4
+  ],
+  [
+   "2025-03-17",
+   -6.9,
+   {
+    "options": null,
+    "etf": -19.1,
+    "sector": null,
+    "crypto": 9.5,
+    "ratings": null,
+    "cot": 25.8,
+    "mmf": -27.2
+   },
+   4
+  ],
+  [
+   "2025-03-18",
+   20.4,
+   {
+    "options": null,
+    "etf": 18.5,
+    "sector": null,
+    "crypto": 41.7,
+    "ratings": null,
+    "cot": 31.8,
+    "mmf": -27.2
+   },
+   4
+  ],
+  [
+   "2025-03-19",
+   -0.7,
+   {
+    "options": null,
+    "etf": -24.2,
+    "sector": null,
+    "crypto": 42.7,
+    "ratings": null,
+    "cot": 31.8,
+    "mmf": -27.2
+   },
+   4
+  ],
+  [
+   "2025-03-20",
+   27.2,
+   {
+    "options": null,
+    "etf": 19.7,
+    "sector": null,
+    "crypto": 67.4,
+    "ratings": null,
+    "cot": 31.8,
+    "mmf": -27.2
+   },
+   4
+  ],
+  [
+   "2025-03-21",
+   40.6,
+   {
+    "options": null,
+    "etf": 45.3,
+    "sector": null,
+    "crypto": 69.9,
+    "ratings": null,
+    "cot": 31.8,
+    "mmf": -27.2
+   },
+   4
+  ],
+  [
+   "2025-03-24",
+   6.9,
+   {
+    "options": null,
+    "etf": -18.9,
+    "sector": null,
+    "crypto": 60.4,
+    "ratings": null,
+    "cot": 31.8,
+    "mmf": -21.8
+   },
+   4
+  ],
+  [
+   "2025-03-25",
+   30.3,
+   {
+    "options": null,
+    "etf": 30.9,
+    "sector": null,
+    "crypto": 60.6,
+    "ratings": null,
+    "cot": 21.2,
+    "mmf": -21.8
+   },
+   4
+  ],
+  [
+   "2025-03-26",
+   35.2,
+   {
+    "options": null,
+    "etf": 38.6,
+    "sector": null,
+    "crypto": 64.8,
+    "ratings": null,
+    "cot": 21.2,
+    "mmf": -21.8
+   },
+   4
+  ],
+  [
+   "2025-03-27",
+   20.9,
+   {
+    "options": null,
+    "etf": 11.8,
+    "sector": null,
+    "crypto": 61.0,
+    "ratings": null,
+    "cot": 21.2,
+    "mmf": -21.8
+   },
+   4
+  ],
+  [
+   "2025-03-28",
+   33.5,
+   {
+    "options": null,
+    "etf": 40.9,
+    "sector": null,
+    "crypto": 52.7,
+    "ratings": null,
+    "cot": 21.2,
+    "mmf": -21.8
+   },
+   4
+  ],
+  [
+   "2025-03-31",
+   -0.3,
+   {
+    "options": null,
+    "etf": -26.8,
+    "sector": null,
+    "crypto": 44.6,
+    "ratings": null,
+    "cot": 21.2,
+    "mmf": -5.1
+   },
+   4
+  ],
+  [
+   "2025-04-01",
+   -4.0,
+   {
+    "options": null,
+    "etf": -29.4,
+    "sector": null,
+    "crypto": 34.1,
+    "ratings": null,
+    "cot": 22.4,
+    "mmf": -5.1
+   },
+   4
+  ],
+  [
+   "2025-04-02",
+   -34.9,
+   {
+    "options": null,
+    "etf": -93.6,
+    "sector": null,
+    "crypto": 38.9,
+    "ratings": null,
+    "cot": 22.4,
+    "mmf": -5.1
+   },
+   4
+  ],
+  [
+   "2025-04-03",
+   -26.2,
+   {
+    "options": null,
+    "etf": -71.2,
+    "sector": null,
+    "crypto": 28.8,
+    "ratings": null,
+    "cot": 22.4,
+    "mmf": -5.1
+   },
+   4
+  ],
+  [
+   "2025-04-04",
+   -40.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 30.3,
+    "ratings": null,
+    "cot": 22.4,
+    "mmf": -5.1
+   },
+   4
+  ],
+  [
+   "2025-04-07",
+   0.7,
+   {
+    "options": null,
+    "etf": -17.8,
+    "sector": null,
+    "crypto": 21.5,
+    "ratings": null,
+    "cot": 22.4,
+    "mmf": 10.9
+   },
+   4
+  ],
+  [
+   "2025-04-08",
+   -42.8,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 9.4,
+    "ratings": null,
+    "cot": 25.9,
+    "mmf": 10.9
+   },
+   4
+  ],
+  [
+   "2025-04-09",
+   -46.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -5.4,
+    "ratings": null,
+    "cot": 25.9,
+    "mmf": 10.9
+   },
+   4
+  ],
+  [
+   "2025-04-10",
+   -46.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -5.7,
+    "ratings": null,
+    "cot": 25.9,
+    "mmf": 10.9
+   },
+   4
+  ],
+  [
+   "2025-04-11",
+   -48.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -12.9,
+    "ratings": null,
+    "cot": 25.9,
+    "mmf": 10.9
+   },
+   4
+  ],
+  [
+   "2025-04-14",
+   -46.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -20.8,
+    "ratings": null,
+    "cot": 25.9,
+    "mmf": 42.4
+   },
+   4
+  ],
+  [
+   "2025-04-15",
+   -42.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -4.4,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": 42.4
+   },
+   4
+  ],
+  [
+   "2025-04-16",
+   -42.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -3.4,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": 42.4
+   },
+   4
+  ],
+  [
+   "2025-04-17",
+   -10.3,
+   {
+    "options": null,
+    "etf": -44.0,
+    "sector": null,
+    "crypto": 12.5,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": 42.4
+   },
+   4
+  ],
+  [
+   "2025-04-18",
+   24.6,
+   {
+    "options": null,
+    "etf": null,
+    "sector": null,
+    "crypto": 15.1,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": 42.4
+   },
+   3
+  ],
+  [
+   "2025-04-21",
+   -29.3,
+   {
+    "options": null,
+    "etf": -98.4,
+    "sector": null,
+    "crypto": 23.4,
+    "ratings": null,
+    "cot": 25.6,
+    "mmf": 89.5
+   },
+   4
+  ],
+  [
+   "2025-04-22",
+   28.4,
+   {
+    "options": null,
+    "etf": 2.2,
+    "sector": null,
+    "crypto": 54.3,
+    "ratings": null,
+    "cot": 25.5,
+    "mmf": 89.5
+   },
+   4
+  ],
+  [
+   "2025-04-23",
+   33.1,
+   {
+    "options": null,
+    "etf": 5.1,
+    "sector": null,
+    "crypto": 67.6,
+    "ratings": null,
+    "cot": 25.5,
+    "mmf": 89.5
+   },
+   4
+  ],
+  [
+   "2025-04-24",
+   19.3,
+   {
+    "options": null,
+    "etf": -21.8,
+    "sector": null,
+    "crypto": 66.1,
+    "ratings": null,
+    "cot": 25.5,
+    "mmf": 89.5
+   },
+   4
+  ],
+  [
+   "2025-04-25",
+   19.4,
+   {
+    "options": null,
+    "etf": -22.3,
+    "sector": null,
+    "crypto": 67.5,
+    "ratings": null,
+    "cot": 25.5,
+    "mmf": 89.5
+   },
+   4
+  ],
+  [
+   "2025-04-28",
+   44.9,
+   {
+    "options": null,
+    "etf": 18.9,
+    "sector": null,
+    "crypto": 90.0,
+    "ratings": null,
+    "cot": 25.5,
+    "mmf": 85.6
+   },
+   4
+  ],
+  [
+   "2025-04-29",
+   23.0,
+   {
+    "options": null,
+    "etf": -24.2,
+    "sector": null,
+    "crypto": 92.9,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 85.6
+   },
+   4
+  ],
+  [
+   "2025-04-30",
+   45.0,
+   {
+    "options": null,
+    "etf": 18.0,
+    "sector": null,
+    "crypto": 96.8,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 85.6
+   },
+   4
+  ],
+  [
+   "2025-05-01",
+   85.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 96.3,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 85.6
+   },
+   4
+  ],
+  [
+   "2025-05-02",
+   53.4,
+   {
+    "options": null,
+    "etf": 34.3,
+    "sector": null,
+    "crypto": 97.6,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 85.6
+   },
+   4
+  ],
+  [
+   "2025-05-05",
+   81.5,
+   {
+    "options": null,
+    "etf": 87.8,
+    "sector": null,
+    "crypto": 96.2,
+    "ratings": null,
+    "cot": 17.9,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2025-05-06",
+   85.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 93.3,
+    "ratings": null,
+    "cot": 6.3,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2025-05-07",
+   85.7,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 95.2,
+    "ratings": null,
+    "cot": 6.3,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2025-05-08",
+   60.4,
+   {
+    "options": null,
+    "etf": 51.4,
+    "sector": null,
+    "crypto": 91.1,
+    "ratings": null,
+    "cot": 6.3,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2025-05-09",
+   67.2,
+   {
+    "options": null,
+    "etf": 68.4,
+    "sector": null,
+    "crypto": 83.7,
+    "ratings": null,
+    "cot": 6.3,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2025-05-12",
+   50.9,
+   {
+    "options": null,
+    "etf": 49.4,
+    "sector": null,
+    "crypto": 67.3,
+    "ratings": null,
+    "cot": 6.3,
+    "mmf": 76.6
+   },
+   4
+  ],
+  [
+   "2025-05-13",
+   45.1,
+   {
+    "options": null,
+    "etf": 40.7,
+    "sector": null,
+    "crypto": 68.5,
+    "ratings": null,
+    "cot": -6.4,
+    "mmf": 76.6
+   },
+   4
+  ],
+  [
+   "2025-05-14",
+   57.0,
+   {
+    "options": null,
+    "etf": 59.5,
+    "sector": null,
+    "crypto": 79.0,
+    "ratings": null,
+    "cot": -6.4,
+    "mmf": 76.6
+   },
+   4
+  ],
+  [
+   "2025-05-15",
+   72.8,
+   {
+    "options": null,
+    "etf": 91.6,
+    "sector": null,
+    "crypto": 78.1,
+    "ratings": null,
+    "cot": -6.4,
+    "mmf": 76.6
+   },
+   4
+  ],
+  [
+   "2025-05-16",
+   67.6,
+   {
+    "options": null,
+    "etf": 82.3,
+    "sector": null,
+    "crypto": 75.5,
+    "ratings": null,
+    "cot": -6.4,
+    "mmf": 76.6
+   },
+   4
+  ],
+  [
+   "2025-05-19",
+   50.2,
+   {
+    "options": null,
+    "etf": 47.9,
+    "sector": null,
+    "crypto": 92.7,
+    "ratings": null,
+    "cot": -6.4,
+    "mmf": 41.2
+   },
+   4
+  ],
+  [
+   "2025-05-20",
+   72.9,
+   {
+    "options": null,
+    "etf": 90.5,
+    "sector": null,
+    "crypto": 97.1,
+    "ratings": null,
+    "cot": -4.4,
+    "mmf": 41.2
+   },
+   4
+  ],
+  [
+   "2025-05-21",
+   36.7,
+   {
+    "options": null,
+    "etf": 17.7,
+    "sector": null,
+    "crypto": 98.1,
+    "ratings": null,
+    "cot": -4.4,
+    "mmf": 41.2
+   },
+   4
+  ],
+  [
+   "2025-05-22",
+   27.5,
+   {
+    "options": null,
+    "etf": -1.6,
+    "sector": null,
+    "crypto": 99.7,
+    "ratings": null,
+    "cot": -4.4,
+    "mmf": 41.2
+   },
+   4
+  ],
+  [
+   "2025-05-23",
+   28.2,
+   {
+    "options": null,
+    "etf": -0.1,
+    "sector": null,
+    "crypto": 99.7,
+    "ratings": null,
+    "cot": -4.4,
+    "mmf": 41.2
+   },
+   4
+  ],
+  [
+   "2025-05-26",
+   56.8,
+   {
+    "options": null,
+    "etf": null,
+    "sector": null,
+    "crypto": 98.9,
+    "ratings": null,
+    "cot": -4.4,
+    "mmf": 44.1
+   },
+   3
+  ],
+  [
+   "2025-05-27",
+   42.9,
+   {
+    "options": null,
+    "etf": 26.6,
+    "sector": null,
+    "crypto": 99.0,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": 44.1
+   },
+   4
+  ],
+  [
+   "2025-05-28",
+   44.1,
+   {
+    "options": null,
+    "etf": 29.0,
+    "sector": null,
+    "crypto": 98.8,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": 44.1
+   },
+   4
+  ],
+  [
+   "2025-05-29",
+   42.6,
+   {
+    "options": null,
+    "etf": 32.9,
+    "sector": null,
+    "crypto": 84.4,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": 44.1
+   },
+   4
+  ],
+  [
+   "2025-05-30",
+   42.2,
+   {
+    "options": null,
+    "etf": 53.5,
+    "sector": null,
+    "crypto": 40.0,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": 44.1
+   },
+   4
+  ],
+  [
+   "2025-06-02",
+   62.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 29.4,
+    "ratings": null,
+    "cot": 4.0,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2025-06-03",
+   49.5,
+   {
+    "options": null,
+    "etf": 73.0,
+    "sector": null,
+    "crypto": 35.1,
+    "ratings": null,
+    "cot": -1.6,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2025-06-04",
+   32.0,
+   {
+    "options": null,
+    "etf": 45.2,
+    "sector": null,
+    "crypto": 19.8,
+    "ratings": null,
+    "cot": -1.6,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2025-06-05",
+   28.2,
+   {
+    "options": null,
+    "etf": 36.4,
+    "sector": null,
+    "crypto": 22.4,
+    "ratings": null,
+    "cot": -1.6,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2025-06-06",
+   52.1,
+   {
+    "options": null,
+    "etf": 70.4,
+    "sector": null,
+    "crypto": 51.3,
+    "ratings": null,
+    "cot": -1.6,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2025-06-09",
+   53.5,
+   {
+    "options": null,
+    "etf": 58.1,
+    "sector": null,
+    "crypto": 80.1,
+    "ratings": null,
+    "cot": -1.6,
+    "mmf": 45.7
+   },
+   4
+  ],
+  [
+   "2025-06-10",
+   75.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 82.3,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 45.7
+   },
+   4
+  ],
+  [
+   "2025-06-11",
+   76.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 88.8,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 45.7
+   },
+   4
+  ],
+  [
+   "2025-06-12",
+   78.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 95.3,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 45.7
+   },
+   4
+  ],
+  [
+   "2025-06-13",
+   79.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 97.6,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 45.7
+   },
+   4
+  ],
+  [
+   "2025-06-16",
+   78.7,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 97.6,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 43.3
+   },
+   4
+  ],
+  [
+   "2025-06-17",
+   79.6,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 95.4,
+    "ratings": null,
+    "cot": 10.9,
+    "mmf": 43.3
+   },
+   4
+  ],
+  [
+   "2025-06-18",
+   79.6,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 95.4,
+    "ratings": null,
+    "cot": 10.9,
+    "mmf": 43.3
+   },
+   4
+  ],
+  [
+   "2025-06-19",
+   58.2,
+   {
+    "options": null,
+    "etf": null,
+    "sector": null,
+    "crypto": 93.3,
+    "ratings": null,
+    "cot": 10.9,
+    "mmf": 43.3
+   },
+   3
+  ],
+  [
+   "2025-06-20",
+   77.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 87.8,
+    "ratings": null,
+    "cot": 10.9,
+    "mmf": 43.3
+   },
+   4
+  ],
+  [
+   "2025-06-23",
+   75.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 78.5,
+    "ratings": null,
+    "cot": 10.9,
+    "mmf": 41.8
+   },
+   4
+  ],
+  [
+   "2025-06-24",
+   77.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 79.0,
+    "ratings": null,
+    "cot": 27.7,
+    "mmf": 41.8
+   },
+   4
+  ],
+  [
+   "2025-06-25",
+   81.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 93.1,
+    "ratings": null,
+    "cot": 27.7,
+    "mmf": 41.8
+   },
+   4
+  ],
+  [
+   "2025-06-26",
+   65.5,
+   {
+    "options": null,
+    "etf": 69.3,
+    "sector": null,
+    "crypto": 91.5,
+    "ratings": null,
+    "cot": 27.7,
+    "mmf": 41.8
+   },
+   4
+  ],
+  [
+   "2025-06-27",
+   77.8,
+   {
+    "options": null,
+    "etf": 91.8,
+    "sector": null,
+    "crypto": 95.9,
+    "ratings": null,
+    "cot": 27.7,
+    "mmf": 41.8
+   },
+   4
+  ],
+  [
+   "2025-06-30",
+   81.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 97.3,
+    "ratings": null,
+    "cot": 27.7,
+    "mmf": 33.4
+   },
+   4
+  ],
+  [
+   "2025-07-01",
+   79.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 90.7,
+    "ratings": null,
+    "cot": 26.2,
+    "mmf": 33.4
+   },
+   4
+  ],
+  [
+   "2025-07-02",
+   78.5,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 86.7,
+    "ratings": null,
+    "cot": 26.2,
+    "mmf": 33.4
+   },
+   4
+  ],
+  [
+   "2025-07-03",
+   80.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 93.6,
+    "ratings": null,
+    "cot": 26.2,
+    "mmf": 33.4
+   },
+   4
+  ],
+  [
+   "2025-07-07",
+   78.6,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 83.5,
+    "ratings": null,
+    "cot": 26.2,
+    "mmf": 40.8
+   },
+   4
+  ],
+  [
+   "2025-07-08",
+   78.7,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 82.3,
+    "ratings": null,
+    "cot": 28.7,
+    "mmf": 40.8
+   },
+   4
+  ],
+  [
+   "2025-07-09",
+   54.3,
+   {
+    "options": null,
+    "etf": 47.7,
+    "sector": null,
+    "crypto": 89.6,
+    "ratings": null,
+    "cot": 28.7,
+    "mmf": 40.8
+   },
+   4
+  ],
+  [
+   "2025-07-10",
+   28.8,
+   {
+    "options": null,
+    "etf": -4.4,
+    "sector": null,
+    "crypto": 92.1,
+    "ratings": null,
+    "cot": 28.7,
+    "mmf": 40.8
+   },
+   4
+  ],
+  [
+   "2025-07-11",
+   0.6,
+   {
+    "options": null,
+    "etf": -64.5,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": 28.7,
+    "mmf": 40.8
+   },
+   4
+  ],
+  [
+   "2025-07-14",
+   12.6,
+   {
+    "options": null,
+    "etf": -39.4,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 28.7,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-07-15",
+   -3.7,
+   {
+    "options": null,
+    "etf": -71.6,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-07-16",
+   26.5,
+   {
+    "options": null,
+    "etf": -8.2,
+    "sector": null,
+    "crypto": 93.9,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-07-17",
+   43.2,
+   {
+    "options": null,
+    "etf": 22.3,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-07-18",
+   49.3,
+   {
+    "options": null,
+    "etf": 34.4,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-07-21",
+   34.9,
+   {
+    "options": null,
+    "etf": 5.7,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 35.9
+   },
+   4
+  ],
+  [
+   "2025-07-22",
+   32.2,
+   {
+    "options": null,
+    "etf": 0.2,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 35.9
+   },
+   4
+  ],
+  [
+   "2025-07-23",
+   12.4,
+   {
+    "options": null,
+    "etf": -39.2,
+    "sector": null,
+    "crypto": 99.6,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 35.9
+   },
+   4
+  ],
+  [
+   "2025-07-24",
+   4.1,
+   {
+    "options": null,
+    "etf": -55.1,
+    "sector": null,
+    "crypto": 98.3,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 35.9
+   },
+   4
+  ],
+  [
+   "2025-07-25",
+   -3.4,
+   {
+    "options": null,
+    "etf": -69.7,
+    "sector": null,
+    "crypto": 97.6,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 35.9
+   },
+   4
+  ],
+  [
+   "2025-07-28",
+   6.7,
+   {
+    "options": null,
+    "etf": -51.2,
+    "sector": null,
+    "crypto": 97.8,
+    "ratings": null,
+    "cot": 26.8,
+    "mmf": 42.6
+   },
+   4
+  ],
+  [
+   "2025-07-29",
+   13.5,
+   {
+    "options": null,
+    "etf": -38.8,
+    "sector": null,
+    "crypto": 97.0,
+    "ratings": null,
+    "cot": 32.5,
+    "mmf": 42.6
+   },
+   4
+  ],
+  [
+   "2025-07-30",
+   5.7,
+   {
+    "options": null,
+    "etf": -53.9,
+    "sector": null,
+    "crypto": 95.7,
+    "ratings": null,
+    "cot": 32.5,
+    "mmf": 42.6
+   },
+   4
+  ],
+  [
+   "2025-07-31",
+   26.1,
+   {
+    "options": null,
+    "etf": -9.2,
+    "sector": null,
+    "crypto": 87.7,
+    "ratings": null,
+    "cot": 32.5,
+    "mmf": 42.6
+   },
+   4
+  ],
+  [
+   "2025-08-01",
+   51.0,
+   {
+    "options": null,
+    "etf": 74.5,
+    "sector": null,
+    "crypto": 17.0,
+    "ratings": null,
+    "cot": 32.5,
+    "mmf": 42.6
+   },
+   4
+  ],
+  [
+   "2025-08-04",
+   14.1,
+   {
+    "options": null,
+    "etf": 9.6,
+    "sector": null,
+    "crypto": -8.9,
+    "ratings": null,
+    "cot": 32.5,
+    "mmf": 57.7
+   },
+   4
+  ],
+  [
+   "2025-08-05",
+   7.8,
+   {
+    "options": null,
+    "etf": -4.9,
+    "sector": null,
+    "crypto": -11.9,
+    "ratings": null,
+    "cot": 44.0,
+    "mmf": 57.7
+   },
+   4
+  ],
+  [
+   "2025-08-06",
+   29.1,
+   {
+    "options": null,
+    "etf": 37.6,
+    "sector": null,
+    "crypto": -11.5,
+    "ratings": null,
+    "cot": 44.0,
+    "mmf": 57.7
+   },
+   4
+  ],
+  [
+   "2025-08-07",
+   17.4,
+   {
+    "options": null,
+    "etf": 11.4,
+    "sector": null,
+    "crypto": -5.6,
+    "ratings": null,
+    "cot": 44.0,
+    "mmf": 57.7
+   },
+   4
+  ],
+  [
+   "2025-08-08",
+   -7.7,
+   {
+    "options": null,
+    "etf": -76.4,
+    "sector": null,
+    "crypto": 72.7,
+    "ratings": null,
+    "cot": 44.0,
+    "mmf": 57.7
+   },
+   4
+  ],
+  [
+   "2025-08-11",
+   -5.0,
+   {
+    "options": null,
+    "etf": -79.5,
+    "sector": null,
+    "crypto": 99.3,
+    "ratings": null,
+    "cot": 44.0,
+    "mmf": 39.6
+   },
+   4
+  ],
+  [
+   "2025-08-12",
+   -4.1,
+   {
+    "options": null,
+    "etf": -76.1,
+    "sector": null,
+    "crypto": 99.8,
+    "ratings": null,
+    "cot": 37.4,
+    "mmf": 39.6
+   },
+   4
+  ],
+  [
+   "2025-08-13",
+   -16.0,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 37.4,
+    "mmf": 39.6
+   },
+   4
+  ],
+  [
+   "2025-08-14",
+   -7.0,
+   {
+    "options": null,
+    "etf": -81.9,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 37.4,
+    "mmf": 39.6
+   },
+   4
+  ],
+  [
+   "2025-08-15",
+   2.3,
+   {
+    "options": null,
+    "etf": -63.4,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": 37.4,
+    "mmf": 39.6
+   },
+   4
+  ],
+  [
+   "2025-08-18",
+   0.2,
+   {
+    "options": null,
+    "etf": -64.4,
+    "sector": null,
+    "crypto": 97.4,
+    "ratings": null,
+    "cot": 37.4,
+    "mmf": 31.5
+   },
+   4
+  ],
+  [
+   "2025-08-19",
+   16.7,
+   {
+    "options": null,
+    "etf": -13.9,
+    "sector": null,
+    "crypto": 61.7,
+    "ratings": null,
+    "cot": 36.2,
+    "mmf": 31.5
+   },
+   4
+  ],
+  [
+   "2025-08-20",
+   -27.0,
+   {
+    "options": null,
+    "etf": -71.0,
+    "sector": null,
+    "crypto": -1.4,
+    "ratings": null,
+    "cot": 36.2,
+    "mmf": 31.5
+   },
+   4
+  ],
+  [
+   "2025-08-21",
+   -28.2,
+   {
+    "options": null,
+    "etf": -68.7,
+    "sector": null,
+    "crypto": -11.3,
+    "ratings": null,
+    "cot": 36.2,
+    "mmf": 31.5
+   },
+   4
+  ],
+  [
+   "2025-08-22",
+   -16.7,
+   {
+    "options": null,
+    "etf": -47.3,
+    "sector": null,
+    "crypto": -7.9,
+    "ratings": null,
+    "cot": 36.2,
+    "mmf": 31.5
+   },
+   4
+  ],
+  [
+   "2025-08-25",
+   38.1,
+   {
+    "options": null,
+    "etf": 51.7,
+    "sector": null,
+    "crypto": 19.5,
+    "ratings": null,
+    "cot": 36.2,
+    "mmf": 20.6
+   },
+   4
+  ],
+  [
+   "2025-08-26",
+   31.1,
+   {
+    "options": null,
+    "etf": 7.3,
+    "sector": null,
+    "crypto": 87.8,
+    "ratings": null,
+    "cot": 27.9,
+    "mmf": 20.6
+   },
+   4
+  ],
+  [
+   "2025-08-27",
+   64.9,
+   {
+    "options": null,
+    "etf": 70.0,
+    "sector": null,
+    "crypto": 98.0,
+    "ratings": null,
+    "cot": 27.9,
+    "mmf": 20.6
+   },
+   4
+  ],
+  [
+   "2025-08-28",
+   34.4,
+   {
+    "options": null,
+    "etf": 8.9,
+    "sector": null,
+    "crypto": 98.4,
+    "ratings": null,
+    "cot": 27.9,
+    "mmf": 20.6
+   },
+   4
+  ],
+  [
+   "2025-08-29",
+   12.1,
+   {
+    "options": null,
+    "etf": -34.0,
+    "sector": null,
+    "crypto": 94.8,
+    "ratings": null,
+    "cot": 27.9,
+    "mmf": 20.6
+   },
+   4
+  ],
+  [
+   "2025-09-02",
+   -19.6,
+   {
+    "options": null,
+    "etf": -93.9,
+    "sector": null,
+    "crypto": 87.7,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 24.9
+   },
+   4
+  ],
+  [
+   "2025-09-03",
+   -24.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 80.1,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 24.9
+   },
+   4
+  ],
+  [
+   "2025-09-04",
+   -33.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 42.6,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 24.9
+   },
+   4
+  ],
+  [
+   "2025-09-05",
+   -36.6,
+   {
+    "options": null,
+    "etf": -87.8,
+    "sector": null,
+    "crypto": 4.0,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 24.9
+   },
+   4
+  ],
+  [
+   "2025-09-08",
+   -19.5,
+   {
+    "options": null,
+    "etf": -64.2,
+    "sector": null,
+    "crypto": 27.8,
+    "ratings": null,
+    "cot": 24.0,
+    "mmf": 21.7
+   },
+   4
+  ],
+  [
+   "2025-09-09",
+   -10.3,
+   {
+    "options": null,
+    "etf": -40.2,
+    "sector": null,
+    "crypto": 21.1,
+    "ratings": null,
+    "cot": 15.5,
+    "mmf": 21.7
+   },
+   4
+  ],
+  [
+   "2025-09-10",
+   9.3,
+   {
+    "options": null,
+    "etf": -18.3,
+    "sector": null,
+    "crypto": 56.9,
+    "ratings": null,
+    "cot": 15.5,
+    "mmf": 21.7
+   },
+   4
+  ],
+  [
+   "2025-09-11",
+   39.4,
+   {
+    "options": null,
+    "etf": 25.0,
+    "sector": null,
+    "crypto": 92.2,
+    "ratings": null,
+    "cot": 15.5,
+    "mmf": 21.7
+   },
+   4
+  ],
+  [
+   "2025-09-12",
+   48.5,
+   {
+    "options": null,
+    "etf": 39.5,
+    "sector": null,
+    "crypto": 99.7,
+    "ratings": null,
+    "cot": 15.5,
+    "mmf": 21.7
+   },
+   4
+  ],
+  [
+   "2025-09-15",
+   21.2,
+   {
+    "options": null,
+    "etf": -17.8,
+    "sector": null,
+    "crypto": 99.8,
+    "ratings": null,
+    "cot": 15.5,
+    "mmf": 33.3
+   },
+   4
+  ],
+  [
+   "2025-09-16",
+   58.4,
+   {
+    "options": null,
+    "etf": 56.8,
+    "sector": null,
+    "crypto": 99.9,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 33.3
+   },
+   4
+  ],
+  [
+   "2025-09-17",
+   67.4,
+   {
+    "options": null,
+    "etf": 75.1,
+    "sector": null,
+    "crypto": 99.3,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 33.3
+   },
+   4
+  ],
+  [
+   "2025-09-18",
+   61.8,
+   {
+    "options": null,
+    "etf": 64.1,
+    "sector": null,
+    "crypto": 98.7,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 33.3
+   },
+   4
+  ],
+  [
+   "2025-09-19",
+   30.9,
+   {
+    "options": null,
+    "etf": 4.7,
+    "sector": null,
+    "crypto": 94.0,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 33.3
+   },
+   4
+  ],
+  [
+   "2025-09-22",
+   17.0,
+   {
+    "options": null,
+    "etf": -12.6,
+    "sector": null,
+    "crypto": 63.8,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 49.4
+   },
+   4
+  ],
+  [
+   "2025-09-23",
+   -30.9,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 37.7,
+    "ratings": null,
+    "cot": 29.7,
+    "mmf": 49.4
+   },
+   4
+  ],
+  [
+   "2025-09-24",
+   -27.9,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 49.9,
+    "ratings": null,
+    "cot": 29.7,
+    "mmf": 49.4
+   },
+   4
+  ],
+  [
+   "2025-09-25",
+   -38.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 6.3,
+    "ratings": null,
+    "cot": 29.7,
+    "mmf": 49.4
+   },
+   4
+  ],
+  [
+   "2025-09-26",
+   -42.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -10.5,
+    "ratings": null,
+    "cot": 29.7,
+    "mmf": 49.4
+   },
+   4
+  ],
+  [
+   "2025-09-29",
+   -14.1,
+   {
+    "options": null,
+    "etf": -62.8,
+    "sector": null,
+    "crypto": 32.2,
+    "ratings": null,
+    "cot": 29.7,
+    "mmf": 45.4
+   },
+   4
+  ],
+  [
+   "2025-09-30",
+   12.8,
+   {
+    "options": null,
+    "etf": -33.6,
+    "sector": null,
+    "crypto": 74.1,
+    "ratings": null,
+    "cot": 45.8,
+    "mmf": 45.4
+   },
+   4
+  ],
+  [
+   "2025-10-01",
+   20.3,
+   {
+    "options": null,
+    "etf": -26.6,
+    "sector": null,
+    "crypto": 90.6,
+    "ratings": null,
+    "cot": 45.8,
+    "mmf": 45.4
+   },
+   4
+  ],
+  [
+   "2025-10-02",
+   22.1,
+   {
+    "options": null,
+    "etf": -27.2,
+    "sector": null,
+    "crypto": 99.4,
+    "ratings": null,
+    "cot": 45.8,
+    "mmf": 45.4
+   },
+   4
+  ],
+  [
+   "2025-10-03",
+   39.0,
+   {
+    "options": null,
+    "etf": 6.2,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 45.8,
+    "mmf": 45.4
+   },
+   4
+  ],
+  [
+   "2025-10-06",
+   55.4,
+   {
+    "options": null,
+    "etf": 38.8,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 45.8,
+    "mmf": 46.9
+   },
+   4
+  ],
+  [
+   "2025-10-07",
+   64.1,
+   {
+    "options": null,
+    "etf": 56.0,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 46.2,
+    "mmf": 46.9
+   },
+   4
+  ],
+  [
+   "2025-10-08",
+   39.1,
+   {
+    "options": null,
+    "etf": 6.0,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 46.2,
+    "mmf": 46.9
+   },
+   4
+  ],
+  [
+   "2025-10-09",
+   35.1,
+   {
+    "options": null,
+    "etf": -2.0,
+    "sector": null,
+    "crypto": 100.0,
+    "ratings": null,
+    "cot": 46.2,
+    "mmf": 46.9
+   },
+   4
+  ],
+  [
+   "2025-10-10",
+   4.3,
+   {
+    "options": null,
+    "etf": -63.4,
+    "sector": null,
+    "crypto": 99.8,
+    "ratings": null,
+    "cot": 46.2,
+    "mmf": 46.9
+   },
+   4
+  ],
+  [
+   "2025-10-13",
+   -6.4,
+   {
+    "options": null,
+    "etf": -76.5,
+    "sector": null,
+    "crypto": 87.8,
+    "ratings": null,
+    "cot": 46.2,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-10-14",
+   -20.4,
+   {
+    "options": null,
+    "etf": -86.4,
+    "sector": null,
+    "crypto": 48.8,
+    "ratings": null,
+    "cot": 48.0,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-10-15",
+   -19.1,
+   {
+    "options": null,
+    "etf": -71.8,
+    "sector": null,
+    "crypto": 24.1,
+    "ratings": null,
+    "cot": 48.0,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-10-16",
+   -20.5,
+   {
+    "options": null,
+    "etf": -61.5,
+    "sector": null,
+    "crypto": -3.2,
+    "ratings": null,
+    "cot": 48.0,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-10-17",
+   -35.5,
+   {
+    "options": null,
+    "etf": -88.6,
+    "sector": null,
+    "crypto": -9.2,
+    "ratings": null,
+    "cot": 48.0,
+    "mmf": 36.0
+   },
+   4
+  ],
+  [
+   "2025-10-20",
+   -33.8,
+   {
+    "options": null,
+    "etf": -88.6,
+    "sector": null,
+    "crypto": 0.1,
+    "ratings": null,
+    "cot": 48.0,
+    "mmf": 31.7
+   },
+   4
+  ],
+  [
+   "2025-10-21",
+   -5.0,
+   {
+    "options": null,
+    "etf": -34.3,
+    "sector": null,
+    "crypto": 8.7,
+    "ratings": null,
+    "cot": 45.0,
+    "mmf": 31.7
+   },
+   4
+  ],
+  [
+   "2025-10-22",
+   -19.1,
+   {
+    "options": null,
+    "etf": -59.7,
+    "sector": null,
+    "crypto": 2.7,
+    "ratings": null,
+    "cot": 45.0,
+    "mmf": 31.7
+   },
+   4
+  ],
+  [
+   "2025-10-23",
+   -27.2,
+   {
+    "options": null,
+    "etf": -85.0,
+    "sector": null,
+    "crypto": 21.5,
+    "ratings": null,
+    "cot": 45.0,
+    "mmf": 31.7
+   },
+   4
+  ],
+  [
+   "2025-10-24",
+   7.9,
+   {
+    "options": null,
+    "etf": -30.4,
+    "sector": null,
+    "crypto": 54.3,
+    "ratings": null,
+    "cot": 45.0,
+    "mmf": 31.7
+   },
+   4
+  ],
+  [
+   "2025-10-27",
+   24.9,
+   {
+    "options": null,
+    "etf": -3.0,
+    "sector": null,
+    "crypto": 76.3,
+    "ratings": null,
+    "cot": 45.0,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2025-10-28",
+   9.2,
+   {
+    "options": null,
+    "etf": -28.8,
+    "sector": null,
+    "crypto": 69.3,
+    "ratings": null,
+    "cot": 37.1,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2025-10-29",
+   35.9,
+   {
+    "options": null,
+    "etf": 35.3,
+    "sector": null,
+    "crypto": 46.8,
+    "ratings": null,
+    "cot": 37.1,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2025-10-30",
+   53.3,
+   {
+    "options": null,
+    "etf": 84.5,
+    "sector": null,
+    "crypto": 16.6,
+    "ratings": null,
+    "cot": 37.1,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2025-10-31",
+   45.7,
+   {
+    "options": null,
+    "etf": 74.8,
+    "sector": null,
+    "crypto": 5.5,
+    "ratings": null,
+    "cot": 37.1,
+    "mmf": 15.2
+   },
+   4
+  ],
+  [
+   "2025-11-03",
+   52.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -23.7,
+    "ratings": null,
+    "cot": 37.1,
+    "mmf": 27.4
+   },
+   4
+  ],
+  [
+   "2025-11-04",
+   41.9,
+   {
+    "options": null,
+    "etf": 82.1,
+    "sector": null,
+    "crypto": -33.6,
+    "ratings": null,
+    "cot": 40.5,
+    "mmf": 27.4
+   },
+   4
+  ],
+  [
+   "2025-11-05",
+   24.1,
+   {
+    "options": null,
+    "etf": 48.0,
+    "sector": null,
+    "crypto": -36.9,
+    "ratings": null,
+    "cot": 40.5,
+    "mmf": 27.4
+   },
+   4
+  ],
+  [
+   "2025-11-06",
+   42.6,
+   {
+    "options": null,
+    "etf": 84.7,
+    "sector": null,
+    "crypto": -36.2,
+    "ratings": null,
+    "cot": 40.5,
+    "mmf": 27.4
+   },
+   4
+  ],
+  [
+   "2025-11-07",
+   24.2,
+   {
+    "options": null,
+    "etf": 53.2,
+    "sector": null,
+    "crypto": -47.4,
+    "ratings": null,
+    "cot": 40.5,
+    "mmf": 27.4
+   },
+   4
+  ],
+  [
+   "2025-11-10",
+   -9.8,
+   {
+    "options": null,
+    "etf": -11.2,
+    "sector": null,
+    "crypto": -49.1,
+    "ratings": null,
+    "cot": 35.2,
+    "mmf": 22.3
+   },
+   4
+  ],
+  [
+   "2025-11-11",
+   9.5,
+   {
+    "options": null,
+    "etf": 5.6,
+    "sector": null,
+    "crypto": -3.9,
+    "ratings": null,
+    "cot": 35.2,
+    "mmf": 22.3
+   },
+   4
+  ],
+  [
+   "2025-11-12",
+   -5.0,
+   {
+    "options": null,
+    "etf": -18.9,
+    "sector": null,
+    "crypto": -13.1,
+    "ratings": null,
+    "cot": 35.2,
+    "mmf": 22.3
+   },
+   4
+  ],
+  [
+   "2025-11-13",
+   -38.1,
+   {
+    "options": null,
+    "etf": -67.3,
+    "sector": null,
+    "crypto": -50.3,
+    "ratings": null,
+    "cot": 35.2,
+    "mmf": 22.3
+   },
+   4
+  ],
+  [
+   "2025-11-14",
+   -41.0,
+   {
+    "options": null,
+    "etf": -67.9,
+    "sector": null,
+    "crypto": -61.0,
+    "ratings": null,
+    "cot": 35.2,
+    "mmf": 22.3
+   },
+   4
+  ],
+  [
+   "2025-11-17",
+   -48.6,
+   {
+    "options": null,
+    "etf": -73.9,
+    "sector": null,
+    "crypto": -75.5,
+    "ratings": null,
+    "cot": 35.2,
+    "mmf": 13.2
+   },
+   4
+  ],
+  [
+   "2025-11-18",
+   -59.8,
+   {
+    "options": null,
+    "etf": -97.0,
+    "sector": null,
+    "crypto": -77.7,
+    "ratings": null,
+    "cot": 41.2,
+    "mmf": 13.2
+   },
+   4
+  ],
+  [
+   "2025-11-19",
+   -47.9,
+   {
+    "options": null,
+    "etf": -72.3,
+    "sector": null,
+    "crypto": -79.5,
+    "ratings": null,
+    "cot": 41.2,
+    "mmf": 13.2
+   },
+   4
+  ],
+  [
+   "2025-11-20",
+   -36.9,
+   {
+    "options": null,
+    "etf": -49.5,
+    "sector": null,
+    "crypto": -81.3,
+    "ratings": null,
+    "cot": 41.2,
+    "mmf": 13.2
+   },
+   4
+  ],
+  [
+   "2025-11-21",
+   -27.4,
+   {
+    "options": null,
+    "etf": -29.4,
+    "sector": null,
+    "crypto": -83.6,
+    "ratings": null,
+    "cot": 41.2,
+    "mmf": 13.2
+   },
+   4
+  ],
+  [
+   "2025-11-24",
+   -38.8,
+   {
+    "options": null,
+    "etf": -53.8,
+    "sector": null,
+    "crypto": -82.8,
+    "ratings": null,
+    "cot": 41.2,
+    "mmf": 18.6
+   },
+   4
+  ],
+  [
+   "2025-11-25",
+   -17.3,
+   {
+    "options": null,
+    "etf": -20.7,
+    "sector": null,
+    "crypto": -58.2,
+    "ratings": null,
+    "cot": 34.2,
+    "mmf": 18.6
+   },
+   4
+  ],
+  [
+   "2025-11-26",
+   -13.7,
+   {
+    "options": null,
+    "etf": -16.2,
+    "sector": null,
+    "crypto": -52.5,
+    "ratings": null,
+    "cot": 34.2,
+    "mmf": 18.6
+   },
+   4
+  ],
+  [
+   "2025-11-27",
+   -5.2,
+   {
+    "options": null,
+    "etf": -22.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 34.2,
+    "mmf": 18.6
+   },
+   3
+  ],
+  [
+   "2025-11-28",
+   10.1,
+   {
+    "options": null,
+    "etf": -4.1,
+    "sector": null,
+    "crypto": 21.5,
+    "ratings": null,
+    "cot": 34.2,
+    "mmf": 18.6
+   },
+   4
+  ],
+  [
+   "2025-12-01",
+   24.4,
+   {
+    "options": null,
+    "etf": 27.0,
+    "sector": null,
+    "crypto": 13.0,
+    "ratings": null,
+    "cot": 34.2,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2025-12-02",
+   62.2,
+   {
+    "options": null,
+    "etf": 99.4,
+    "sector": null,
+    "crypto": 22.3,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2025-12-03",
+   62.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 24.1,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2025-12-04",
+   59.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 8.6,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2025-12-05",
+   59.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 7.9,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": 24.6
+   },
+   4
+  ],
+  [
+   "2025-12-08",
+   60.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 14.9,
+    "ratings": null,
+    "cot": 29.9,
+    "mmf": 20.2
+   },
+   4
+  ],
+  [
+   "2025-12-09",
+   64.5,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 36.0,
+    "ratings": null,
+    "cot": 24.6,
+    "mmf": 20.2
+   },
+   4
+  ],
+  [
+   "2025-12-10",
+   67.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 46.3,
+    "ratings": null,
+    "cot": 24.6,
+    "mmf": 20.2
+   },
+   4
+  ],
+  [
+   "2025-12-11",
+   67.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 49.8,
+    "ratings": null,
+    "cot": 24.6,
+    "mmf": 20.2
+   },
+   4
+  ],
+  [
+   "2025-12-12",
+   47.3,
+   {
+    "options": null,
+    "etf": 56.2,
+    "sector": null,
+    "crypto": 55.6,
+    "ratings": null,
+    "cot": 24.6,
+    "mmf": 20.2
+   },
+   4
+  ],
+  [
+   "2025-12-15",
+   33.8,
+   {
+    "options": null,
+    "etf": 38.9,
+    "sector": null,
+    "crypto": 31.3,
+    "ratings": null,
+    "cot": 24.6,
+    "mmf": 27.9
+   },
+   4
+  ],
+  [
+   "2025-12-16",
+   9.2,
+   {
+    "options": null,
+    "etf": 11.3,
+    "sector": null,
+    "crypto": -6.6,
+    "ratings": null,
+    "cot": 12.4,
+    "mmf": 27.9
+   },
+   4
+  ],
+  [
+   "2025-12-17",
+   18.2,
+   {
+    "options": null,
+    "etf": 26.1,
+    "sector": null,
+    "crypto": 0.3,
+    "ratings": null,
+    "cot": 12.4,
+    "mmf": 27.9
+   },
+   4
+  ],
+  [
+   "2025-12-18",
+   54.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -3.4,
+    "ratings": null,
+    "cot": 12.4,
+    "mmf": 27.9
+   },
+   4
+  ],
+  [
+   "2025-12-19",
+   52.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -12.1,
+    "ratings": null,
+    "cot": 12.4,
+    "mmf": 27.9
+   },
+   4
+  ],
+  [
+   "2025-12-22",
+   58.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 8.8,
+    "ratings": null,
+    "cot": 12.4,
+    "mmf": 36.3
+   },
+   4
+  ],
+  [
+   "2025-12-23",
+   53.1,
+   {
+    "options": null,
+    "etf": 79.6,
+    "sector": null,
+    "crypto": 17.9,
+    "ratings": null,
+    "cot": 32.9,
+    "mmf": 36.3
+   },
+   4
+  ],
+  [
+   "2025-12-24",
+   37.9,
+   {
+    "options": null,
+    "etf": 61.1,
+    "sector": null,
+    "crypto": -6.8,
+    "ratings": null,
+    "cot": 32.9,
+    "mmf": 36.3
+   },
+   4
+  ],
+  [
+   "2025-12-25",
+   52.0,
+   {
+    "options": null,
+    "etf": 61.1,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 32.9,
+    "mmf": 36.3
+   },
+   3
+  ],
+  [
+   "2025-12-26",
+   -40.2,
+   {
+    "options": null,
+    "etf": -88.3,
+    "sector": null,
+    "crypto": -20.9,
+    "ratings": null,
+    "cot": 32.9,
+    "mmf": 36.3
+   },
+   4
+  ],
+  [
+   "2025-12-29",
+   -38.2,
+   {
+    "options": null,
+    "etf": -76.3,
+    "sector": null,
+    "crypto": -28.3,
+    "ratings": null,
+    "cot": 32.9,
+    "mmf": 17.4
+   },
+   4
+  ],
+  [
+   "2025-12-30",
+   2.2,
+   {
+    "options": null,
+    "etf": -2.4,
+    "sector": null,
+    "crypto": -11.9,
+    "ratings": null,
+    "cot": 30.1,
+    "mmf": 17.4
+   },
+   4
+  ],
+  [
+   "2025-12-31",
+   21.6,
+   {
+    "options": null,
+    "etf": 39.4,
+    "sector": null,
+    "crypto": -18.2,
+    "ratings": null,
+    "cot": 30.1,
+    "mmf": 17.4
+   },
+   4
+  ],
+  [
+   "2026-01-01",
+   34.2,
+   {
+    "options": null,
+    "etf": 39.4,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 30.1,
+    "mmf": 17.4
+   },
+   3
+  ],
+  [
+   "2026-01-02",
+   47.8,
+   {
+    "options": null,
+    "etf": 75.8,
+    "sector": null,
+    "crypto": 14.9,
+    "ratings": null,
+    "cot": 30.1,
+    "mmf": 17.4
+   },
+   4
+  ],
+  [
+   "2026-01-05",
+   62.4,
+   {
+    "options": null,
+    "etf": 85.5,
+    "sector": null,
+    "crypto": 50.6,
+    "ratings": null,
+    "cot": 30.1,
+    "mmf": 27.3
+   },
+   4
+  ],
+  [
+   "2026-01-06",
+   69.9,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 52.8,
+    "ratings": null,
+    "cot": 28.4,
+    "mmf": 27.3
+   },
+   4
+  ],
+  [
+   "2026-01-07",
+   61.2,
+   {
+    "options": null,
+    "etf": 98.6,
+    "sector": null,
+    "crypto": 19.4,
+    "ratings": null,
+    "cot": 28.4,
+    "mmf": 27.3
+   },
+   4
+  ],
+  [
+   "2026-01-08",
+   46.7,
+   {
+    "options": null,
+    "etf": 74.6,
+    "sector": null,
+    "crypto": 8.8,
+    "ratings": null,
+    "cot": 28.4,
+    "mmf": 27.3
+   },
+   4
+  ],
+  [
+   "2026-01-09",
+   24.3,
+   {
+    "options": null,
+    "etf": 55.6,
+    "sector": null,
+    "crypto": -44.6,
+    "ratings": null,
+    "cot": 28.4,
+    "mmf": 27.3
+   },
+   4
+  ],
+  [
+   "2026-01-11",
+   46.1,
+   {
+    "options": null,
+    "etf": 55.5,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 28.4,
+    "mmf": 27.3
+   },
+   3
+  ],
+  [
+   "2026-01-12",
+   4.6,
+   {
+    "options": null,
+    "etf": 33.9,
+    "sector": null,
+    "crypto": -65.5,
+    "ratings": null,
+    "cot": 28.4,
+    "mmf": -5.4
+   },
+   4
+  ],
+  [
+   "2026-01-13",
+   -32.3,
+   {
+    "options": null,
+    "etf": -50.7,
+    "sector": null,
+    "crypto": -41.5,
+    "ratings": null,
+    "cot": 26.2,
+    "mmf": -5.4
+   },
+   4
+  ],
+  [
+   "2026-01-14",
+   -26.2,
+   {
+    "options": null,
+    "etf": -77.5,
+    "sector": null,
+    "crypto": 39.5,
+    "ratings": null,
+    "cot": 26.2,
+    "mmf": -5.4
+   },
+   4
+  ],
+  [
+   "2026-01-15",
+   -3.7,
+   {
+    "options": null,
+    "etf": -39.5,
+    "sector": null,
+    "crypto": 54.4,
+    "ratings": null,
+    "cot": 26.2,
+    "mmf": -5.4
+   },
+   4
+  ],
+  [
+   "2026-01-16",
+   36.8,
+   {
+    "options": null,
+    "etf": 39.4,
+    "sector": null,
+    "crypto": 58.7,
+    "ratings": null,
+    "cot": 26.2,
+    "mmf": -5.4
+   },
+   4
+  ],
+  [
+   "2026-01-19",
+   39.9,
+   {
+    "options": null,
+    "etf": 48.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 26.2,
+    "mmf": 22.0
+   },
+   3
+  ],
+  [
+   "2026-01-20",
+   63.2,
+   {
+    "options": null,
+    "etf": 93.2,
+    "sector": null,
+    "crypto": 45.9,
+    "ratings": null,
+    "cot": 20.8,
+    "mmf": 22.0
+   },
+   4
+  ],
+  [
+   "2026-01-21",
+   45.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -40.6,
+    "ratings": null,
+    "cot": 20.8,
+    "mmf": 22.0
+   },
+   4
+  ],
+  [
+   "2026-01-22",
+   40.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -61.3,
+    "ratings": null,
+    "cot": 20.8,
+    "mmf": 22.0
+   },
+   4
+  ],
+  [
+   "2026-01-23",
+   40.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -63.1,
+    "ratings": null,
+    "cot": 20.8,
+    "mmf": 22.0
+   },
+   4
+  ],
+  [
+   "2026-01-25",
+   73.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 20.8,
+    "mmf": 22.0
+   },
+   3
+  ],
+  [
+   "2026-01-26",
+   46.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -57.2,
+    "ratings": null,
+    "cot": 20.8,
+    "mmf": 56.5
+   },
+   4
+  ],
+  [
+   "2026-01-27",
+   47.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -54.9,
+    "ratings": null,
+    "cot": 26.6,
+    "mmf": 56.5
+   },
+   4
+  ],
+  [
+   "2026-01-28",
+   55.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -21.8,
+    "ratings": null,
+    "cot": 26.6,
+    "mmf": 56.5
+   },
+   4
+  ],
+  [
+   "2026-01-29",
+   47.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -54.8,
+    "ratings": null,
+    "cot": 26.6,
+    "mmf": 56.5
+   },
+   4
+  ],
+  [
+   "2026-01-30",
+   44.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -66.9,
+    "ratings": null,
+    "cot": 26.6,
+    "mmf": 56.5
+   },
+   4
+  ],
+  [
+   "2026-02-01",
+   79.6,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 26.6,
+    "mmf": 56.5
+   },
+   3
+  ],
+  [
+   "2026-02-02",
+   46.5,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -71.9,
+    "ratings": null,
+    "cot": 26.6,
+    "mmf": 83.2
+   },
+   4
+  ],
+  [
+   "2026-02-03",
+   45.9,
+   {
+    "options": null,
+    "etf": 99.8,
+    "sector": null,
+    "crypto": -70.7,
+    "ratings": null,
+    "cot": 21.4,
+    "mmf": 83.2
+   },
+   4
+  ],
+  [
+   "2026-02-04",
+   27.6,
+   {
+    "options": null,
+    "etf": 65.7,
+    "sector": null,
+    "crypto": -76.0,
+    "ratings": null,
+    "cot": 21.4,
+    "mmf": 83.2
+   },
+   4
+  ],
+  [
+   "2026-02-05",
+   14.6,
+   {
+    "options": null,
+    "etf": 39.4,
+    "sector": null,
+    "crypto": -75.5,
+    "ratings": null,
+    "cot": 21.4,
+    "mmf": 83.2
+   },
+   4
+  ],
+  [
+   "2026-02-06",
+   40.7,
+   {
+    "options": null,
+    "etf": 79.7,
+    "sector": null,
+    "crypto": -50.5,
+    "ratings": null,
+    "cot": 21.4,
+    "mmf": 83.2
+   },
+   4
+  ],
+  [
+   "2026-02-08",
+   69.5,
+   {
+    "options": null,
+    "etf": 79.7,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 21.4,
+    "mmf": 83.2
+   },
+   3
+  ],
+  [
+   "2026-02-09",
+   11.9,
+   {
+    "options": null,
+    "etf": 19.1,
+    "sector": null,
+    "crypto": -50.8,
+    "ratings": null,
+    "cot": 21.4,
+    "mmf": 96.4
+   },
+   4
+  ],
+  [
+   "2026-02-10",
+   27.2,
+   {
+    "options": null,
+    "etf": 41.7,
+    "sector": null,
+    "crypto": -32.7,
+    "ratings": null,
+    "cot": 18.8,
+    "mmf": 96.4
+   },
+   4
+  ],
+  [
+   "2026-02-11",
+   43.9,
+   {
+    "options": null,
+    "etf": 69.8,
+    "sector": null,
+    "crypto": -21.8,
+    "ratings": null,
+    "cot": 18.8,
+    "mmf": 96.4
+   },
+   4
+  ],
+  [
+   "2026-02-12",
+   50.2,
+   {
+    "options": null,
+    "etf": 81.7,
+    "sector": null,
+    "crypto": -20.0,
+    "ratings": null,
+    "cot": 18.8,
+    "mmf": 96.4
+   },
+   4
+  ],
+  [
+   "2026-02-13",
+   32.6,
+   {
+    "options": null,
+    "etf": 58.7,
+    "sector": null,
+    "crypto": -45.5,
+    "ratings": null,
+    "cot": 18.8,
+    "mmf": 96.4
+   },
+   4
+  ],
+  [
+   "2026-02-16",
+   55.4,
+   {
+    "options": null,
+    "etf": 63.3,
+    "sector": null,
+    "crypto": null,
+    "ratings": null,
+    "cot": 18.8,
+    "mmf": 65.1
+   },
+   3
+  ],
+  [
+   "2026-02-17",
+   25.6,
+   {
+    "options": null,
+    "etf": 60.6,
+    "sector": null,
+    "crypto": -65.2,
+    "ratings": null,
+    "cot": 22.1,
+    "mmf": 65.1
+   },
+   4
+  ],
+  [
+   "2026-02-18",
+   20.1,
+   {
+    "options": null,
+    "etf": 54.8,
+    "sector": null,
+    "crypto": -75.8,
+    "ratings": null,
+    "cot": 22.1,
+    "mmf": 65.1
+   },
+   4
+  ],
+  [
+   "2026-02-19",
+   -8.4,
+   {
+    "options": null,
+    "etf": -4.4,
+    "sector": null,
+    "crypto": -71.2,
+    "ratings": null,
+    "cot": 22.1,
+    "mmf": 65.1
+   },
+   4
+  ],
+  [
+   "2026-02-20",
+   -0.2,
+   {
+    "options": null,
+    "etf": -3.2,
+    "sector": null,
+    "crypto": -39.7,
+    "ratings": null,
+    "cot": 22.1,
+    "mmf": 65.1
+   },
+   4
+  ],
+  [
+   "2026-02-23",
+   -6.7,
+   {
+    "options": null,
+    "etf": -11.5,
+    "sector": null,
+    "crypto": -42.6,
+    "ratings": null,
+    "cot": 22.1,
+    "mmf": 51.9
+   },
+   4
+  ],
+  [
+   "2026-02-24",
+   -1.3,
+   {
+    "options": null,
+    "etf": -6.1,
+    "sector": null,
+    "crypto": -29.5,
+    "ratings": null,
+    "cot": 18.3,
+    "mmf": 51.9
+   },
+   4
+  ],
+  [
+   "2026-02-25",
+   39.3,
+   {
+    "options": null,
+    "etf": 52.8,
+    "sector": null,
+    "crypto": 17.1,
+    "ratings": null,
+    "cot": 18.3,
+    "mmf": 51.9
+   },
+   4
+  ],
+  [
+   "2026-02-26",
+   69.0,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 42.6,
+    "ratings": null,
+    "cot": 18.3,
+    "mmf": 51.9
+   },
+   4
+  ],
+  [
+   "2026-02-27",
+   50.4,
+   {
+    "options": null,
+    "etf": 65.8,
+    "sector": null,
+    "crypto": 36.4,
+    "ratings": null,
+    "cot": 18.3,
+    "mmf": 51.9
+   },
+   4
+  ],
+  [
+   "2026-03-02",
+   56.7,
+   {
+    "options": null,
+    "etf": 63.7,
+    "sector": null,
+    "crypto": 66.3,
+    "ratings": null,
+    "cot": 18.3,
+    "mmf": 53.0
+   },
+   4
+  ],
+  [
+   "2026-03-03",
+   46.7,
+   {
+    "options": null,
+    "etf": 39.0,
+    "sector": null,
+    "crypto": 74.8,
+    "ratings": null,
+    "cot": 20.6,
+    "mmf": 53.0
+   },
+   4
+  ],
+  [
+   "2026-03-04",
+   11.2,
+   {
+    "options": null,
+    "etf": -31.9,
+    "sector": null,
+    "crypto": 74.5,
+    "ratings": null,
+    "cot": 20.6,
+    "mmf": 53.0
+   },
+   4
+  ],
+  [
+   "2026-03-05",
+   -12.3,
+   {
+    "options": null,
+    "etf": -76.2,
+    "sector": null,
+    "crypto": 69.1,
+    "ratings": null,
+    "cot": 20.6,
+    "mmf": 53.0
+   },
+   4
+  ],
+  [
+   "2026-03-06",
+   -25.9,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 62.0,
+    "ratings": null,
+    "cot": 20.6,
+    "mmf": 53.0
+   },
+   4
+  ],
+  [
+   "2026-03-09",
+   -29.6,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 46.8,
+    "ratings": null,
+    "cot": 20.6,
+    "mmf": 52.5
+   },
+   4
+  ],
+  [
+   "2026-03-10",
+   -10.8,
+   {
+    "options": null,
+    "etf": -63.0,
+    "sector": null,
+    "crypto": 52.1,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 52.5
+   },
+   4
+  ],
+  [
+   "2026-03-11",
+   -18.4,
+   {
+    "options": null,
+    "etf": -63.4,
+    "sector": null,
+    "crypto": 21.0,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 52.5
+   },
+   4
+  ],
+  [
+   "2026-03-12",
+   -29.9,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 49.7,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 52.5
+   },
+   4
+  ],
+  [
+   "2026-03-13",
+   -15.2,
+   {
+    "options": null,
+    "etf": -84.5,
+    "sector": null,
+    "crypto": 78.5,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 52.5
+   },
+   4
+  ],
+  [
+   "2026-03-16",
+   -23.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 83.3,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2026-03-17",
+   -15.2,
+   {
+    "options": null,
+    "etf": -78.5,
+    "sector": null,
+    "crypto": 84.9,
+    "ratings": null,
+    "cot": -8.2,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2026-03-18",
+   -20.1,
+   {
+    "options": null,
+    "etf": -82.8,
+    "sector": null,
+    "crypto": 73.6,
+    "ratings": null,
+    "cot": -8.2,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2026-03-19",
+   -25.8,
+   {
+    "options": null,
+    "etf": -84.2,
+    "sector": null,
+    "crypto": 52.8,
+    "ratings": null,
+    "cot": -8.2,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2026-03-20",
+   4.3,
+   {
+    "options": null,
+    "etf": -18.3,
+    "sector": null,
+    "crypto": 40.9,
+    "ratings": null,
+    "cot": -8.2,
+    "mmf": 40.2
+   },
+   4
+  ],
+  [
+   "2026-03-23",
+   -2.6,
+   {
+    "options": null,
+    "etf": -27.8,
+    "sector": null,
+    "crypto": 37.7,
+    "ratings": null,
+    "cot": -8.2,
+    "mmf": 28.4
+   },
+   4
+  ],
+  [
+   "2026-03-24",
+   -45.2,
+   {
+    "options": null,
+    "etf": -97.9,
+    "sector": null,
+    "crypto": 10.9,
+    "ratings": null,
+    "cot": -16.2,
+    "mmf": 28.4
+   },
+   4
+  ],
+  [
+   "2026-03-25",
+   -45.1,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 15.5,
+    "ratings": null,
+    "cot": -16.2,
+    "mmf": 28.4
+   },
+   4
+  ],
+  [
+   "2026-03-26",
+   -31.0,
+   {
+    "options": null,
+    "etf": -71.1,
+    "sector": null,
+    "crypto": 14.4,
+    "ratings": null,
+    "cot": -16.2,
+    "mmf": 28.4
+   },
+   4
+  ],
+  [
+   "2026-03-27",
+   -49.0,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -0.5,
+    "ratings": null,
+    "cot": -16.2,
+    "mmf": 28.4
+   },
+   4
+  ],
+  [
+   "2026-03-30",
+   -53.4,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -5.7,
+    "ratings": null,
+    "cot": -16.2,
+    "mmf": 2.0
+   },
+   4
+  ],
+  [
+   "2026-03-31",
+   -46.8,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 5.2,
+    "ratings": null,
+    "cot": 11.9,
+    "mmf": 2.0
+   },
+   4
+  ],
+  [
+   "2026-04-01",
+   -47.6,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 2.0,
+    "ratings": null,
+    "cot": 11.9,
+    "mmf": 2.0
+   },
+   4
+  ],
+  [
+   "2026-04-02",
+   -46.5,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 6.7,
+    "ratings": null,
+    "cot": 11.9,
+    "mmf": 2.0
+   },
+   4
+  ],
+  [
+   "2026-04-06",
+   -9.7,
+   {
+    "options": null,
+    "etf": -44.9,
+    "sector": null,
+    "crypto": 41.7,
+    "ratings": null,
+    "cot": 11.9,
+    "mmf": 9.3
+   },
+   4
+  ],
+  [
+   "2026-04-07",
+   -0.5,
+   {
+    "options": null,
+    "etf": -18.9,
+    "sector": null,
+    "crypto": 24.6,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 9.3
+   },
+   4
+  ],
+  [
+   "2026-04-08",
+   3.2,
+   {
+    "options": null,
+    "etf": -5.7,
+    "sector": null,
+    "crypto": 12.7,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 9.3
+   },
+   4
+  ],
+  [
+   "2026-04-09",
+   39.4,
+   {
+    "options": null,
+    "etf": 54.4,
+    "sector": null,
+    "crypto": 38.3,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 9.3
+   },
+   4
+  ],
+  [
+   "2026-04-10",
+   65.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 51.0,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 9.3
+   },
+   4
+  ],
+  [
+   "2026-04-13",
+   54.4,
+   {
+    "options": null,
+    "etf": 89.9,
+    "sector": null,
+    "crypto": 13.7,
+    "ratings": null,
+    "cot": 13.7,
+    "mmf": 35.0
+   },
+   4
+  ],
+  [
+   "2026-04-14",
+   64.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 43.7,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 35.0
+   },
+   4
+  ],
+  [
+   "2026-04-15",
+   68.7,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 60.1,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 35.0
+   },
+   4
+  ],
+  [
+   "2026-04-16",
+   66.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 49.3,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 35.0
+   },
+   4
+  ],
+  [
+   "2026-04-17",
+   69.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 62.8,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 35.0
+   },
+   4
+  ],
+  [
+   "2026-04-20",
+   78.5,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 68.5,
+    "ratings": null,
+    "cot": 0.5,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-04-21",
+   79.8,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 65.7,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-04-22",
+   81.2,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 71.7,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-04-23",
+   81.7,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 73.6,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-04-24",
+   68.4,
+   {
+    "options": null,
+    "etf": 78.7,
+    "sector": null,
+    "crypto": 62.6,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-04-27",
+   47.0,
+   {
+    "options": null,
+    "etf": 44.7,
+    "sector": null,
+    "crypto": 44.4,
+    "ratings": null,
+    "cot": 14.5,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-04-28",
+   66.7,
+   {
+    "options": null,
+    "etf": 89.1,
+    "sector": null,
+    "crypto": 34.8,
+    "ratings": null,
+    "cot": 13.0,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-04-29",
+   39.2,
+   {
+    "options": null,
+    "etf": 51.2,
+    "sector": null,
+    "crypto": -0.9,
+    "ratings": null,
+    "cot": 13.0,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-04-30",
+   59.8,
+   {
+    "options": null,
+    "etf": 97.7,
+    "sector": null,
+    "crypto": -12.0,
+    "ratings": null,
+    "cot": 13.0,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-05-01",
+   69.7,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 24.3,
+    "ratings": null,
+    "cot": 13.0,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-05-04",
+   78.6,
+   {
+    "options": null,
+    "etf": 99.2,
+    "sector": null,
+    "crypto": 63.2,
+    "ratings": null,
+    "cot": 13.0,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-05-05",
+   53.9,
+   {
+    "options": null,
+    "etf": 42.6,
+    "sector": null,
+    "crypto": 76.4,
+    "ratings": null,
+    "cot": 15.9,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-05-06",
+   39.4,
+   {
+    "options": null,
+    "etf": 10.7,
+    "sector": null,
+    "crypto": 82.6,
+    "ratings": null,
+    "cot": 15.9,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-05-07",
+   -1.4,
+   {
+    "options": null,
+    "etf": -71.4,
+    "sector": null,
+    "crypto": 83.8,
+    "ratings": null,
+    "cot": 15.9,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-05-08",
+   -10.2,
+   {
+    "options": null,
+    "etf": -79.4,
+    "sector": null,
+    "crypto": 63.8,
+    "ratings": null,
+    "cot": 15.9,
+    "mmf": 100.0
+   },
+   4
+  ],
+  [
+   "2026-05-11",
+   -0.9,
+   {
+    "options": null,
+    "etf": -41.7,
+    "sector": null,
+    "crypto": 27.7,
+    "ratings": null,
+    "cot": 15.9,
+    "mmf": 92.7
+   },
+   4
+  ],
+  [
+   "2026-05-12",
+   5.3,
+   {
+    "options": null,
+    "etf": -6.0,
+    "sector": null,
+    "crypto": -15.6,
+    "ratings": null,
+    "cot": 6.5,
+    "mmf": 92.7
+   },
+   4
+  ],
+  [
+   "2026-05-13",
+   14.2,
+   {
+    "options": null,
+    "etf": 19.6,
+    "sector": null,
+    "crypto": -31.8,
+    "ratings": null,
+    "cot": 6.5,
+    "mmf": 92.7
+   },
+   4
+  ],
+  [
+   "2026-05-14",
+   12.7,
+   {
+    "options": null,
+    "etf": 14.1,
+    "sector": null,
+    "crypto": -26.6,
+    "ratings": null,
+    "cot": 6.5,
+    "mmf": 92.7
+   },
+   4
+  ],
+  [
+   "2026-05-15",
+   21.0,
+   {
+    "options": null,
+    "etf": 35.6,
+    "sector": null,
+    "crypto": -36.9,
+    "ratings": null,
+    "cot": 6.5,
+    "mmf": 92.7
+   },
+   4
+  ],
+  [
+   "2026-05-18",
+   -33.6,
+   {
+    "options": null,
+    "etf": -55.5,
+    "sector": null,
+    "crypto": -46.3,
+    "ratings": null,
+    "cot": 6.5,
+    "mmf": 36.6
+   },
+   4
+  ],
+  [
+   "2026-05-19",
+   -46.9,
+   {
+    "options": null,
+    "etf": -82.3,
+    "sector": null,
+    "crypto": -48.2,
+    "ratings": null,
+    "cot": 10.2,
+    "mmf": 36.6
+   },
+   4
+  ],
+  [
+   "2026-05-20",
+   -54.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -41.8,
+    "ratings": null,
+    "cot": 10.2,
+    "mmf": 36.6
+   },
+   4
+  ],
+  [
+   "2026-05-21",
+   -49.2,
+   {
+    "options": null,
+    "etf": -87.5,
+    "sector": null,
+    "crypto": -47.0,
+    "ratings": null,
+    "cot": 10.2,
+    "mmf": 36.6
+   },
+   4
+  ],
+  [
+   "2026-05-22",
+   -36.7,
+   {
+    "options": null,
+    "etf": -63.6,
+    "sector": null,
+    "crypto": -44.7,
+    "ratings": null,
+    "cot": 10.2,
+    "mmf": 36.6
+   },
+   4
+  ],
+  [
+   "2026-05-26",
+   -31.6,
+   {
+    "options": null,
+    "etf": -48.7,
+    "sector": null,
+    "crypto": -37.1,
+    "ratings": null,
+    "cot": -10.3,
+    "mmf": 26.2
+   },
+   4
+  ],
+  [
+   "2026-05-27",
+   -33.9,
+   {
+    "options": null,
+    "etf": -49.7,
+    "sector": null,
+    "crypto": -44.8,
+    "ratings": null,
+    "cot": -10.3,
+    "mmf": 26.2
+   },
+   4
+  ],
+  [
+   "2026-05-28",
+   -31.1,
+   {
+    "options": null,
+    "etf": -42.1,
+    "sector": null,
+    "crypto": -48.8,
+    "ratings": null,
+    "cot": -10.3,
+    "mmf": 26.2
+   },
+   4
+  ],
+  [
+   "2026-05-29",
+   -26.7,
+   {
+    "options": null,
+    "etf": -30.5,
+    "sector": null,
+    "crypto": -54.7,
+    "ratings": null,
+    "cot": -10.3,
+    "mmf": 26.2
+   },
+   4
+  ],
+  [
+   "2026-06-01",
+   -20.8,
+   {
+    "options": null,
+    "etf": -12.0,
+    "sector": null,
+    "crypto": -62.1,
+    "ratings": null,
+    "cot": -10.3,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2026-06-02",
+   28.3,
+   {
+    "options": null,
+    "etf": 90.7,
+    "sector": null,
+    "crypto": -64.7,
+    "ratings": null,
+    "cot": -21.6,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2026-06-03",
+   32.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -67.6,
+    "ratings": null,
+    "cot": -21.6,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2026-06-04",
+   31.1,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -72.3,
+    "ratings": null,
+    "cot": -21.6,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2026-06-05",
+   28.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -84.2,
+    "ratings": null,
+    "cot": -21.6,
+    "mmf": 12.5
+   },
+   4
+  ],
+  [
+   "2026-06-08",
+   31.3,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -80.0,
+    "ratings": null,
+    "cot": -21.6,
+    "mmf": 29.6
+   },
+   4
+  ],
+  [
+   "2026-06-09",
+   33.2,
+   {
+    "options": null,
+    "etf": 94.7,
+    "sector": null,
+    "crypto": -72.5,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 29.6
+   },
+   4
+  ],
+  [
+   "2026-06-10",
+   6.2,
+   {
+    "options": null,
+    "etf": 41.0,
+    "sector": null,
+    "crypto": -73.2,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 29.6
+   },
+   4
+  ],
+  [
+   "2026-06-11",
+   -9.1,
+   {
+    "options": null,
+    "etf": 12.8,
+    "sector": null,
+    "crypto": -78.2,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 29.6
+   },
+   4
+  ],
+  [
+   "2026-06-12",
+   -30.8,
+   {
+    "options": null,
+    "etf": -39.6,
+    "sector": null,
+    "crypto": -59.6,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 29.6
+   },
+   4
+  ],
+  [
+   "2026-06-15",
+   -31.5,
+   {
+    "options": null,
+    "etf": -41.3,
+    "sector": null,
+    "crypto": -63.0,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 37.4
+   },
+   4
+  ],
+  [
+   "2026-06-16",
+   6.8,
+   {
+    "options": null,
+    "etf": 40.5,
+    "sector": null,
+    "crypto": -55.7,
+    "ratings": null,
+    "cot": -32.7,
+    "mmf": 37.4
+   },
+   4
+  ],
+  [
+   "2026-06-17",
+   38.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -48.1,
+    "ratings": null,
+    "cot": -32.7,
+    "mmf": 37.4
+   },
+   4
+  ],
+  [
+   "2026-06-18",
+   37.5,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -51.7,
+    "ratings": null,
+    "cot": -32.7,
+    "mmf": 37.4
+   },
+   4
+  ],
+  [
+   "2026-06-22",
+   37.5,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -61.6,
+    "ratings": null,
+    "cot": -32.7,
+    "mmf": 57.2
+   },
+   4
+  ],
+  [
+   "2026-06-23",
+   37.4,
+   {
+    "options": null,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -70.4,
+    "ratings": null,
+    "cot": -18.1,
+    "mmf": 57.2
+   },
+   4
+  ],
+  [
+   "2026-06-24",
+   10.9,
+   {
+    "options": null,
+    "etf": 55.1,
+    "sector": null,
+    "crypto": -87.4,
+    "ratings": null,
+    "cot": -18.1,
+    "mmf": 57.2
+   },
+   4
+  ],
+  [
+   "2026-06-25",
+   -68.8,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -96.4,
+    "ratings": null,
+    "cot": -18.1,
+    "mmf": 57.2
+   },
+   4
+  ],
+  [
+   "2026-06-26",
+   -69.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -98.2,
+    "ratings": null,
+    "cot": -18.1,
+    "mmf": 57.2
+   },
+   4
+  ],
+  [
+   "2026-06-29",
+   -38.0,
+   {
+    "options": null,
+    "etf": -39.2,
+    "sector": null,
+    "crypto": -98.6,
+    "ratings": null,
+    "cot": -18.1,
+    "mmf": 65.4
+   },
+   4
+  ],
+  [
+   "2026-06-30",
+   -37.6,
+   {
+    "options": null,
+    "etf": -37.6,
+    "sector": null,
+    "crypto": -98.7,
+    "ratings": null,
+    "cot": -21.3,
+    "mmf": 65.4
+   },
+   4
+  ],
+  [
+   "2026-07-01",
+   -33.3,
+   {
+    "options": null,
+    "etf": -29.2,
+    "sector": null,
+    "crypto": -98.0,
+    "ratings": null,
+    "cot": -21.3,
+    "mmf": 65.4
+   },
+   4
+  ],
+  [
+   "2026-07-02",
+   -65.8,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -86.3,
+    "ratings": null,
+    "cot": -21.3,
+    "mmf": 65.4
+   },
+   4
+  ],
+  [
+   "2026-07-06",
+   -54.9,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -42.9,
+    "ratings": null,
+    "cot": -21.3,
+    "mmf": 69.7
+   },
+   4
+  ],
+  [
+   "2026-07-07",
+   -49.5,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -25.5,
+    "ratings": null,
+    "cot": -12.6,
+    "mmf": 69.7
+   },
+   4
+  ],
+  [
+   "2026-07-08",
+   -49.5,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -25.4,
+    "ratings": null,
+    "cot": -12.6,
+    "mmf": 69.7
+   },
+   4
+  ],
+  [
+   "2026-07-09",
+   -48.2,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -19.9,
+    "ratings": null,
+    "cot": -12.6,
+    "mmf": 69.7
+   },
+   4
+  ],
+  [
+   "2026-07-10",
+   -47.6,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -17.7,
+    "ratings": null,
+    "cot": -12.6,
+    "mmf": 69.7
+   },
+   4
+  ],
+  [
+   "2026-07-13",
+   -58.7,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -55.9,
+    "ratings": null,
+    "cot": -12.6,
+    "mmf": 54.2
+   },
+   4
+  ],
+  [
+   "2026-07-14",
+   -59.9,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -53.8,
+    "ratings": null,
+    "cot": -24.6,
+    "mmf": 54.2
+   },
+   4
+  ],
+  [
+   "2026-07-15",
+   -57.0,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -42.0,
+    "ratings": null,
+    "cot": -24.6,
+    "mmf": 54.2
+   },
+   4
+  ],
+  [
+   "2026-07-16",
+   -26.4,
+   {
+    "options": null,
+    "etf": -42.0,
+    "sector": null,
+    "crypto": -35.2,
+    "ratings": null,
+    "cot": -24.6,
+    "mmf": 54.2
+   },
+   4
+  ],
+  [
+   "2026-07-17",
+   2.2,
+   {
+    "options": null,
+    "etf": 12.6,
+    "sector": null,
+    "crypto": -29.9,
+    "ratings": null,
+    "cot": -24.6,
+    "mmf": 54.2
+   },
+   4
+  ],
+  [
+   "2026-07-20",
+   4.3,
+   {
+    "options": null,
+    "etf": 2.8,
+    "sector": null,
+    "crypto": 1.7,
+    "ratings": null,
+    "cot": -24.6,
+    "mmf": 49.7
+   },
+   4
+  ],
+  [
+   "2026-07-21",
+   5.1,
+   {
+    "options": null,
+    "etf": 3.8,
+    "sector": null,
+    "crypto": 0.6,
+    "ratings": null,
+    "cot": -20.8,
+    "mmf": 49.7
+   },
+   4
+  ],
+  [
+   "2026-07-22",
+   0.9,
+   {
+    "options": null,
+    "etf": -4.7,
+    "sector": null,
+    "crypto": 0.7,
+    "ratings": null,
+    "cot": -20.8,
+    "mmf": 49.7
+   },
+   4
+  ],
+  [
+   "2026-07-23",
+   -27.7,
+   {
+    "options": -65.0,
+    "etf": -20.6,
+    "sector": null,
+    "crypto": -7.7,
+    "ratings": null,
+    "cot": -20.8,
+    "mmf": 49.7
+   },
+   5
+  ],
+  [
+   "2026-07-24",
+   -59.3,
+   {
+    "options": -72.7,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -23.4,
+    "ratings": null,
+    "cot": -20.8,
+    "mmf": 49.7
+   },
+   5
+  ],
+  [
+   "2026-07-27",
+   -33.1,
+   {
+    "options": 3.9,
+    "etf": -92.6,
+    "sector": null,
+    "crypto": -33.4,
+    "ratings": null,
+    "cot": -20.8,
+    "mmf": 46.9
+   },
+   5
+  ],
+  [
+   "2026-07-28",
+   -4.3,
+   {
+    "options": 17.3,
+    "etf": -11.7,
+    "sector": null,
+    "crypto": -54.3,
+    "ratings": null,
+    "cot": -12.8,
+    "mmf": 46.9
+   },
+   5
+  ],
+  [
+   "2026-07-29",
+   -27.1,
+   {
+    "options": -19.8,
+    "etf": -40.2,
+    "sector": null,
+    "crypto": -60.3,
+    "ratings": null,
+    "cot": -12.8,
+    "mmf": 46.9
+   },
+   5
+  ],
+  [
+   "2026-07-30",
+   24.1,
+   {
+    "options": 86.9,
+    "etf": -5.3,
+    "sector": null,
+    "crypto": -35.2,
+    "ratings": null,
+    "cot": -12.8,
+    "mmf": 46.9
+   },
+   5
+  ],
+  [
+   "2026-07-31",
+   23.7,
+   {
+    "options": -21.0,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -32.3,
+    "ratings": null,
+    "cot": -12.8,
+    "mmf": 46.9
+   },
+   5
+  ],
+  [
+   "2026-08-03",
+   61.0,
+   {
+    "options": 83.3,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -23.1,
+    "ratings": null,
+    "cot": -12.8,
+    "mmf": 60.3
+   },
+   5
+  ],
+  [
+   "2026-08-04",
+   52.0,
+   {
+    "options": 91.6,
+    "etf": 63.5,
+    "sector": null,
+    "crypto": -5.4,
+    "ratings": null,
+    "cot": -39.4,
+    "mmf": 60.3
+   },
+   5
+  ],
+  [
+   "2026-08-05",
+   21.5,
+   {
+    "options": -40.2,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 2.4,
+    "ratings": null,
+    "cot": -39.4,
+    "mmf": 60.3
+   },
+   5
+  ],
+  [
+   "2026-08-06",
+   36.8,
+   {
+    "options": 8.2,
+    "etf": 96.5,
+    "sector": null,
+    "crypto": 5.0,
+    "ratings": null,
+    "cot": -39.4,
+    "mmf": 60.3
+   },
+   5
+  ],
+  [
+   "2026-08-07",
+   24.9,
+   {
+    "options": 22.3,
+    "etf": 34.7,
+    "sector": null,
+    "crypto": 29.4,
+    "ratings": null,
+    "cot": -39.4,
+    "mmf": 60.3
+   },
+   5
+  ],
+  [
+   "2026-08-10",
+   -36.7,
+   {
+    "options": -20.7,
+    "etf": -95.8,
+    "sector": null,
+    "crypto": 18.1,
+    "ratings": null,
+    "cot": -39.4,
+    "mmf": 36.2
+   },
+   5
+  ],
+  [
+   "2026-08-11",
+   -30.7,
+   {
+    "options": -34.0,
+    "etf": -60.2,
+    "sector": null,
+    "crypto": 3.4,
+    "ratings": null,
+    "cot": -29.8,
+    "mmf": 36.2
+   },
+   5
+  ],
+  [
+   "2026-08-12",
+   -39.2,
+   {
+    "options": -14.1,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -8.2,
+    "ratings": null,
+    "cot": -29.8,
+    "mmf": 36.2
+   },
+   5
+  ],
+  [
+   "2026-08-13",
+   -23.3,
+   {
+    "options": 39.6,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -20.4,
+    "ratings": null,
+    "cot": -29.8,
+    "mmf": 36.2
+   },
+   5
+  ],
+  [
+   "2026-08-14",
+   -39.5,
+   {
+    "options": -2.8,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -33.6,
+    "ratings": null,
+    "cot": -29.8,
+    "mmf": 36.2
+   },
+   5
+  ],
+  [
+   "2026-08-17",
+   -34.6,
+   {
+    "options": -6.4,
+    "etf": -90.2,
+    "sector": null,
+    "crypto": -6.6,
+    "ratings": null,
+    "cot": -29.8,
+    "mmf": 18.2
+   },
+   5
+  ],
+  [
+   "2026-08-18",
+   -56.8,
+   {
+    "options": -74.9,
+    "etf": -97.3,
+    "sector": null,
+    "crypto": 7.8,
+    "ratings": null,
+    "cot": -22.9,
+    "mmf": 18.2
+   },
+   5
+  ],
+  [
+   "2026-08-19",
+   -2.9,
+   {
+    "options": 0.1,
+    "etf": -23.6,
+    "sector": null,
+    "crypto": 35.2,
+    "ratings": null,
+    "cot": -22.9,
+    "mmf": 18.2
+   },
+   5
+  ],
+  [
+   "2026-08-20",
+   -14.7,
+   {
+    "options": 5.0,
+    "etf": -70.6,
+    "sector": null,
+    "crypto": 49.3,
+    "ratings": null,
+    "cot": -22.9,
+    "mmf": 18.2
+   },
+   5
+  ],
+  [
+   "2026-08-21",
+   -16.3,
+   {
+    "options": 15.2,
+    "etf": -88.7,
+    "sector": null,
+    "crypto": 55.5,
+    "ratings": null,
+    "cot": -22.9,
+    "mmf": 18.2
+   },
+   5
+  ],
+  [
+   "2026-08-24",
+   -28.5,
+   {
+    "options": -28.2,
+    "etf": -81.6,
+    "sector": null,
+    "crypto": 57.0,
+    "ratings": null,
+    "cot": -22.9,
+    "mmf": 13.5
+   },
+   5
+  ],
+  [
+   "2026-08-25",
+   -11.2,
+   {
+    "options": 20.2,
+    "etf": -82.3,
+    "sector": null,
+    "crypto": 58.6,
+    "ratings": null,
+    "cot": -9.8,
+    "mmf": 13.5
+   },
+   5
+  ],
+  [
+   "2026-08-26",
+   10.2,
+   {
+    "options": 15.2,
+    "etf": -14.7,
+    "sector": null,
+    "crypto": 61.4,
+    "ratings": null,
+    "cot": -9.8,
+    "mmf": 13.5
+   },
+   5
+  ],
+  [
+   "2026-08-27",
+   32.7,
+   {
+    "options": 63.4,
+    "etf": 0.8,
+    "sector": null,
+    "crypto": 69.4,
+    "ratings": null,
+    "cot": -9.8,
+    "mmf": 13.5
+   },
+   5
+  ],
+  [
+   "2026-08-28",
+   -2.1,
+   {
+    "options": -50.3,
+    "etf": 10.1,
+    "sector": null,
+    "crypto": 69.3,
+    "ratings": null,
+    "cot": -9.8,
+    "mmf": 13.5
+   },
+   5
+  ],
+  [
+   "2026-08-31",
+   18.0,
+   {
+    "options": 13.8,
+    "etf": 6.0,
+    "sector": null,
+    "crypto": 72.7,
+    "ratings": null,
+    "cot": -9.8,
+    "mmf": 9.1
+   },
+   5
+  ],
+  [
+   "2026-09-01",
+   6.9,
+   {
+    "options": -32.4,
+    "etf": 22.1,
+    "sector": null,
+    "crypto": 60.7,
+    "ratings": null,
+    "cot": -1.5,
+    "mmf": 9.1
+   },
+   5
+  ],
+  [
+   "2026-09-02",
+   -10.8,
+   {
+    "options": 20.8,
+    "etf": -78.2,
+    "sector": null,
+    "crypto": 48.3,
+    "ratings": null,
+    "cot": -1.5,
+    "mmf": 9.1
+   },
+   5
+  ],
+  [
+   "2026-09-03",
+   -0.6,
+   {
+    "options": 61.4,
+    "etf": -95.1,
+    "sector": null,
+    "crypto": 63.0,
+    "ratings": null,
+    "cot": -1.5,
+    "mmf": 9.1
+   },
+   5
+  ],
+  [
+   "2026-09-04",
+   -19.1,
+   {
+    "options": 5.3,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 74.5,
+    "ratings": null,
+    "cot": -1.5,
+    "mmf": 9.1
+   },
+   5
+  ],
+  [
+   "2026-09-08",
+   -18.3,
+   {
+    "options": -20.1,
+    "etf": -68.2,
+    "sector": null,
+    "crypto": 64.8,
+    "ratings": null,
+    "cot": -12.7,
+    "mmf": 24.1
+   },
+   5
+  ],
+  [
+   "2026-09-09",
+   -24.3,
+   {
+    "options": -8.7,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 69.9,
+    "ratings": null,
+    "cot": -12.7,
+    "mmf": 24.1
+   },
+   5
+  ],
+  [
+   "2026-09-10",
+   2.5,
+   {
+    "options": -7.8,
+    "etf": -17.1,
+    "sector": null,
+    "crypto": 62.8,
+    "ratings": null,
+    "cot": -12.7,
+    "mmf": 24.1
+   },
+   5
+  ],
+  [
+   "2026-09-11",
+   -25.0,
+   {
+    "options": 2.6,
+    "etf": -89.8,
+    "sector": null,
+    "crypto": 20.7,
+    "ratings": null,
+    "cot": -12.7,
+    "mmf": 24.1
+   },
+   5
+  ],
+  [
+   "2026-09-14",
+   -18.4,
+   {
+    "options": -9.4,
+    "etf": -61.2,
+    "sector": null,
+    "crypto": 24.9,
+    "ratings": null,
+    "cot": -12.7,
+    "mmf": 29.1
+   },
+   5
+  ],
+  [
+   "2026-09-15",
+   -40.7,
+   {
+    "options": -28.1,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -0.9,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 29.1
+   },
+   5
+  ],
+  [
+   "2026-09-16",
+   -23.6,
+   {
+    "options": -13.3,
+    "etf": -54.0,
+    "sector": null,
+    "crypto": -20.7,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 29.1
+   },
+   5
+  ],
+  [
+   "2026-09-17",
+   -21.6,
+   {
+    "options": 7.7,
+    "etf": -76.5,
+    "sector": null,
+    "crypto": -5.4,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 29.1
+   },
+   5
+  ],
+  [
+   "2026-09-18",
+   30.1,
+   {
+    "options": 7.8,
+    "etf": 68.6,
+    "sector": null,
+    "crypto": 15.7,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 29.1
+   },
+   5
+  ],
+  [
+   "2026-09-21",
+   32.4,
+   {
+    "options": 79.4,
+    "etf": -16.6,
+    "sector": null,
+    "crypto": 54.9,
+    "ratings": null,
+    "cot": -1.9,
+    "mmf": 36.1
+   },
+   5
+  ],
+  [
+   "2026-09-22",
+   34.8,
+   {
+    "options": 42.4,
+    "etf": 17.7,
+    "sector": null,
+    "crypto": 74.9,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 36.1
+   },
+   5
+  ],
+  [
+   "2026-09-23",
+   4.0,
+   {
+    "options": -57.5,
+    "etf": 23.7,
+    "sector": null,
+    "crypto": 77.7,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 36.1
+   },
+   5
+  ],
+  [
+   "2026-09-24",
+   23.3,
+   {
+    "options": -2.3,
+    "etf": 27.2,
+    "sector": null,
+    "crypto": 75.9,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 36.1
+   },
+   5
+  ],
+  [
+   "2026-09-25",
+   -29.6,
+   {
+    "options": -34.5,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 77.4,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 36.1
+   },
+   5
+  ],
+  [
+   "2026-09-28",
+   -27.5,
+   {
+    "options": -50.4,
+    "etf": -79.9,
+    "sector": null,
+    "crypto": 84.4,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 31.0
+   },
+   5
+  ],
+  [
+   "2026-09-29",
+   -15.6,
+   {
+    "options": 5.9,
+    "etf": -92.5,
+    "sector": null,
+    "crypto": 72.9,
+    "ratings": null,
+    "cot": -9.4,
+    "mmf": 31.0
+   },
+   5
+  ],
+  [
+   "2026-09-30",
+   -22.6,
+   {
+    "options": 4.4,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 48.0,
+    "ratings": null,
+    "cot": -9.4,
+    "mmf": 31.0
+   },
+   5
+  ],
+  [
+   "2026-10-01",
+   -27.6,
+   {
+    "options": -4.3,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 34.5,
+    "ratings": null,
+    "cot": -9.4,
+    "mmf": 31.0
+   },
+   5
+  ],
+  [
+   "2026-10-02",
+   -22.3,
+   {
+    "options": 11.6,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 34.8,
+    "ratings": null,
+    "cot": -9.4,
+    "mmf": 31.0
+   },
+   5
+  ],
+  [
+   "2026-10-05",
+   -14.7,
+   {
+    "options": 35.9,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 18.6,
+    "ratings": null,
+    "cot": -9.4,
+    "mmf": 56.5
+   },
+   5
+  ],
+  [
+   "2026-10-06",
+   -32.6,
+   {
+    "options": -14.3,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": 12.8,
+    "ratings": null,
+    "cot": -11.7,
+    "mmf": 56.5
+   },
+   5
+  ],
+  [
+   "2026-10-07",
+   -24.7,
+   {
+    "options": -21.3,
+    "etf": -59.7,
+    "sector": null,
+    "crypto": -6.9,
+    "ratings": null,
+    "cot": -11.7,
+    "mmf": 56.5
+   },
+   5
+  ],
+  [
+   "2026-10-08",
+   -47.8,
+   {
+    "options": -65.4,
+    "etf": -78.6,
+    "sector": null,
+    "crypto": -20.1,
+    "ratings": null,
+    "cot": -11.7,
+    "mmf": 56.5
+   },
+   5
+  ],
+  [
+   "2026-10-09",
+   -21.6,
+   {
+    "options": -12.3,
+    "etf": -48.6,
+    "sector": null,
+    "crypto": -29.4,
+    "ratings": null,
+    "cot": -11.7,
+    "mmf": 56.5
+   },
+   5
+  ],
+  [
+   "2026-10-12",
+   -2.9,
+   {
+    "options": -42.1,
+    "etf": 42.7,
+    "sector": null,
+    "crypto": -30.9,
+    "ratings": null,
+    "cot": -11.7,
+    "mmf": 36.6
+   },
+   5
+  ],
+  [
+   "2026-10-13",
+   -15.4,
+   {
+    "options": -13.7,
+    "etf": -28.4,
+    "sector": null,
+    "crypto": -25.1,
+    "ratings": null,
+    "cot": -2.8,
+    "mmf": 36.6
+   },
+   5
+  ],
+  [
+   "2026-10-14",
+   0.9,
+   {
+    "options": -72.8,
+    "etf": 75.3,
+    "sector": null,
+    "crypto": -16.0,
+    "ratings": null,
+    "cot": -2.8,
+    "mmf": 36.6
+   },
+   5
+  ],
+  [
+   "2026-10-15",
+   50.7,
+   {
+    "options": 48.6,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -9.4,
+    "ratings": null,
+    "cot": -2.8,
+    "mmf": 36.6
+   },
+   5
+  ],
+  [
+   "2026-10-16",
+   6.1,
+   {
+    "options": -83.9,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -12.2,
+    "ratings": null,
+    "cot": -2.8,
+    "mmf": 36.6
+   },
+   5
+  ],
+  [
+   "2026-10-19",
+   44.3,
+   {
+    "options": 21.4,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": 8.6,
+    "ratings": null,
+    "cot": -2.8,
+    "mmf": 34.1
+   },
+   5
+  ],
+  [
+   "2026-10-20",
+   19.2,
+   {
+    "options": -5.6,
+    "etf": 56.9,
+    "sector": null,
+    "crypto": -7.8,
+    "ratings": null,
+    "cot": 7.0,
+    "mmf": 34.1
+   },
+   5
+  ],
+  [
+   "2026-10-21",
+   16.1,
+   {
+    "options": 25.3,
+    "etf": -4.5,
+    "sector": null,
+    "crypto": 36.2,
+    "ratings": null,
+    "cot": 7.0,
+    "mmf": 34.1
+   },
+   5
+  ],
+  [
+   "2026-10-22",
+   -1.2,
+   {
+    "options": -84.9,
+    "etf": 71.0,
+    "sector": null,
+    "crypto": 0.2,
+    "ratings": null,
+    "cot": 7.0,
+    "mmf": 34.1
+   },
+   5
+  ],
+  [
+   "2026-10-23",
+   -0.6,
+   {
+    "options": -23.2,
+    "etf": 12.9,
+    "sector": null,
+    "crypto": -3.6,
+    "ratings": null,
+    "cot": 7.0,
+    "mmf": 34.1
+   },
+   5
+  ],
+  [
+   "2026-10-26",
+   34.3,
+   {
+    "options": 8.4,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -33.9,
+    "ratings": null,
+    "cot": 7.0,
+    "mmf": 37.1
+   },
+   5
+  ],
+  [
+   "2026-10-27",
+   42.7,
+   {
+    "options": 36.0,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -31.7,
+    "ratings": null,
+    "cot": -5.2,
+    "mmf": 37.1
+   },
+   5
+  ],
+  [
+   "2026-10-28",
+   33.8,
+   {
+    "options": 22.8,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -60.1,
+    "ratings": null,
+    "cot": -5.2,
+    "mmf": 37.1
+   },
+   5
+  ],
+  [
+   "2026-10-29",
+   8.4,
+   {
+    "options": -66.5,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -33.1,
+    "ratings": null,
+    "cot": -5.2,
+    "mmf": 37.1
+   },
+   5
+  ],
+  [
+   "2026-10-30",
+   -3.5,
+   {
+    "options": -85.1,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -68.5,
+    "ratings": null,
+    "cot": -5.2,
+    "mmf": 37.1
+   },
+   5
+  ],
+  [
+   "2026-11-02",
+   -16.3,
+   {
+    "options": -34.3,
+    "etf": 20.0,
+    "sector": null,
+    "crypto": -90.4,
+    "ratings": null,
+    "cot": -5.2,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-03",
+   -20.7,
+   {
+    "options": 15.3,
+    "etf": -42.0,
+    "sector": null,
+    "crypto": -94.7,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-04",
+   -12.7,
+   {
+    "options": 7.6,
+    "etf": -10.1,
+    "sector": null,
+    "crypto": -94.6,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-05",
+   -49.8,
+   {
+    "options": -93.1,
+    "etf": -19.3,
+    "sector": null,
+    "crypto": -97.7,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-06",
+   15.6,
+   {
+    "options": 40.7,
+    "etf": 42.1,
+    "sector": null,
+    "crypto": -95.9,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-09",
+   26.6,
+   {
+    "options": 73.0,
+    "etf": 42.1,
+    "sector": null,
+    "crypto": -94.5,
+    "ratings": null,
+    "cot": -0.7,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-10",
+   -8.8,
+   {
+    "options": -23.4,
+    "etf": 28.6,
+    "sector": null,
+    "crypto": -93.3,
+    "ratings": null,
+    "cot": 11.2,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-11",
+   18.1,
+   {
+    "options": 57.6,
+    "etf": 30.5,
+    "sector": null,
+    "crypto": -97.8,
+    "ratings": null,
+    "cot": 11.2,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-12",
+   14.5,
+   {
+    "options": -23.2,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -96.9,
+    "ratings": null,
+    "cot": 11.2,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-13",
+   7.2,
+   {
+    "options": -46.4,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -94.2,
+    "ratings": null,
+    "cot": 11.2,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-16",
+   8.7,
+   {
+    "options": -41.3,
+    "etf": 96.4,
+    "sector": null,
+    "crypto": -88.2,
+    "ratings": null,
+    "cot": 11.2,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-17",
+   11.9,
+   {
+    "options": -28.5,
+    "etf": 93.3,
+    "sector": null,
+    "crypto": -91.4,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-18",
+   17.9,
+   {
+    "options": -18.2,
+    "etf": 100.0,
+    "sector": null,
+    "crypto": -89.7,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-19",
+   -26.9,
+   {
+    "options": -56.4,
+    "etf": 6.3,
+    "sector": null,
+    "crypto": -94.7,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-20",
+   -72.7,
+   {
+    "options": -92.5,
+    "etf": -93.2,
+    "sector": null,
+    "crypto": -98.3,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-23",
+   10.2,
+   {
+    "options": 62.5,
+    "etf": 1.1,
+    "sector": null,
+    "crypto": -99.5,
+    "ratings": null,
+    "cot": 16.9,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-24",
+   -17.1,
+   {
+    "options": -13.3,
+    "etf": -4.6,
+    "sector": null,
+    "crypto": -99.6,
+    "ratings": null,
+    "cot": 15.3,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-25",
+   -9.4,
+   {
+    "options": 58.9,
+    "etf": -53.8,
+    "sector": null,
+    "crypto": -99.7,
+    "ratings": null,
+    "cot": 15.3,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-27",
+   -21.4,
+   {
+    "options": 34.8,
+    "etf": -65.8,
+    "sector": null,
+    "crypto": -99.5,
+    "ratings": null,
+    "cot": 15.3,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-11-30",
+   -6.3,
+   {
+    "options": 49.8,
+    "etf": -35.4,
+    "sector": null,
+    "crypto": -99.2,
+    "ratings": null,
+    "cot": 15.3,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-01",
+   -25.3,
+   {
+    "options": 34.8,
+    "etf": -76.0,
+    "sector": null,
+    "crypto": -98.5,
+    "ratings": null,
+    "cot": 8.4,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-02",
+   -33.1,
+   {
+    "options": 34.2,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -96.1,
+    "ratings": null,
+    "cot": 8.4,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-03",
+   -33.7,
+   {
+    "options": 33.5,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -98.0,
+    "ratings": null,
+    "cot": 8.4,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-04",
+   -66.8,
+   {
+    "options": -65.7,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -98.5,
+    "ratings": null,
+    "cot": 8.4,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-07",
+   -47.8,
+   {
+    "options": -10.8,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -93.8,
+    "ratings": null,
+    "cot": 8.4,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-08",
+   -29.9,
+   {
+    "options": 24.9,
+    "etf": -91.5,
+    "sector": null,
+    "crypto": -77.6,
+    "ratings": null,
+    "cot": 14.1,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-09",
+   -6.4,
+   {
+    "options": 45.7,
+    "etf": -41.6,
+    "sector": null,
+    "crypto": -77.6,
+    "ratings": null,
+    "cot": 14.1,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-10",
+   -31.8,
+   {
+    "options": -72.8,
+    "etf": -19.9,
+    "sector": null,
+    "crypto": -34.7,
+    "ratings": null,
+    "cot": 14.1,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-11",
+   32.3,
+   {
+    "options": 41.9,
+    "etf": 47.9,
+    "sector": null,
+    "crypto": -14.3,
+    "ratings": null,
+    "cot": 14.1,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-14",
+   -10.5,
+   {
+    "options": -16.1,
+    "etf": -9.9,
+    "sector": null,
+    "crypto": -29.1,
+    "ratings": null,
+    "cot": -5.8,
+    "mmf": 42.2
+   },
+   5
+  ],
+  [
+   "2026-12-15",
+   -61.3,
+   {
+    "options": null,
+    "etf": -100.0,
+    "sector": null,
+    "crypto": -64.6,
+    "ratings": null,
+    "cot": -5.8,
+    "mmf": 42.2
+   },
+   4
+  ],
+  [
+   "2026-12-16",
+   -15.1,
+   {
+    "options": null,
+    "etf": 1.3,
+    "sector": null,
+    "crypto": -79.6,
+    "ratings": null,
+    "cot": -11.9,
+    "mmf": 42.2
+   },
+   4
+  ],
+  [
+   "2026-12-17",
+   4.7,
+   {
+    "options": 47.1,
+    "etf": -16.4,
+    "sector": 31.8,
+    "crypto": -80.7,
+    "ratings": -1.9,
+    "cot": -5.8,
+    "mmf": 42.2
+   },
+   7
+  ],
+  [
+   "2026-12-18",
+   -8.7,
+   {
+    "options": -0.9,
+    "etf": -9.8,
+    "sector": 8.5,
+    "crypto": -77.8,
+    "ratings": -0.8,
+    "cot": -5.8,
+    "mmf": 42.2
+   },
+   7
+  ],
+  [
+   "2026-12-19",
+   -24.0,
+   {
+    "options": -2.8,
+    "etf": -65.4,
+    "sector": 7.2,
+    "crypto": -78.2,
+    "ratings": -3.7,
+    "cot": -11.9,
+    "mmf": 42.2
+   },
+   7
+  ]
+ ]
+}
