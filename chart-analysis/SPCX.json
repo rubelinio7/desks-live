@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "ticker": "SPCX",
+  "title": "Grok Build Analyse",
+  "asOf": "2026-12-31T21:59:00Z",
+  "asOfLabel": "31.12.2026 23:59 Zypern",
+  "lastPrice": 152.56,
+  "drawings": [
+    {
+      "id": "res-3",
+      "type": "rect",
+      "points": [
+        {
+          "time": 1798329600,
+          "price": 158.7
+        },
+        {
+          "time": 1799366400,
+          "price": 159.9
+        }
+      ],
+      "color": "#fb7185",
+      "width": 1.5,
+      "dash": "dashed",
+      "text": "GB Widerstand 3 · Swing-Hochs 23./29.12.",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "res-2",
+      "type": "rect",
+      "points": [
+        {
+          "time": 1798329600,
+          "price": 156.5
+        },
+        {
+          "time": 1799366400,
+          "price": 157.6
+        }
+      ],
+      "color": "#fb7185",
+      "width": 1.5,
+      "dash": "dashed",
+      "text": "GB Widerstand 2",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "res-1",
+      "type": "rect",
+      "points": [
+        {
+          "time": 1798329600,
+          "price": 154.9
+        },
+        {
+          "time": 1799366400,
+          "price": 155.9
+        }
+      ],
+      "color": "#f97316",
+      "width": 1.5,
+      "dash": "dashed",
+      "text": "GB Widerstand 1 · 155-Volumenknoten",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "res-0",
+      "type": "hline",
+      "points": [
+        {
+          "time": 1798750800,
+          "price": 153.02
+        }
+      ],
+      "color": "#f97316",
+      "width": 1.2,
+      "dash": "dashed",
+      "text": "GB Konfluenz 152.5–153.2",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "sup-0",
+      "type": "rect",
+      "points": [
+        {
+          "time": 1798329600,
+          "price": 149.8
+        },
+        {
+          "time": 1799366400,
+          "price": 151.3
+        }
+      ],
+      "color": "#34d399",
+      "width": 1.5,
+      "dash": "dashed",
+      "text": "GB Unterstützung 1 · Wertzone",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "sup-1",
+      "type": "rect",
+      "points": [
+        {
+          "time": 1798329600,
+          "price": 148.2
+        },
+        {
+          "time": 1799366400,
+          "price": 149.15
+        }
+      ],
+      "color": "#34d399",
+      "width": 1.5,
+      "dash": "dashed",
+      "text": "GB Unterstützung 2 · Doppeltief",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "sup-2",
+      "type": "rect",
+      "points": [
+        {
+          "time": 1798329600,
+          "price": 146.7
+        },
+        {
+          "time": 1799366400,
+          "price": 147.4
+        }
+      ],
+      "color": "#34d399",
+      "width": 1.5,
+      "dash": "dashed",
+      "text": "GB Unterstützung 3 · Tief 22.12.",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "sup-3",
+      "type": "rect",
+      "points": [
+        {
+          "time": 1798329600,
+          "price": 142.3
+        },
+        {
+          "time": 1799366400,
+          "price": 145.2
+        }
+      ],
+      "color": "#38bdf8",
+      "width": 1.5,
+      "dash": "dashed",
+      "text": "GB Unterstützung 4 · Basis Mitte Dez.",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "tl-base",
+      "type": "ray",
+      "points": [
+        {
+          "time": 1795615200,
+          "price": 114.07
+        },
+        {
+          "time": 1796652000,
+          "price": 126.91
+        }
+      ],
+      "color": "#e5e7eb",
+      "width": 1.2,
+      "dash": "dashed",
+      "text": "GB Basis-Trendlinie (jetzt Widerstand ~152.9)",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "tl-lows",
+      "type": "ray",
+      "points": [
+        {
+          "time": 1797955200,
+          "price": 146.99
+        },
+        {
+          "time": 1798653600,
+          "price": 148.28
+        }
+      ],
+      "color": "#a78bfa",
+      "width": 1.5,
+      "dash": "dashed",
+      "text": "GB steigende Tiefs",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "tl-highs",
+      "type": "ray",
+      "points": [
+        {
+          "time": 1798038000,
+          "price": 159.81
+        },
+        {
+          "time": 1798563600,
+          "price": 158.98
+        }
+      ],
+      "color": "#a78bfa",
+      "width": 1.5,
+      "dash": "dashed",
+      "text": "GB fallende Hochs",
+      "createdAt": 0,
+      "updatedAt": 0
+    },
+    {
+      "id": "fib-main",
+      "type": "fib",
+      "points": [
+        {
+          "time": 1798038000,
+          "price": 159.81
+        },
+        {
+          "time": 1795615200,
+          "price": 114.07
+        }
+      ],
+      "color": "#38bdf8",
+      "width": 1,
+      "dash": "dashed",
+      "text": "GB Fib 114.07 → 159.81",
+      "createdAt": 0,
+      "updatedAt": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Seitwärts 148,2–155,8",
+      "prob": 35,
+      "text": "4-Stunden-Schlüsse bleiben zwischen 148,2 und 155,8, der Kurs pendelt um 150,25 und 153–155. Ungültig bei einem Tagesschluss außerhalb dieser Spanne."
+    },
+    {
+      "name": "Bärisch",
+      "prob": 35,
+      "text": "Auslöser: 4-Stunden-Schluss unter 148,2. Ziele 146,99, 144,35 und 142,34. Ungültig bei einem 4-Stunden-Schluss zurück über 151,3, ganz ungültig über 155,8."
+    },
+    {
+      "name": "Bullisch",
+      "prob": 30,
+      "text": "Auslöser: 4-Stunden-Schluss über 155,8. Ziele 157,5, 159,81 und 162,94. Ungültig bei einem 4-Stunden-Schluss zurück unter 153,25."
+    }
+  ],
+  "explain": {
+    "what": "Schreibgeschützte Chartanalyse von SPCX (Hyperliquid-Perp xyz:SPCX, letzter Kurs 152,56). Eingezeichnet sind Unterstützungszonen (grün/blau), Widerstandszonen (rot/orange), die Konfluenz um 153, drei Trendlinien (Basis-Trendlinie vom 25.11./7.12., steigende Tiefs ab 22.12., fallende Hochs ab 23.12.) und das Fibonacci-Retracement des Anstiegs vom Tief 25.11. (114,07) zum Hoch 23.12. (159,81). Alles ist gestrichelt und mit „GB“ beschriftet, damit es sich von deinen eigenen Zeichnungen unterscheidet.",
+    "how": "Die Ebene kommt aus der veröffentlichten Datei chart-analysis/SPCX.json und wird über den Chart gelegt. Sie gelangt nie in deine gespeicherten Zeichnungen, und du kannst sie weder verschieben noch löschen. Mit „Analyse ein/aus“ blendest du sie ein oder aus; diese Wahl merkt sich der Browser. Grundlage sind die Kerzen der Zeitebenen 15m, 1h, 4h, 1D und 1W: Swing-Hochs und -Tiefs, Volumenprofil, Fibonacci-Retracements, Trendlinien, gleitende Durchschnitte (SMA 20/50/100/200: 152,07 / 141,84 / 145,40 / 144,28) und RSI.",
+    "read": "SPCX notierte am 31.12.2026 um 23:59 Uhr (Zypern) bei 152,56. Am 30.12. fiel der Kurs mit sehr hohem Volumen aus der Wertzone 153,75–156,25 bis auf 148,28. Am 31.12. testete er 148,65 ein zweites Mal und stieg bis 153,02, wo der Anstieg stoppte. Um 152,50–153,25 treffen sich mehrere Marken: das 61,8-%-Retracement des Rückgangs von Oktober bis November (152,50), die Tages-SMA20 (152,07) und die gebrochene Aufwärtstrendlinie vom 25.11./7.12. (etwa 152,9). Dieser Bereich bremst gerade. Darüber liegen 154,9–155,9 (Volumenknoten 155 und Ausgangspunkt des Abverkaufs vom 30.12.), dann 156,5–157,6 und 158,7–159,9. Darunter liegen die Wertzone 149,8–151,3 und das Doppeltief 148,2–149,15. Ein 4-Stunden-Schluss unter 148,2 öffnet 146,99 und danach 142,3–145,2. Mittelfristig liegt der Kurs über SMA50 (141,8), SMA100 (145,4) und SMA200 (144,3), der Aufwärtstrend seit dem Tief vom 25.11. (114,07) ist also intakt. Szenarien bis 8.1.: Seitwärts zwischen 148,2 und 155,8 mit 35 %, bärisch mit 35 %, bullisch mit 30 %, jeweils mit etwa ±10 Punkten Unsicherheit. Bullisch wird es mit einem 4-Stunden-Schluss über 155,8 (Ziele 157,5 und 159,8), bärisch mit einem 4-Stunden-Schluss unter 148,2. Gegenargument zur bullischen Sicht: Der Bruch am 30.12. kam mit dem höchsten Volumen seit Tagen, und der Kurs liegt unter der Basis-Trendlinie. Unsicher bleibt, dass der US-Kassamarkt am 1.1. geschlossen ist (nächster Handelstag 4.1.) und am 5.1. die Anthropic-Sperrfrist endet. Preisniveaus sind Analyse, keine Orders."
+  }
+}
